@@ -1,6 +1,7 @@
 // Cart page (/cart). The items come from localStorage (cart-store.js); everything shown about
 // them – name, details, price, copies left, shipping, total – comes from the server (/shop/quote).
-// "Continue to payment" asks the server for a Stripe payment page (/shop/checkout) and goes there.
+// "Continue to payment" asks the server for a Stripe payment page (/shop/checkout) and goes there;
+// it only works once the terms and refund policy are accepted (checkbox, checked again on the server).
 //
 // Needs:    data.js (STORAGE_KEYS), elements.js (createParagraph), cart-store.js
 // Provides: –
@@ -11,9 +12,15 @@ const cartSummary = document.getElementById("cart_summary");
 const countrySelect = document.getElementById("cart_country");
 const checkoutButton = document.getElementById("cart_checkout");
 const cartMessage = document.getElementById("cart_message");
+const acceptBox = document.getElementById("cart_accept");
 
 let lastQuote = null;
 let quoteRequest = 0;
+
+// Paying needs a valid cart and the accepted terms / refund policy
+function canCheckout(quoteOk) {
+  return Boolean(quoteOk) && acceptBox.checked;
+}
 
 function readCountry() {
   try {
@@ -198,7 +205,7 @@ function render(quote) {
     : "depends on the country of delivery, shown after choosing it";
 
   showMessage(empty ? "" : quote.message);
-  checkoutButton.disabled = !quote.ok;
+  checkoutButton.disabled = !canCheckout(quote.ok);
 }
 
 async function refresh() {
@@ -236,8 +243,12 @@ async function refresh() {
   }
 }
 
+acceptBox.addEventListener("change", () => {
+  checkoutButton.disabled = !canCheckout(lastQuote?.ok);
+});
+
 checkoutButton.addEventListener("click", async () => {
-  if (!lastQuote?.ok) {
+  if (!canCheckout(lastQuote?.ok)) {
     return;
   }
 
@@ -249,6 +260,7 @@ checkoutButton.addEventListener("click", async () => {
     const result = await shopRequest("/shop/checkout", {
       items: readCart(),
       country: countrySelect.value,
+      accepted: acceptBox.checked,
     });
 
     window.location.href = result.url;
@@ -259,7 +271,7 @@ checkoutButton.addEventListener("click", async () => {
 
     showMessage(error.message);
     checkoutButton.textContent = "Continue to payment";
-    checkoutButton.disabled = !(error.data?.quote?.ok ?? lastQuote?.ok);
+    checkoutButton.disabled = !canCheckout(error.data?.quote?.ok ?? lastQuote?.ok);
   }
 });
 

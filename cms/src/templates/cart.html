@@ -43,7 +43,7 @@
 				<p><strong>Delivery time:</strong> <span id="cart_delivery">depends on the country of delivery, shown after choosing it</span>.</p>
 				<p><strong>Payment:</strong> securely through Stripe – card, Apple Pay, Google Pay and the other methods shown on the payment page.</p>
 				<p><strong>Seller:</strong> {{sellerName}}, details in the <a href="/imprint">legal notice</a>.</p>
-				<p><strong>Right of withdrawal:</strong> 14 days after delivery, see the <a href="/withdrawal">instructions on withdrawal</a>. The <a href="/terms">terms and conditions</a> apply.</p>
+				<p><strong>Refunds:</strong> apart from the statutory right of withdrawal (14 days after delivery, see the <a href="/withdrawal">instructions on withdrawal</a>) prints are not refunded or exchanged. The cost of returning goods is paid by the buyer. The <a href="/terms">terms and conditions</a> apply.</p>
 				<p>The watermark shown on the website is not printed.</p>
 				<!-- Product safety (GPSR): manufacturer and safety information -->
 				<p><strong>Manufacturer:</strong> {{manufacturer}}</p>
@@ -52,6 +52,12 @@
 			</div>
 
 			<p id="cart_message" class="cart_message" role="alert" hidden></p>
+
+			<!-- Required before paying; checked again on the server (POST /shop/checkout) -->
+			<label class="cart_accept">
+				<input type="checkbox" id="cart_accept">
+				<span>I accept the <a href="/terms">terms and conditions</a>. Apart from the statutory right of withdrawal (<a href="/withdrawal">details</a>) there are no refunds or exchanges; the cost of returning goods is paid by the buyer.</span>
+			</label>
 
 			<button type="button" id="cart_checkout" class="shop_button shop_button_primary" disabled>Continue to payment</button>
 			<p class="cart_muted cart_small">On the next page (Stripe) you enter address and payment details and can check everything again. Your order becomes binding when you click “Pay” there.</p>
