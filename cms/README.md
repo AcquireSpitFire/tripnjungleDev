@@ -75,6 +75,25 @@ In the admin under **Events** (admins and managers with the section *Events*):
   stays listed until its day is over (or its “until” day). Exhibitions appear there by themselves – an
   event is only needed for something extra, e.g. the opening party.
 
+**Radio** – song of the month (admins and managers with the section *Radio*):
+
+- Switch it on first: Site settings → Sections → add *Radio*, tick “Shown”. Until then `/radio`
+  answers “not found” and it is not in the menu, the start page or the sitemap.
+- **Songs of the month** (admin): month (`2026-12`, also the address `/radio/2026-12`), song, artist,
+  status *Planning* / *Published*, an optional image (public once published), and
+  - **Listen on**: one to three links – Spotify (`open.spotify.com/track/…`), SoundCloud
+    (`soundcloud.com/artist/track`, no `on.soundcloud.com` short links) or YouTube; one per service.
+    The first one is the player, the others appear as “Also on …”.
+  - **Text**: the song taken apart. Blank line = paragraph, `## ` = heading, `- ` = list; `[1]`, `[2]` …
+    link to the reference songs below.
+  - **Reference songs**: original, samples, remixes, other versions, influences – each with role,
+    optional link (same three services) and a short note.
+- `/radio` shows the newest published song big, the playlists and all earlier songs; every song also
+  has its own page to share. **Radio settings** (admin): intro text and the links to the playlists on
+  Spotify, SoundCloud and YouTube (only linked).
+- Players load only after the visitor agreed to that service (see “Consent” below); before that the page
+  shows a notice and an “Open on …” link.
+
 ## Accounts and roles
 
 Accounts are managed by admins under **Accounts**. Everybody changes their own name and password via
@@ -91,7 +110,7 @@ ends the session on the server, not only in the browser.
 | Role | May |
 |---|---|
 | **Admin** | Everything: accounts, site settings, all sections. The very first account always becomes admin. |
-| **Manager** | Everything in the sections ticked under “Sections” (one manager account per sub page): *Exhibitions* (exhibitions, media, artists, prints, prices and watermark of an exhibition), *Events* (the events and their posters) and *Shop* (orders and price requests with the buyers' data). No accounts, no site settings. |
+| **Manager** | Everything in the sections ticked under “Sections” (one manager account per sub page): *Exhibitions* (exhibitions, media, artists, prints, prices and watermark of an exhibition), *Events* (the events and their posters), *Radio* (songs of the month, radio settings) and *Shop* (orders and price requests with the buyers' data). No accounts, no site settings. |
 | **Artist** | Linked to an artist profile (“Artist profile”). Creates exhibitions (always *Planning* + *Locked*, credited to the own profile), edits the exhibitions that credit the profile and the profile itself. Cannot publish, delete or change IDs. |
 | **Editor** | Edits the content of the exhibitions they are assigned to (texts, captions, alt texts, photos and their order). Cannot publish, create, delete or change IDs. |
 
@@ -350,10 +369,12 @@ In the admin under **Site settings** (globals); fill in everything before going 
 The pages `/imprint` and `/privacy` are generated from it; they are linked in the footer of every page.
 Missing details are highlighted in yellow on the page so nothing goes live empty.
 
-**YouTube consent:** videos are only loaded after a click on “Play video” (notice card with a link to the
-privacy policy, two-click solution). The decision is remembered in the browser; only then is the YouTube
-API preloaded in the background. `/privacy` has a button to reset it. That is why the site needs no cookie
-banner: YouTube is the only third party, the admin cookie is technically necessary.
+**Consent (YouTube, Spotify, SoundCloud):** videos and radio players are only loaded after a click on
+“Play …” (notice card with a link to the privacy policy, two-click solution), separately for each service.
+The decision is remembered per service in the browser; only then is the YouTube API preloaded in the
+background. `/privacy` has a reset button per service. That is why the site needs no cookie banner: these
+players are the only third parties and load only on request, the admin cookie is technically necessary.
+Have the privacy text on Spotify and SoundCloud checked as well.
 
 ## Hosting (Railway)
 
