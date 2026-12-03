@@ -1,5 +1,5 @@
 // Access checks – Legal (run by scripts/check-access.ts): e-mail required for the shop, product
-// safety details, withdrawal function on the shop pages and the start page and without JavaScript,
+// safety details, withdrawal function on the start page and the cart/terms pages and without JavaScript,
 // customs notice,
 // contact point and report link, texts
 import type { AnyDoc, Context, SentMail } from './context'
@@ -119,9 +119,8 @@ export async function checkLegal(t: Context): Promise<void> {
 
   check(
     'the start page and the shop pages link "Withdraw from contract here", other pages not',
-    ['index.html', 'exhibition.html', 'photo.html', 'cart.html', 'terms.html'].every(
-      linksWithdrawal,
-    ) && !linksWithdrawal('about.html'),
+    ['index.html', 'cart.html', 'order-thanks.html', 'terms.html'].every(linksWithdrawal) &&
+      !['about.html', 'exhibition.html', 'photo.html'].some(linksWithdrawal),
   )
 
   const { POST: withdrawalPage } = await import('../../src/app/withdrawal/route')

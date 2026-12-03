@@ -492,25 +492,6 @@ video {
 }
 
 /* Pause / play of the slideshow (WCAG 2.2.2) */
-.slideshow_pause {
-  grid-column: 1 / -1;
-  justify-self: center;
-  margin: 0.4rem 0 0;
-  padding: 0.2rem 0.5rem;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.slideshow_pause:hover,
-.slideshow_pause:focus-visible {
-  color: var(--text);
-}
-
 .dot {
   width: 6px;
   height: 6px;
@@ -671,8 +652,10 @@ main {
   transition: transform 0.22s ease-out, opacity 0.22s ease-out;
 }
 
-/* ‹ › in the fullscreen view: big enough to tap, quiet on the photo */
+/* ‹ › in the fullscreen view: invisible click areas at the edges (swipe and arrow keys work too);
+   they only show up when reached with the keyboard */
 .viewer_nav {
+  opacity: 0;
   position: absolute;
   top: 50%;
   z-index: 1;
@@ -697,8 +680,8 @@ main {
   right: 0.25rem;
 }
 
-.viewer_nav:hover,
 .viewer_nav:focus-visible {
+  opacity: 1;
   color: var(--text);
 }
 
