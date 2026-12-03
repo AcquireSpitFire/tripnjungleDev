@@ -1,5 +1,5 @@
-// POST /shop/checkout { items, country } → { url } of the Stripe payment page.
-// Holds the copies (order "pending") and opens Stripe Checkout, see src/lib/shop/checkout.ts.
+// POST /shop/checkout { items, country, accepted } → { url } of the Stripe payment page.
+// "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/lib/shop/checkout.ts.
 // Rate limited per IP address in src/proxy.ts; at most 2 running checkouts with limited copies per
 // connection (src/lib/shop/hold.ts).
 import configPromise from '@payload-config'
@@ -18,6 +18,10 @@ import { serverUrl } from '@/lib/site-identity'
 export const dynamic = 'force-dynamic'
 
 export const POST = shopPost(async (body, request) => {
+  if (body.accepted !== true) {
+    return errorJson('Please accept the terms and conditions and the refund policy.', 400)
+  }
+
   const items = parseCartItems(body.items)
 
   if (!items || !items.length) {

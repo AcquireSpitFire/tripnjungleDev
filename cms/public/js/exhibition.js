@@ -486,4 +486,43 @@ async function startExhibition() {
   }
 }
 
+// Title, theme and artists fade out once the page is scrolled down and come back only at the very
+// top; back link, cart and menu stay in the sticky header. Two thresholds, because the shrinking
+// header itself moves the page – one value would make it flicker at the edge. Pages that are only
+// a little longer than the screen keep the full header (collapsing could end the scrolling there).
+function setupCompactHeader() {
+  const header = document.querySelector("header");
+
+  if (!header || !header.querySelector(".header_details")) {
+    return;
+  }
+
+  let scheduled = false;
+
+  const update = () => {
+    scheduled = false;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (window.scrollY > 60 && scrollable > 300) {
+      header.classList.add("header_compact");
+    } else if (window.scrollY < 8) {
+      header.classList.remove("header_compact");
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true },
+  );
+
+  update();
+}
+
+setupCompactHeader();
 startExhibition();

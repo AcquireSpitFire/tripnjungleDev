@@ -328,6 +328,22 @@ export async function checkShopCheckout(t: Context): Promise<void> {
     (await quoteRequest('http://localhost:3000')).status === 200,
   )
 
+  // The buyer must accept the terms and refund policy (checkbox in the cart)
+  const { POST: checkoutRoute } = await import('../../src/app/shop/checkout/route')
+  const notAccepted = await checkoutRoute(
+    new Request('http://localhost:3000/shop/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ items: cart(printId, 1), country: 'AT' }),
+      headers: { 'content-type': 'application/json', origin: 'http://localhost:3000' },
+    }),
+  )
+
+  check(
+    'a checkout without the accepted terms and refund policy is refused',
+    notAccepted.status === 400 &&
+      String(((await notAccepted.json()) as AnyDoc).error).includes('refund policy'),
+  )
+
   const { GET: offersRoute } = await import('../../src/app/shop/offers/route')
   const offersResponse = await offersRoute(
     new Request('http://localhost:3000/shop/offers?exhibition=shop-one'),
