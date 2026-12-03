@@ -1,8 +1,14 @@
-import type { CollectionConfig, Where } from 'payload'
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  CollectionConfig,
+  Where,
+} from 'payload'
 
 import { canManageEvents } from '../access/roles'
 import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
+import { eventPosterIds, syncMediaLocks } from '../lib/media-lock'
 import { limitPublicQueries } from '../lib/query-limits'
 import { SLUG_RULE, isSlug } from '../lib/slug'
 
@@ -44,6 +50,21 @@ export function isEventLink(value: unknown): boolean {
   return /^\/(?!\/)[^\s]*$/.test(link) || /^https:\/\/[^\s/]+\.[^\s]+$/.test(link)
 }
 
+// Posters used now and posters removed by this change (or the status changed): both may change
+// their lock state
+const syncPostersAfterChange: CollectionAfterChangeHook = async ({ doc, previousDoc, req }) => {
+  await syncMediaLocks(req, [...eventPosterIds(doc), ...eventPosterIds(previousDoc)])
+
+  return doc
+}
+
+// The deleted event no longer counts: its posters are locked unless used elsewhere
+const syncPostersAfterDelete: CollectionAfterDeleteHook = async ({ doc, req }) => {
+  await syncMediaLocks(req, eventPosterIds(doc))
+
+  return doc
+}
+
 export const Events: CollectionConfig = {
   slug: 'events',
   labels: { singular: 'Event', plural: 'Events' },
@@ -65,6 +86,8 @@ export const Events: CollectionConfig = {
     // Page size for visitors at most 100 (src/lib/query-limits.ts)
     beforeOperation: [limitPublicQueries],
     beforeChange: [requireAcceptedTerms, auditHook()],
+    afterChange: [syncPostersAfterChange],
+    afterDelete: [syncPostersAfterDelete],
   },
   fields: [
     {
