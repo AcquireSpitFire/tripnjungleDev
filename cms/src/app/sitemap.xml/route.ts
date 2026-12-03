@@ -1,11 +1,13 @@
 // /sitemap.xml: home page, lists, legal pages, all public exhibitions with their photo pages (with
-// the photo as image entry – videos are no images), and the artist pages that have content.
+// the photo as image entry – videos are no images), the artist pages that have content and the
+// songs of the month while the radio is shown.
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { escapeHtml } from '@/lib/render-template'
 import { absolute, asMedia, findAllPublicExhibitions, imageUrl } from '@/lib/seo'
-import { visibleSections } from '@/lib/sections'
+import { findPublishedPicks, pickPath } from '@/lib/radio'
+import { isSectionShown, visibleSections } from '@/lib/sections'
 import { serverUrl } from '@/lib/site-identity'
 import { toId } from '@/lib/visibility'
 
@@ -91,6 +93,18 @@ export async function GET() {
       lastmod: artist.updatedAt?.slice(0, 10),
       priority: '0.4',
     })
+  }
+
+  // Songs of the month, each on its own page – while the radio is shown
+  if (isSectionShown(site, 'radio')) {
+    for (const pick of await findPublishedPicks(payload)) {
+      entries.push({
+        loc: base + pickPath(pick),
+        lastmod: pick.updatedAt?.slice(0, 10),
+        priority: '0.5',
+        image: absolute(base, imageUrl(asMedia(pick.image), 'large')),
+      })
+    }
   }
 
   const xml =

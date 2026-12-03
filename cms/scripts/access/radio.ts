@@ -262,6 +262,17 @@ export async function checkRadio(t: Context): Promise<void> {
   check('a planned month answers 404', (await monthHtml('2090-07')).status === 404)
   check('an invalid month answers 404', (await monthHtml('../admin')).status === 404)
 
+  const { GET: sitemap } = await import('../../src/app/sitemap.xml/route')
+  const sitemapXml = await (await sitemap()).text()
+
+  check(
+    'the sitemap lists /radio and the published songs, not the planned one',
+    sitemapXml.includes('/radio</loc>') &&
+      sitemapXml.includes('/radio/2090-05</loc>') &&
+      sitemapXml.includes('/radio/2090-06</loc>') &&
+      !sitemapXml.includes('/radio/2090-07</loc>'),
+  )
+
   const { GET: privacy } = await import('../../src/app/privacy/route')
   const privacyResponse = await privacy()
   const privacyHtml = await privacyResponse.text()
