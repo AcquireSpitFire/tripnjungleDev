@@ -7,6 +7,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { sectionValues } from '@/lib/sections'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
 import { absolute, asMedia, findPublicExhibitions, imageUrl } from '@/lib/seo'
 import { SITE_NAME, serverUrl } from '@/lib/site-identity'
@@ -101,6 +102,7 @@ function contactHtml(artist: Artist, siteContact: string | null | undefined): st
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const payload = await getPayload({ config: configPromise })
+  const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const common = {
@@ -112,6 +114,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const notFound = () =>
     htmlResponse(
       renderTemplate('artist.html', {
+        ...nav,
         ...common,
         title: 'Artist not found – ' + SITE_NAME,
         heading: 'Artist not found',
@@ -194,6 +197,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 
   return htmlResponse(
     renderTemplate('artist.html', {
+      ...nav,
       ...common,
       title: `${artist.name} – ${SITE_NAME}`,
       heading: artist.name,

@@ -1,6 +1,7 @@
 import type { GlobalAfterChangeHook, GlobalConfig } from 'payload'
 
 import { isAdmin } from '../access/roles'
+import type { Site as SiteDoc } from '../payload-types'
 import { shopStatusEndpoint } from '../endpoints/shop-status'
 import { syncMediaLocks } from '../lib/media-lock'
 import { toId } from '../lib/visibility'
@@ -9,10 +10,11 @@ import { contributorTermsTab } from './site/contributor-terms'
 import { legalNoticeTab } from './site/legal-notice'
 import { privacyTab } from './site/privacy'
 import { qrTab } from './site/qr'
+import { sectionsTab } from './site/sections'
 import { shopTab } from './site/shop'
 
-// Site-wide settings: About text, contact, legal notice, privacy policy, shop, contributor terms,
-// QR labels – one tab each in src/globals/site/. Read by the route handlers (/about, /imprint,
+// Site-wide settings: About text, contact, legal notice, privacy policy, sections, shop,
+// contributor terms, QR labels – one tab each in src/globals/site/. Read by the route handlers (/about, /imprint,
 // /privacy, …) and inserted into the templates. Only admins may read and change them via the API
 // and the admin panel; the pages themselves load them on the server.
 
@@ -47,6 +49,28 @@ const resyncWatermarkedMedia: GlobalAfterChangeHook = async ({ doc, previousDoc,
   return doc
 }
 
+// Teaser images of the sections are public while their section is shown: every image that was
+// or is a teaser gets its lock recomputed (src/lib/media-lock.ts)
+const resyncTeaserImages: GlobalAfterChangeHook = async ({ doc, previousDoc, req }) => {
+  const rowsOf = (site: Pick<SiteDoc, 'sections'> | null | undefined) =>
+    (site?.sections || []).map((row) => ({
+      section: row.section,
+      shown: row.shown,
+      image: toId(row.teaserImage),
+    }))
+  const before = rowsOf(previousDoc)
+  const after = rowsOf(doc)
+
+  if (JSON.stringify(before) !== JSON.stringify(after)) {
+    await syncMediaLocks(
+      req,
+      [...before, ...after].map((row) => row.image).filter((id) => id !== null),
+    )
+  }
+
+  return doc
+}
+
 export const Site: GlobalConfig = {
   slug: 'site',
   label: 'Site settings',
@@ -56,7 +80,7 @@ export const Site: GlobalConfig = {
   },
   endpoints: [shopStatusEndpoint],
   hooks: {
-    afterChange: [resyncWatermarkedMedia],
+    afterChange: [resyncWatermarkedMedia, resyncTeaserImages],
   },
   admin: {
     hidden: ({ user }) => !isAdmin(user),
@@ -66,7 +90,15 @@ export const Site: GlobalConfig = {
   fields: [
     {
       type: 'tabs',
-      tabs: [aboutTab, legalNoticeTab, privacyTab, shopTab, contributorTermsTab, qrTab],
+      tabs: [
+        aboutTab,
+        sectionsTab,
+        legalNoticeTab,
+        privacyTab,
+        shopTab,
+        contributorTermsTab,
+        qrTab,
+      ],
     },
   ],
 }

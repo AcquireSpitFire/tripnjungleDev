@@ -8,6 +8,7 @@ import configPromise from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { sectionValues } from '@/lib/sections'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
 import {
   absolute,
@@ -93,11 +94,13 @@ export async function GET(
 ) {
   const { slug, photo } = await params
   const payload = await getPayload({ config: configPromise })
+  const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const missing = () =>
     htmlResponse(
       renderTemplate('photo.html', {
+        ...nav,
         ogType: 'article',
         canonical: `${base}/exhibition/${encodeURIComponent(slug)}/photo/${encodeURIComponent(photo)}`,
         title: 'Photo not found – ' + SITE_NAME,
@@ -185,6 +188,7 @@ export async function GET(
 
   return htmlResponse(
     renderTemplate('photo.html', {
+      ...nav,
       ogType: 'article',
       canonical: pageUrl,
       title: `${label ? label + ' – ' : ''}${exhibition.title} – ${SITE_NAME}`,

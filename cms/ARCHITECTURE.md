@@ -65,7 +65,7 @@ erDiagram
 | Accounts (users) | `src/collections/Users.ts` | roles, sections, contributor terms proof |
 | Orders | `src/collections/Orders.ts` | snapshot of a purchase; created only by the server |
 | Price requests | `src/collections/PriceRequests.ts` | "Request price" forms |
-| Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, legal notice, privacy, shop, contributor terms, QR labels |
+| Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, sections (menu, start page tiles), legal notice, privacy, shop, contributor terms, QR labels |
 
 Prints are not a collection of their own: they live in the gallery row of the photo, so a print can
 never point to a photo that is not in the exhibition. Orders keep a full **snapshot** (names, prices,
@@ -177,7 +177,8 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
-| change header/footer/nav on all pages | `src/templates/partials/` |
+| change header/footer on all pages | `src/templates/partials/` |
+| add a section or change the menu | `src/lib/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/lib/shop/` |
