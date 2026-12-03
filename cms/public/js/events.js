@@ -1,9 +1,10 @@
 // Events and Archive (same layout, different selection):
-//   <body data-page="events">  → everything still to come, sorted ascending, with all details:
-//                                 exhibitions (date from today on, "Coming soon" at the end) and
-//                                 the published events (parties, openings, premieres, releases,
-//                                 drops – src/collections/Events.ts)
-//   <body data-page="archive"> → past exhibitions, newest first
+//   <body data-page="events">  → /events: everything still to come, sorted ascending, with all
+//                                 details: exhibitions (date from today on, "Coming soon" at the
+//                                 end) and the published events (parties, openings, premieres,
+//                                 releases, drops – src/collections/Events.ts)
+//   <body data-page="archive"> → /exhibitions?view=archive: past exhibitions, newest first
+// On any other page (the cards view of /exhibitions loads this script too) it does nothing.
 //
 // Per exhibition: all posters side by side, title, date, time, location,
 // description and the link to the exhibition (when locked: only a notice,
@@ -214,4 +215,6 @@ async function startEvents() {
   });
 }
 
-startEvents();
+if (document.body.dataset.page === "events" || isArchive) {
+  startEvents();
+}

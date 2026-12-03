@@ -1,14 +1,30 @@
-// "/exhibitions" – list of all public exhibitions
+// "/exhibitions" – the exhibitions in two views (tabs):
+//   /exhibitions               all public exhibitions as cards
+//   /exhibitions?view=archive  the archive: past exhibitions with posters and details
+// The lists themselves are rendered by public/js/exhibitions.js and public/js/events.js.
 import { renderStaticPage } from '@/lib/static-page'
 import { SITE_NAME } from '@/lib/site-identity'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+const CURRENT = ' aria-current="page"'
+
+export async function GET(request: Request) {
+  const archive = new URL(request.url).searchParams.get('view') === 'archive'
+
   return renderStaticPage({
     template: 'exhibitions.html',
-    path: '/exhibitions',
-    title: `Exhibitions – ${SITE_NAME}`,
-    description: `All photo and video exhibitions on ${SITE_NAME}: trips, nights out and everything in between.`,
+    path: archive ? '/exhibitions?view=archive' : '/exhibitions',
+    section: 'exhibitions',
+    title: archive ? `Archive – ${SITE_NAME}` : `Exhibitions – ${SITE_NAME}`,
+    description: archive
+      ? `Posters and dates of past ${SITE_NAME} exhibitions.`
+      : `All photo and video exhibitions on ${SITE_NAME}: trips, nights out and everything in between.`,
+    values: () => ({
+      page: archive ? 'archive' : 'exhibitions',
+      listClass: archive ? 'event_list' : 'card_grid',
+      currentAll: archive ? '' : CURRENT,
+      currentArchive: archive ? CURRENT : '',
+    }),
   })
 }
