@@ -4,11 +4,11 @@
 // order confirmation (durable medium).
 //
 // Text format (admin textarea): blank line = new paragraph, "## " = heading,
-// a block whose lines all start with "— " or "- " = list.
+// a block whose lines all start with "— " or "- " = list (src/lib/text-format.ts).
 import type { Site } from '../../payload-types'
-import { escapeHtml } from '../render-template'
 import { serverUrl } from '../site-identity'
-import { normalizeNewlines, operatorAddressLines, splitParagraphs } from '../text'
+import { operatorAddressLines } from '../text'
+import { formattedTextToHtml, formattedTextToPlain } from '../text-format'
 import { toShopSettings } from './settings'
 
 const MISSING_OPERATOR = '[Name, address and e-mail – fill in under Site settings → Legal notice]'
@@ -127,28 +127,11 @@ export function withdrawalText(site: Site): string {
   return site.withdrawalText?.trim() || defaultWithdrawalText(site)
 }
 
-// Text format → HTML (every value escaped)
+// Text format → HTML / plain text for e-mails (shared format, src/lib/text-format.ts)
 export function legalTextToHtml(text: string): string {
-  return splitParagraphs(text)
-    .map((block) => {
-      if (block.startsWith('## ')) {
-        return `<h2>${escapeHtml(block.slice(3).trim())}</h2>`
-      }
-
-      const lines = block.split('\n').map((line) => line.trim())
-
-      if (lines.every((line) => /^(—|-)\s/.test(line))) {
-        return `<ul>${lines.map((line) => `<li>${escapeHtml(line.replace(/^(—|-)\s+/, ''))}</li>`).join('')}</ul>`
-      }
-
-      return `<p>${lines.map(escapeHtml).join('<br>')}</p>`
-    })
-    .join('\n')
+  return formattedTextToHtml(text)
 }
 
-// Text format → plain text for e-mails ("## Heading" → "HEADING")
 export function legalTextToPlain(text: string): string {
-  return normalizeNewlines(text).replace(/^## (.*)$/gm, (_, heading: string) =>
-    heading.toUpperCase(),
-  )
+  return formattedTextToPlain(text)
 }
