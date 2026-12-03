@@ -169,7 +169,7 @@ cms/
     endpoints/               custom Payload endpoints (QR, shop status, contributor terms)
     fields/                  shared field definitions
     globals/Site.ts, site/   Site settings, one file per tab
-    lib/                     server logic (seo, page values, http helpers, media lock, watermark, shop/)
+    lib/                     server logic (seo, page values, sections, hub, events, http helpers, media lock, watermark, shop/)
     migrations/              database migrations for production (generated)
     templates/, partials/    the HTML pages
     proxy.ts                 rate limits (Next.js proxy = middleware)
@@ -183,6 +183,7 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
+| change what the start page shows (poster, Coming up, tiles) | `src/lib/hub.ts`, `src/app/route.ts`, `src/templates/index.html` |
 | change header/footer on all pages | `src/templates/partials/` |
 | add a section or change the menu | `src/lib/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |

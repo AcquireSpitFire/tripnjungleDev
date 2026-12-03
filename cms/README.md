@@ -22,6 +22,17 @@ npm run dev
 
 ## Managing content
 
+**The start page** is the hub of the site and fills itself from what is entered below:
+
+1. the **poster of what comes next** – the earliest upcoming exhibition or published event that has a
+   poster, large at the top;
+2. the **slideshow** of all public exhibitions;
+3. **Coming up** – the other upcoming exhibitions and events by date (up to six, then “All events ›”);
+4. **Explore** – one tile per shown section with its teaser text and image (Site settings → Sections,
+   in that order).
+
+Events only appear on it while the section *Events* is shown.
+
 In the admin under **Exhibitions**:
 
 - New exhibition: ID (becomes part of the URL, e.g. `brasil-1` → `/exhibition/brasil-1`), title, theme,
