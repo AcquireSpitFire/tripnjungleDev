@@ -246,7 +246,7 @@ export interface User {
   /**
    * The sub pages this manager is responsible for.
    */
-  sections?: ('exhibitions' | 'shop')[] | null;
+  sections?: ('exhibitions' | 'events' | 'shop')[] | null;
   /**
    * The profile this account belongs to. The account may edit this profile and every exhibition that credits it.
    */
