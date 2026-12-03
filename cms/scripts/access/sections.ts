@@ -18,14 +18,14 @@ export async function checkSections(t: Context): Promise<void> {
   const { GET: sitemap } = await import('../../src/app/sitemap.xml/route')
   const { GET: exhibitionPage } = await import('../../src/app/exhibition/[slug]/route')
 
-  // Nothing set: Exhibitions, Archive, Events and About as before
+  // Nothing set: Exhibitions, Events and About
   await setSections([])
 
   const defaultMenu = await text(home())
 
   check(
-    'without settings the menu shows Exhibitions, Archive, Events and About',
-    ['href="/exhibitions"', 'href="/archive"', 'href="/events"', 'href="/about"'].every((link) =>
+    'without settings the menu shows Exhibitions, Events and About',
+    ['href="/exhibitions"', 'href="/events"', 'href="/about"'].every((link) =>
       defaultMenu.includes(link),
     ),
   )

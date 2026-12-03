@@ -1,4 +1,4 @@
-// Serve static pages (home, Exhibitions, Archive, About, Imprint, Privacy)
+// Serve static pages (home, Exhibitions, About, Imprint, Privacy, …)
 // from src/templates with absolute canonical/OG values and the menu (src/lib/sections.ts)
 import configPromise from '@payload-config'
 import { getPayload, type Payload } from 'payload'

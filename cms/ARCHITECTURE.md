@@ -153,6 +153,8 @@ Classic scripts sharing globals, loaded with `defer` in this order on every page
 `cart-store.js` → `shop.js`, then the page script (`script.js` home, `exhibition.js`, `photo.js`,
 `events.js`, `exhibitions.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
 `slideshow.js` / `viewer.js` where needed. Every file starts with **Needs / Provides**.
+`/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
+for its `<body data-page>`, so their top-level names must not clash.
 
 ## Folder map
 

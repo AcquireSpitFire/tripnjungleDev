@@ -907,7 +907,28 @@ header.header_compact .header_details {
 }
 
 
-/* ---------- 6c. Lists (exhibitions.html, events.html, archive.html) ---------- */
+/* ---------- 6c. Lists (exhibitions.html, events.html) ---------- */
+
+/* Exhibitions | Archive: two views of /exhibitions, plain links */
+.view_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 2rem;
+}
+
+.view_tabs a {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.view_tabs a[aria-current="page"] {
+  border-bottom-color: currentColor;
+  color: var(--text);
+}
 
 /* Exhibitions: grid of cards with cover, title, theme */
 

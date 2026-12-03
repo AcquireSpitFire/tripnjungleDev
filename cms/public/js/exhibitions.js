@@ -1,11 +1,12 @@
-// Exhibitions: grid of all public exhibitions (locked: false).
+// Exhibitions: grid of all public exhibitions (locked: false) – the first view of /exhibitions
+// (<body data-page="exhibitions">; the archive view is rendered by events.js).
 // Every card shows the cover, the title and the theme.
 // Click → straight to the exhibition.
 //
 // Needs:    data.js, elements.js
 // Provides: –
 
-const listElement = document.getElementById("list");
+const cardList = document.getElementById("list");
 
 function createCard(exhibition, index) {
   const card = document.createElement("a");
@@ -63,7 +64,7 @@ async function startExhibitions() {
   try {
     exhibitions = await loadExhibitions();
   } catch (error) {
-    listElement.textContent = "Exhibitions could not be loaded.";
+    cardList.textContent = "Exhibitions could not be loaded.";
     console.error(error);
     return;
   }
@@ -71,13 +72,15 @@ async function startExhibitions() {
   const open = exhibitions.filter((exhibition) => !isLocked(exhibition));
 
   if (open.length === 0) {
-    listElement.textContent = "No exhibitions available yet.";
+    cardList.textContent = "No exhibitions available yet.";
     return;
   }
 
   open.forEach((exhibition, index) => {
-    listElement.appendChild(createCard(exhibition, index));
+    cardList.appendChild(createCard(exhibition, index));
   });
 }
 
-startExhibitions();
+if (document.body.dataset.page === "exhibitions") {
+  startExhibitions();
+}

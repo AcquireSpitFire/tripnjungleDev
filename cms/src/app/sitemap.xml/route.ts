@@ -25,7 +25,7 @@ export async function GET() {
     // The shown sections only (src/lib/sections.ts, Site settings → Sections)
     ...visibleSections(site).flatMap((section) => [
       { loc: base + section.path, priority: section.priority },
-      ...(section.moreMenuLinks || []).map((link) => ({ loc: base + link.path, priority: '0.5' })),
+      ...(section.morePages || []).map((path) => ({ loc: base + path, priority: '0.5' })),
     ]),
     { loc: base + '/imprint', priority: '0.1' },
     { loc: base + '/privacy', priority: '0.1' },
