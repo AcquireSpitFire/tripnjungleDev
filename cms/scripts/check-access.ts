@@ -27,6 +27,7 @@ import { checkSections } from './access/sections'
 import { checkEvents } from './access/events'
 import { checkExhibitionsPage } from './access/exhibitions-page'
 import { checkHub } from './access/hub'
+import { checkRadio } from './access/radio'
 
 const AREAS = [
   checkAccounts,
@@ -49,6 +50,7 @@ const AREAS = [
   checkEvents,
   checkExhibitionsPage,
   checkHub,
+  checkRadio,
 ]
 
 async function run() {
