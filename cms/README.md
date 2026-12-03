@@ -175,7 +175,7 @@ addresses cannot be changed. Only admins delete orders; keep them for the retent
 Stripe confirms them. Problems (e-mail not sent, amount differs) are noted in *Internal note*.
 
 **Withdrawal:** `/withdrawal` shows the instructions, the model form and the withdrawal function required
-since 19 June 2026 (name, order number, e-mail, “Confirm withdrawal”) – every page links it in the footer
+since 19 June 2026 (name, order number, e-mail, “Confirm withdrawal”) – the start page and the shop pages (exhibition, photo, cart, terms) link it in the footer
 (“Withdraw from contract here”), every order confirmation too, and the form also works without JavaScript.
 The order then shows “Withdrawal received” (a second withdrawal is added below, the date of the first
 stays); the buyer and the shop get an e-mail.

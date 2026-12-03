@@ -1,5 +1,6 @@
 // Access checks – Legal (run by scripts/check-access.ts): e-mail required for the shop, product
-// safety details, withdrawal function on every page and without JavaScript, customs notice,
+// safety details, withdrawal function on the shop pages and the start page and without JavaScript,
+// customs notice,
 // contact point and report link, texts
 import type { AnyDoc, Context, SentMail } from './context'
 
@@ -110,15 +111,17 @@ export async function checkLegal(t: Context): Promise<void> {
     ),
   )
 
-  // Withdrawal function: a link on every page, and the form also works without JavaScript
+  // Withdrawal function: linked on the start page and the shop pages (footer-shop partial), and the
+  // form also works without JavaScript
   const { renderTemplate } = await import('../../src/lib/render-template')
+  const linksWithdrawal = (template: string) =>
+    renderTemplate(template, { title: 'x' }).includes('>Withdraw from contract here</a>')
 
   check(
-    'every page links "Withdraw from contract here"',
-    renderTemplate('about.html', { title: 'x' }).includes('>Withdraw from contract here</a>') &&
-      renderTemplate('exhibition.html', { title: 'x' }).includes(
-        '>Withdraw from contract here</a>',
-      ),
+    'the start page and the shop pages link "Withdraw from contract here", other pages not',
+    ['index.html', 'exhibition.html', 'photo.html', 'cart.html', 'terms.html'].every(
+      linksWithdrawal,
+    ) && !linksWithdrawal('about.html'),
   )
 
   const { POST: withdrawalPage } = await import('../../src/app/withdrawal/route')
