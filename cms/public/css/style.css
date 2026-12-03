@@ -372,8 +372,8 @@ video {
   letter-spacing: 0.1em;
 }
 
-/* Phones: "Coming up" as one row of smaller posters to swipe through (about two and a half
-   visible, so it is clear there is more), so many posters never push "Explore" far down */
+/* Phones: "Coming up" as one row of posters to swipe through – large enough to read, about one
+   and a half visible so it is clear there is more – so many posters never push "Explore" far down */
 @media (max-width: 600px) {
   .coming_up .upcoming {
     display: flex;
@@ -392,19 +392,13 @@ video {
   }
 
   .coming_up .upcoming > * {
-    flex: 0 0 40%;
+    flex: 0 0 68%;
     scroll-snap-align: start;
   }
 
   .coming_up .upcoming_caption {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     letter-spacing: 0.05em;
-  }
-
-  .coming_up .upcoming_placeholder {
-    padding: 0.5rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
   }
 }
 

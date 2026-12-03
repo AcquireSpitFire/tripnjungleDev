@@ -216,7 +216,7 @@ export function comingUpHtml(
     const image = item.poster
       ? imageHtml(item.poster, {
           size: 'medium',
-          sizes: '(max-width: 600px) 40vw, 25vw',
+          sizes: '(max-width: 600px) 70vw, 25vw',
           alt: item.poster.alt || `Poster: ${item.title}`,
           lazy: true,
         })
