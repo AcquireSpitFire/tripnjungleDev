@@ -2,6 +2,7 @@
 // in the HTML right away (search engines, no jumping while loading):
 //   - the poster of what comes next (exhibition or event), large, above the slideshow
 //   - "Coming up": the other upcoming exhibitions and events, by date
+//   - one tile per shown section (Site settings → Sections: order, teaser text and image)
 // Everything is loaded the way an anonymous visitor sees it. The slideshow itself stays in
 // public/js/script.js; poster links with an intro video carry data-intro for public/js/intro.js.
 import type { Payload } from 'payload'
@@ -10,7 +11,7 @@ import type { Event, Exhibition, Media } from '../payload-types'
 import { eventKindLabel, findUpcomingEvents } from './events'
 import { escapeHtml } from './render-template'
 import { asMedia, findPublicExhibitions, hasUpcomingDate, isImage } from './seo'
-import { isSectionShown } from './sections'
+import { isSectionShown, visibleSections } from './sections'
 import type { SiteSettings } from './site-settings'
 import { getYouTubeId } from './youtube'
 
@@ -227,6 +228,53 @@ export function comingUpHtml(
     '<h2 class="section_title" id="coming_up_title">Coming up</h2>' +
     `<div class="upcoming">${entries.join('')}</div>` +
     (eventsShown ? '<p class="coming_up_all"><a href="/events">All events ›</a></p>' : '') +
+    '</section>'
+  )
+}
+
+// One tile per shown section, in the order of Site settings → Sections. The teaser images are
+// loaded as a visitor: only public ones are shown (they are public while their section is).
+export async function sectionTilesHtml(payload: Payload, settings: SiteSettings): Promise<string> {
+  const sections = visibleSections(settings)
+  const imageIds = sections
+    .map((section) => section.teaserImageId)
+    .filter((id): id is number | string => id !== null)
+  const { docs: images } = imageIds.length
+    ? await payload.find({
+        collection: 'media',
+        where: { id: { in: imageIds } },
+        depth: 0,
+        limit: imageIds.length,
+        overrideAccess: false,
+      })
+    : { docs: [] as Media[] }
+  const imageById = new Map(images.map((image) => [String(image.id), image]))
+
+  const tiles = sections.map((section) => {
+    const image =
+      section.teaserImageId === null ? null : imageById.get(String(section.teaserImageId)) || null
+    const visual = isImage(image)
+      ? imageHtml(image, {
+          size: 'medium',
+          sizes: '(max-width: 600px) 100vw, 33vw',
+          alt: '',
+          lazy: true,
+        })
+      : '<span class="tile_placeholder" aria-hidden="true"></span>'
+
+    return (
+      `<a class="tile" href="${escapeHtml(section.path)}">` +
+      visual +
+      `<h3 class="tile_title">${escapeHtml(section.label)}</h3>` +
+      (section.teaserText ? `<p class="tile_text">${escapeHtml(section.teaserText)}</p>` : '') +
+      '</a>'
+    )
+  })
+
+  return (
+    '<section class="sections" aria-labelledby="sections_title">' +
+    '<h2 class="section_title" id="sections_title">Explore</h2>' +
+    `<div class="tile_grid">${tiles.join('')}</div>` +
     '</section>'
   )
 }

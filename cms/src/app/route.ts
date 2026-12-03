@@ -1,6 +1,7 @@
-// "/" – home page (the hub) from src/templates/index.html: poster of what comes next and
-// "Coming up" from the server (src/lib/hub.ts), the slideshow in the browser (public/js/script.js)
-import { comingUpHtml, findComingUp, frontPosterHtml } from '@/lib/hub'
+// "/" – home page (the hub) from src/templates/index.html: poster of what comes next, "Coming up"
+// and the section tiles from the server (src/lib/hub.ts), the slideshow in the browser
+// (public/js/script.js)
+import { comingUpHtml, findComingUp, frontPosterHtml, sectionTilesHtml } from '@/lib/hub'
 import { isSectionShown } from '@/lib/sections'
 import { renderStaticPage } from '@/lib/static-page'
 import { SITE_NAME } from '@/lib/site-identity'
@@ -13,12 +14,16 @@ export async function GET() {
     path: '/',
     title: `${SITE_NAME} – Photo & video exhibitions`,
     values: async (settings, payload) => {
-      const items = await findComingUp(payload, settings)
+      const [items, sectionTiles] = await Promise.all([
+        findComingUp(payload, settings),
+        sectionTilesHtml(payload, settings),
+      ])
       const front = frontPosterHtml(items)
 
       return {
         frontPoster: front.html,
         comingUp: comingUpHtml(items, front.item, isSectionShown(settings, 'events')),
+        sectionTiles,
       }
     },
     // Description: Site settings → Site description, otherwise the default text

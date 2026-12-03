@@ -373,6 +373,47 @@ video {
   letter-spacing: 0.1em;
 }
 
+/* "Explore": one tile per section (teaser image, name, teaser text) */
+.sections {
+  margin-top: 4rem;
+}
+
+.tile_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: 1.5rem;
+}
+
+.tile {
+  display: block;
+}
+
+.tile img,
+.tile_placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--frame);
+}
+
+.tile_title {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tile_text {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
 /* Slideshow of the home page: as large as fits on one screen below the header */
 .hub .slide_content > * {
   width: min(100%, max(14rem, 100vh - 14.36rem - 6px) * 3 / 2);
