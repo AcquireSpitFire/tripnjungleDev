@@ -26,8 +26,8 @@ export type SectionDefinition = {
   shownByDefault: boolean
   // Priority in the sitemap
   priority: string
-  // Further pages of the section that get their own menu entry right after it
-  moreMenuLinks?: readonly { path: string; label: string }[]
+  // Further fixed pages of the section for the sitemap (not in the menu)
+  morePages?: readonly string[]
 }
 
 export const SECTIONS: readonly SectionDefinition[] = [
@@ -38,7 +38,7 @@ export const SECTIONS: readonly SectionDefinition[] = [
     alwaysShown: true,
     shownByDefault: true,
     priority: '0.8',
-    moreMenuLinks: [{ path: '/archive', label: 'Archive' }],
+    morePages: ['/exhibitions?view=archive'],
   },
   { key: 'events', path: '/events', label: 'Events', shownByDefault: true, priority: '0.8' },
   { key: 'about', path: '/about', label: 'About', shownByDefault: true, priority: '0.3' },
@@ -116,10 +116,7 @@ export function teaserImageIds(settings: SectionSettings): (number | string)[] {
 
 // <li> entries of the main menu (src/templates/partials/nav.html → {{{navItems}}})
 export function navItemsHtml(settings: SectionSettings): string {
-  const links = [
-    { path: '/', label: 'Home' },
-    ...visibleSections(settings).flatMap((section) => [section, ...(section.moreMenuLinks || [])]),
-  ]
+  const links = [{ path: '/', label: 'Home' }, ...visibleSections(settings)]
 
   return links
     .map((link) => `<li><a href="${escapeHtml(link.path)}">${escapeHtml(link.label)}</a></li>`)
