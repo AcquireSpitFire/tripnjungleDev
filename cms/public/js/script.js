@@ -70,8 +70,7 @@ function findNextExhibition(exhibitions) {
   return upcoming[0];
 }
 
-// The poster takes the place of the slideshow, the slideshow moves below it.
-// The page then no longer fits on one screen and scrolls.
+// The poster comes first, the slideshow below it.
 // The poster is the most important image of the page: large version, high priority.
 function showPoster(exhibition) {
   posterContainer.appendChild(
@@ -82,7 +81,6 @@ function showPoster(exhibition) {
     }),
   );
   posterContainer.hidden = false;
-  document.documentElement.classList.replace("fit", "has_poster");
 }
 
 // All upcoming posters below the slideshow, sorted by date.
