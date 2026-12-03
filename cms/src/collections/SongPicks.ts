@@ -42,9 +42,16 @@ export const REFERENCE_ROLES = [
   { label: 'Other', value: 'other' },
 ] as const
 
-// At most one listen link per service: the first one is the player, the others "Also on …"
-function oneLinkPerService(rows: unknown): true | string {
-  const providers = (Array.isArray(rows) ? rows : [])
+// At least one listen link and at most one per service: the first one is the player, the others
+// "Also on …". (A custom validate replaces Payload's own minRows check, so it is repeated here.)
+function listenLinksRule(rows: unknown): true | string {
+  const list = Array.isArray(rows) ? rows : []
+
+  if (!list.length) {
+    return 'Add at least one link to listen to the song.'
+  }
+
+  const providers = list
     .map((row) => parseMusicLink((row as { url?: unknown })?.url)?.provider)
     .filter(Boolean)
 
@@ -149,7 +156,7 @@ export const SongPicks: CollectionConfig = {
       type: 'array',
       minRows: 1,
       maxRows: 3,
-      validate: oneLinkPerService,
+      validate: listenLinksRule,
       admin: {
         description:
           'The song on Spotify, SoundCloud and/or YouTube. The first link is the player on the page, the others appear as “Also on …”.',
