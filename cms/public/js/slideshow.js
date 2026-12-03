@@ -1,7 +1,7 @@
 // The slideshow of the home page (script.js) and of the exhibition page (exhibition.js):
 // one item after the other, dots, arrows, swipe, arrow keys, next item after 5 seconds
-// (videos: when they end), and a button to pause it (WCAG 2.2.2). Visitors who asked their system
-// for reduced motion get it paused from the start.
+// (videos: when they end). It holds still under the mouse and while it has the keyboard focus;
+// visitors who asked their system for reduced motion get it paused from the start.
 //
 // Needs:    –
 // Provides: createSlideshow(options)
@@ -29,35 +29,33 @@ function createSlideshow(options) {
   function startTimer() {
     clearTimeout(timer);
 
-    if (items.length > 1 && !paused) {
+    if (items.length > 1 && !paused && !held) {
       timer = setTimeout(next, SLIDE_DURATION);
     }
   }
 
-  const pauseButton = document.createElement("button");
+  // No pause button: the slideshow holds still while the mouse is over it or something in it has
+  // the keyboard focus, and moves on again afterwards
+  let held = false;
+  const area = content.parentElement || content;
 
-  // The label says what a click does
-  function updatePauseButton() {
-    pauseButton.textContent = paused ? "Play slideshow" : "Pause slideshow";
+  function hold() {
+    held = true;
+    clearTimeout(timer);
   }
 
-  pauseButton.type = "button";
-  pauseButton.className = "slideshow_pause";
-  pauseButton.addEventListener("click", () => {
-    paused = !paused;
-    updatePauseButton();
+  function release() {
+    held = false;
 
-    if (paused) {
-      clearTimeout(timer);
-    } else {
+    if (!content.querySelector("video")) {
       startTimer();
     }
-  });
-
-  if (items.length > 1) {
-    updatePauseButton();
-    dots.insertAdjacentElement("afterend", pauseButton);
   }
+
+  area.addEventListener("mouseenter", hold);
+  area.addEventListener("mouseleave", release);
+  area.addEventListener("focusin", hold);
+  area.addEventListener("focusout", release);
 
   function updateDots() {
     dots.innerHTML = "";

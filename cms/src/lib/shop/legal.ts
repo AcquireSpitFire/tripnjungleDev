@@ -96,9 +96,11 @@ We ship the prints carefully packed to the address you entered. The delivery tim
 
 The prints remain our property until they have been paid in full.
 
-## 7. Right of withdrawal
+## 7. Right of withdrawal and refunds
 
 As a consumer you have a statutory right of withdrawal of 14 days. Details, the model withdrawal form and the withdrawal function: ${base}/withdrawal.
+
+Apart from this statutory right and the statutory warranty, prints are not refunded or exchanged. The direct cost of returning goods is paid by the buyer.
 
 ## 8. Warranty
 

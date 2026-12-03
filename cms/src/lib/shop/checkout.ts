@@ -322,7 +322,7 @@ export async function createCheckout(
         custom_text: {
           submit: {
             message:
-              `By clicking “Pay” you place a binding order with ${seller} under our terms (${base}/terms). Right of withdrawal: ${base}/withdrawal. ${quote.vatNote}.${quote.customsNote ? ' ' + quote.customsNote : ''}`.slice(
+              `By clicking “Pay” you place a binding order with ${seller} under our terms (${base}/terms). No refunds apart from the statutory right of withdrawal: ${base}/withdrawal. ${quote.vatNote}.${quote.customsNote ? ' ' + quote.customsNote : ''}`.slice(
                 0,
                 1200,
               ),

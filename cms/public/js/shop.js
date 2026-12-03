@@ -173,14 +173,14 @@ function createOffersList(offers, context) {
   return list;
 }
 
-// "Shipping costs and delivery time in the cart · Terms · Right of withdrawal"
+// "Shipping costs and delivery time in the cart · Terms" (refund policy and withdrawal: in the cart)
 function createShopLinks() {
   const note = document.createElement("p");
 
   note.className = "print_links";
   note.innerHTML =
     'Shipping costs and delivery time are shown in the <a href="/cart">cart</a> · ' +
-    '<a href="/terms">Terms</a> · <a href="/withdrawal">Right of withdrawal</a>';
+    '<a href="/terms">Terms</a>';
 
   return note;
 }
