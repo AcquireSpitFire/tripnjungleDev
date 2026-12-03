@@ -1,14 +1,15 @@
-// "/archive" – posters of past exhibitions
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
+// "/archive" – moved: the archive is a view of the exhibitions page since release 4.2.
+// Permanent redirect, so old links, bookmarks and search results land on the new address.
+import { serverUrl } from '@/lib/site-identity'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
-  return renderStaticPage({
-    template: 'archive.html',
-    path: '/archive',
-    title: `Archive – ${SITE_NAME}`,
-    description: `Posters and dates of past ${SITE_NAME} exhibitions.`,
+export function GET() {
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: serverUrl() + '/exhibitions?view=archive',
+      'Cache-Control': 'public, max-age=86400',
+    },
   })
 }
