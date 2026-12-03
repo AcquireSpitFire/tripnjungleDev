@@ -286,11 +286,10 @@ video {
 
 /* ---------- 5. Home page (index.html) ---------- */
 
-/* The home page is the hub (<html class="hub">): the poster of what comes next, the slideshow
-   of the exhibitions, "Coming up" and the tiles of the sections. It scrolls like every page. */
+/* The home page is the hub (<html class="hub">): the poster of what comes next, "Coming up" and
+   the tiles of the sections. It scrolls like every page. */
 
-/* Poster of the next exhibition or event (portrait). It fills the first screen, the slideshow
-   follows below it. */
+/* Poster of the next exhibition or event (portrait). It fills the first screen. */
 
 .poster {
   --poster-max-height: max(20rem, 100svh - 12rem);   /* space below title and welcome text */
@@ -412,16 +411,6 @@ video {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
-}
-
-/* Slideshow of the home page: as large as fits on one screen below the header */
-.hub .slide_content > * {
-  width: min(100%, max(14rem, 100vh - 14.36rem - 6px) * 3 / 2);
-  margin-inline: auto;
-}
-
-.hub .slide_content > a:not(.slide_link) {
-  display: block;
 }
 
 /* Slideshow: arrow | image | arrow, dots below */

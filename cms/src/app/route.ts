@@ -1,6 +1,5 @@
 // "/" – home page (the hub) from src/templates/index.html: poster of what comes next, "Coming up"
-// and the section tiles from the server (src/lib/hub.ts), the slideshow in the browser
-// (public/js/script.js)
+// and the section tiles, all from the server (src/lib/hub.ts)
 import { comingUpHtml, findComingUp, frontPosterHtml, sectionTilesHtml } from '@/lib/hub'
 import { isSectionShown } from '@/lib/sections'
 import { renderStaticPage } from '@/lib/static-page'

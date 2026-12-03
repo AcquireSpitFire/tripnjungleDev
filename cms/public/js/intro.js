@@ -23,7 +23,7 @@
 // Note on quality: 1080p is requested (vq + setPlaybackQuality), but
 // YouTube decides itself what it actually plays.
 //
-// Needs:    data.js, elements.js, consent.js; window.pauseSlideshow/resumeSlideshow (script.js, if there)
+// Needs:    data.js, elements.js, consent.js
 // Provides: –
 
 (function () {
@@ -121,9 +121,6 @@
     overlayElement.remove();
     overlayElement = null;
     document.documentElement.classList.remove("intro_open");
-
-    // Home page: let the slideshow continue
-    window.resumeSlideshow?.();
   }
 
   function goToExhibition(exhibition) {
@@ -316,7 +313,6 @@
     }
 
     closeIntro();
-    window.pauseSlideshow?.();
 
     overlayElement = buildOverlay(exhibition, videoId);
     document.body.appendChild(overlayElement);

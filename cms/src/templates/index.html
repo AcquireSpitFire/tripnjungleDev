@@ -16,17 +16,6 @@
 		<!-- Poster of what comes next (exhibition or event), from the server (src/lib/hub.ts).
 		     Empty if nothing with a poster is planned. -->
 		{{{frontPoster}}}
-		<div id="slideshow" class="slideshow">
-
-			<button id="prev" class="nav prev" aria-label="Previous">‹</button>
-
-			<div id="slide_content" class="slide_content"></div>
-
-			<button id="next" class="nav next" aria-label="Next">›</button>
-
-			<div id="dots"></div>
-
-		</div>
 		<!-- "Coming up": the other upcoming exhibitions and events by date (src/lib/hub.ts).
 		     Empty if nothing else is planned. -->
 		{{{comingUp}}}
@@ -37,8 +26,6 @@
 {{> footer-shop}}
 
 {{> scripts}}
-	<script defer src="/js/slideshow.js"></script>
 	<script defer src="/js/intro.js"></script>
-	<script defer src="/js/script.js"></script>
 </body>
 </html>
