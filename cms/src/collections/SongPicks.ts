@@ -1,8 +1,14 @@
-import type { CollectionConfig, Where } from 'payload'
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  CollectionConfig,
+  Where,
+} from 'payload'
 
 import { canManageRadio } from '../access/roles'
 import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
+import { songPickImageIds, syncMediaLocks } from '../lib/media-lock'
 import { parseMusicLink, validateMusicLink } from '../lib/music-links'
 import { limitPublicQueries } from '../lib/query-limits'
 
@@ -45,6 +51,21 @@ function oneLinkPerService(rows: unknown): true | string {
   return new Set(providers).size === providers.length || 'One link per service is enough.'
 }
 
+// The image used now and the one removed by this change (or the status changed): both may change
+// their lock state
+const syncImageAfterChange: CollectionAfterChangeHook = async ({ doc, previousDoc, req }) => {
+  await syncMediaLocks(req, [...songPickImageIds(doc), ...songPickImageIds(previousDoc)])
+
+  return doc
+}
+
+// The deleted pick no longer counts: its image is locked unless used elsewhere
+const syncImageAfterDelete: CollectionAfterDeleteHook = async ({ doc, req }) => {
+  await syncMediaLocks(req, songPickImageIds(doc))
+
+  return doc
+}
+
 export const SongPicks: CollectionConfig = {
   slug: 'song-picks',
   labels: { singular: 'Song of the month', plural: 'Songs of the month' },
@@ -66,6 +87,8 @@ export const SongPicks: CollectionConfig = {
     // Page size for visitors at most 100 (src/lib/query-limits.ts)
     beforeOperation: [limitPublicQueries],
     beforeChange: [requireAcceptedTerms, auditHook()],
+    afterChange: [syncImageAfterChange],
+    afterDelete: [syncImageAfterDelete],
   },
   fields: [
     {
