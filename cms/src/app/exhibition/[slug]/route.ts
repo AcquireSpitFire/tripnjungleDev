@@ -9,6 +9,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { sectionValues } from '@/lib/sections'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
 import {
   artistsJsonLd,
@@ -65,11 +66,13 @@ function preloadFirstImage(exhibition: Exhibition): string {
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const payload = await getPayload({ config: configPromise })
+  const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const notFound = () =>
     htmlResponse(
       renderTemplate('exhibition.html', {
+        ...nav,
         ogType: 'article',
         title: 'Exhibition not found – ' + SITE_NAME,
         description: SITE_DESCRIPTION,
@@ -132,6 +135,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 
   return htmlResponse(
     renderTemplate('exhibition.html', {
+      ...nav,
       ogType: 'article',
       title: `${exhibition.title}${exhibition.theme ? ' – ' + exhibition.theme : ''} – ${SITE_NAME}`,
       description,

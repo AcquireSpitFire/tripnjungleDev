@@ -312,6 +312,10 @@ Accepted on purpose (known, low risk):
 In the admin under **Site settings** (globals); fill in everything before going live:
 
 - **About**: site description for search engines, About text (blank line = paragraph), contact e-mail.
+- **Sections**: which sections of the website are shown (menu, start page, sitemap) and in which order
+  (drag the rows), each with a teaser text and image for the start page. Exhibitions are always shown;
+  a section that is not listed keeps its default (new sections stay hidden). A hidden section's pages
+  answer “not found”. How to add a new section: [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section).
 - **Legal notice**: country (Germany/Austria, controls the legal references), name, address,
   e-mail, phone, legal form/register/VAT ID if applicable, person responsible under § 18 MStV (Germany only).
 - **Privacy**: hosting provider (name, address, server location, based outside the EU yes/no, link to

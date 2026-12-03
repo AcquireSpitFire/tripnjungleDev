@@ -5,7 +5,8 @@
 //   - as a poster of an exhibition that is not in "planning"
 //   - as cover or gallery item of an exhibition whose content is open
 //     (public or locked with link, not in planning)
-// or as the portrait of an artist profile.
+// or as the portrait of an artist profile, or as the teaser image of a shown section
+// (Site settings → Sections, src/lib/sections.ts).
 // Otherwise it is locked. Without login the API and the file route only
 // deliver media with locked: false (see src/collections/Media.ts).
 //
@@ -15,7 +16,8 @@
 import { ValidationError, type PayloadRequest } from 'payload'
 
 import { canManageExhibitions, getUserId } from '../access/roles'
-import type { Exhibition, Media } from '../payload-types'
+import type { Exhibition, Media, Site } from '../payload-types'
+import { teaserImageIds } from './sections'
 import { isOffered, isSellableMedia } from './shop/catalog'
 import { contentIsOpen, getRelease, toId, type Ref } from './visibility'
 import { watermarkKey, watermarkSettings, watermarkSourceId } from './watermark'
@@ -153,6 +155,12 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     }
   }
 
+  const site = await req.payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true, req })
+
+  for (const id of teaserImageIds(site)) {
+    open.add(String(id))
+  }
+
   const { docs: media } = await req.payload.find({
     collection: 'media',
     where: { id: { in: ids } },
@@ -162,7 +170,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     req,
   })
 
-  const sale = await saleState(req, exhibitions)
+  const sale = await saleState(req, exhibitions, site)
 
   for (const medium of media) {
     const locked = !open.has(String(medium.id))
@@ -191,6 +199,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
 async function saleState(
   req: PayloadRequest,
   exhibitions: Pick<Exhibition, 'id' | 'gallery' | 'watermark'>[],
+  site: Site,
 ): Promise<{ forSale: Set<string>; keyFor: (medium: Media) => string }> {
   const forSale = new Set<string>()
 
@@ -208,7 +217,6 @@ async function saleState(
     return { forSale, keyFor: () => '' }
   }
 
-  const site = await req.payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true, req })
   const settings = watermarkSettings(site)
   const sourceOf = new Map(
     [...forSale].map((id) => [id, watermarkSourceId(id, exhibitions, site.watermarkImage)]),

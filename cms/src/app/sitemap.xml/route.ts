@@ -5,6 +5,7 @@ import { getPayload } from 'payload'
 
 import { escapeHtml } from '@/lib/render-template'
 import { absolute, asMedia, findAllPublicExhibitions, imageUrl } from '@/lib/seo'
+import { visibleSections } from '@/lib/sections'
 import { serverUrl } from '@/lib/site-identity'
 import { toId } from '@/lib/visibility'
 
@@ -17,12 +18,15 @@ export async function GET() {
   const base = serverUrl()
   const exhibitions = await findAllPublicExhibitions(payload)
 
+  const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
+
   const entries: Entry[] = [
     { loc: base + '/', priority: '1.0' },
-    { loc: base + '/exhibitions', priority: '0.8' },
-    { loc: base + '/events', priority: '0.8' },
-    { loc: base + '/archive', priority: '0.5' },
-    { loc: base + '/about', priority: '0.3' },
+    // The shown sections only (src/lib/sections.ts, Site settings → Sections)
+    ...visibleSections(site).flatMap((section) => [
+      { loc: base + section.path, priority: section.priority },
+      ...(section.moreMenuLinks || []).map((link) => ({ loc: base + link.path, priority: '0.5' })),
+    ]),
     { loc: base + '/imprint', priority: '0.1' },
     { loc: base + '/privacy', priority: '0.1' },
     { loc: base + '/terms', priority: '0.1' },

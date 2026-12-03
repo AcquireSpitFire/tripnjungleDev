@@ -870,6 +870,24 @@ export interface Site {
    */
   aboutText?: string | null;
   contactEmail?: string | null;
+  /**
+   * Drag to change the order in the menu and on the start page. A section not listed here keeps its default: Exhibitions, Events and About are shown, new sections stay hidden until you add them here and tick “Shown”.
+   */
+  sections?:
+    | {
+        section: 'exhibitions' | 'events' | 'about';
+        /**
+         * Off = not in the menu, not on the start page, its pages answer “not found”.
+         */
+        shown?: boolean | null;
+        teaserText?: string | null;
+        /**
+         * Becomes public as soon as the section is shown.
+         */
+        teaserImage?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   jurisdiction: 'de' | 'at';
   operatorName?: string | null;
   operatorStreet?: string | null;
@@ -1029,6 +1047,15 @@ export interface SiteSelect<T extends boolean = true> {
   siteDescription?: T;
   aboutText?: T;
   contactEmail?: T;
+  sections?:
+    | T
+    | {
+        section?: T;
+        shown?: T;
+        teaserText?: T;
+        teaserImage?: T;
+        id?: T;
+      };
   jurisdiction?: T;
   operatorName?: T;
   operatorStreet?: T;

@@ -97,6 +97,27 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 - **Formatting**: Prettier (`npm run format`); line endings stay as they are (Windows working copies
   use CRLF, the repository LF).
 
+## Add a section
+
+The website is split into sections (Exhibitions, Events, About, …). The menu, the sitemap and the
+start page tiles come from one list, `SECTIONS` in `src/lib/sections.ts`, combined with **Site
+settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio”:
+
+1. **List entry**: add the key to `SectionKey` and an entry to `SECTIONS` (`path`, `label`,
+   `priority`, `shownByDefault: false` so it stays hidden until it is ready). Run
+   `npm run generate:types` and `npm run migrate:create -- <name>`: the key is a new option of the
+   select in Site settings → Sections.
+2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/templates/` and, if needed, a
+   page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a route that
+   renders itself `sectionPageValues(payload, '<key>')` (→ `sectionNotFound()` when it is `null`) and
+   `sectionValues(payload)` for its sub pages, so the menu is there and a hidden section answers 404.
+3. **Content**: a collection if the section has its own content (access: visitors read only published
+   documents). Media it shows publicly must be added to `syncMediaLocks` (`src/lib/media-lock.ts`).
+4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) in
+   `src/app/sitemap.xml/route.ts`.
+5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media lock).
+6. **Go live**: Site settings → Sections → add the section, tick “Shown”, add teaser text and image.
+
 ## Tests
 
 `npm run test:access` runs `scripts/check-access.ts`, which runs the areas in `scripts/access/` in
