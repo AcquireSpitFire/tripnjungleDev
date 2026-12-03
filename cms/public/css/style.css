@@ -160,11 +160,6 @@ main {
   white-space: nowrap;
 }
 
-/* Home page without poster: fixed height, the footer would steal the space */
-.fit .site_footer {
-  display: none;
-}
-
 /* Menu button: three bars top right, an × when open */
 
 .menu_toggle {
@@ -291,44 +286,10 @@ video {
 
 /* ---------- 5. Home page (index.html) ---------- */
 
-/* Page frame: <html class="fit">
-   The page is exactly as large as the screen and fixed in place:
-   nothing can be scrolled or moved. The image fills the space left
-   over next to header, text, link and dots. */
+/* The home page is the hub (<html class="hub">): the poster of what comes next, "Coming up" and
+   the tiles of the sections. It scrolls like every page. */
 
-.fit,
-.fit body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;   /* no rubber-band effect at the edges */
-}
-
-.fit body {
-  position: fixed;             /* prevents any shifting, also on iPhone */
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.fit header {
-  flex: none;
-}
-
-.fit main {
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.fit main > p {
-  flex: none;
-}
-
-/* Poster of the next exhibition (portrait). It fills the first screen and
-   the slideshow moves below it: <html class="has_poster"> then replaces
-   "fit" and the page scrolls normally. */
+/* Poster of the next exhibition or event (portrait). It fills the first screen. */
 
 .poster {
   --poster-max-height: max(20rem, 100svh - 12rem);   /* space below title and welcome text */
@@ -380,14 +341,106 @@ video {
   letter-spacing: 0.1em;
 }
 
-/* Slideshow below the poster: same size as without poster */
-.has_poster .slide_content > * {
-  width: min(100%, max(14rem, 100vh - 14.36rem - 6px) * 3 / 2);
-  margin-inline: auto;
+/* "Coming up" below the slideshow: heading, posters, link to all events */
+.coming_up {
+  margin-top: 4rem;
 }
 
-.has_poster .slide_content > a:not(.slide_link) {
+.coming_up .upcoming {
+  margin-top: 1.5rem;
+}
+
+/* An event without poster: its title on a poster-shaped surface */
+.upcoming_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1.41;
+  padding: 1rem;
+  background: var(--frame);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.coming_up_all {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Phones: "Coming up" as one row of posters to swipe through – large enough to read, about one
+   and a half visible so it is clear there is more – so many posters never push "Explore" far down */
+@media (max-width: 600px) {
+  .coming_up .upcoming {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-pad);
+    scrollbar-width: none;
+  }
+
+  .coming_up .upcoming::-webkit-scrollbar {
+    display: none;
+  }
+
+  .coming_up .upcoming > * {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+  }
+
+  .coming_up .upcoming_caption {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* "Explore": one tile per section (teaser image, name, teaser text) */
+.sections {
+  margin-top: 4rem;
+}
+
+.tile_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: 1.5rem;
+}
+
+.tile {
   display: block;
+}
+
+.tile img,
+.tile_placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--frame);
+}
+
+.tile_title {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tile_text {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
 }
 
 /* Slideshow: arrow | image | arrow, dots below */
@@ -399,35 +452,9 @@ video {
   gap: var(--gap);
 }
 
-.fit .slideshow {
-  flex: 1;
-  min-height: 0;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-
 .slide_content {
   min-width: 0;
   touch-action: pan-y;   /* vertical scrolls the page, horizontal swipes the slideshow */
-}
-
-/* The free space for image + link is measured (container query) */
-.fit .slide_content {
-  height: 100%;
-  container-type: size;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;   /* image centered in the free space */
-  align-items: center;
-}
-
-/* Image as large as possible: as wide as the space allows, but only so
-   tall that the link (about 2.5rem) still fits below it */
-.fit .slide_content > * {
-  width: min(100cqw, (100cqh - 2.5rem) * 3 / 2);
-}
-
-.fit .slide_content > a:not(.slide_link) {
-  display: block;
 }
 
 /* Link below the image (home page) or name of the image (exhibition) */
@@ -1137,54 +1164,7 @@ header.header_compact .header_details {
 }
 
 
-/* ---------- 8. Phone portrait ---------- */
-
-/* The landscape image is always much lower than the screen here.
-   Instead of centering it, image, link and dots form a block right
-   below the welcome text. */
-@media (max-width: 600px) and (orientation: portrait) {
-  .fit .slideshow {
-    flex: none;
-    grid-template-rows: auto auto;
-    align-content: start;
-  }
-
-  .fit .slide_content {
-    height: auto;
-    container-type: inline-size;   /* only measure the width, the height follows from the image */
-  }
-
-  .fit .slide_content > * {
-    width: 100%;
-  }
-}
-
-
-/* ---------- 9. Phone landscape (low screens) ---------- */
-
-/* Smaller gaps so the image is larger */
-@media (max-height: 500px) {
-  .fit body {
-    padding-bottom: 0.75rem;
-  }
-
-  .fit header {
-    padding-top: 0.75rem;
-    padding-bottom: 0.5rem;
-  }
-
-  .fit main > p {
-    margin-bottom: 0.5rem;
-  }
-
-  .fit .slideshow {
-    row-gap: 0.5rem;
-  }
-
-  .fit .slide_link {
-    margin-top: 0.25rem;
-  }
-}
+/* (Sections 8 and 9 held the one-screen home layout of release 3, removed in 4.2.) */
 
 
 /* ---------- 10. YouTube notice (before a video is loaded for the first time) ---------- */

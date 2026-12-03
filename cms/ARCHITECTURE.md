@@ -150,9 +150,10 @@ key and for the file – one rule in one place.
 
 Classic scripts sharing globals, loaded with `defer` in this order on every page
 (`src/templates/partials/scripts.html`): `data.js` → `elements.js` → `consent.js` → `nav.js` →
-`cart-store.js` → `shop.js`, then the page script (`script.js` home, `exhibition.js`, `photo.js`,
+`cart-store.js` → `shop.js`, then the page script (`exhibition.js`, `photo.js`,
 `events.js`, `exhibitions.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
-`slideshow.js` / `viewer.js` where needed. Every file starts with **Needs / Provides**.
+`slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built on the
+server, `src/lib/hub.ts`). Every file starts with **Needs / Provides**.
 `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
 for its `<body data-page>`, so their top-level names must not clash.
 
@@ -169,7 +170,7 @@ cms/
     endpoints/               custom Payload endpoints (QR, shop status, contributor terms)
     fields/                  shared field definitions
     globals/Site.ts, site/   Site settings, one file per tab
-    lib/                     server logic (seo, page values, http helpers, media lock, watermark, shop/)
+    lib/                     server logic (seo, page values, sections, hub, events, http helpers, media lock, watermark, shop/)
     migrations/              database migrations for production (generated)
     templates/, partials/    the HTML pages
     proxy.ts                 rate limits (Next.js proxy = middleware)
@@ -183,6 +184,7 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
+| change what the start page shows (poster, Coming up, tiles) | `src/lib/hub.ts`, `src/app/route.ts`, `src/templates/index.html` |
 | change header/footer on all pages | `src/templates/partials/` |
 | add a section or change the menu | `src/lib/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |

@@ -22,6 +22,17 @@ npm run dev
 
 ## Managing content
 
+**The start page** is the hub of the site and fills itself from what is entered below:
+
+1. the **poster of what comes next** – the earliest upcoming exhibition or published event that has a
+   poster, large at the top;
+2. **Coming up** – the other upcoming exhibitions and events by date (up to six, then “All events ›”;
+   on phones a row of posters to swipe through);
+3. **Explore** – one tile per shown section with its teaser text and image (Site settings → Sections,
+   in that order).
+
+Events only appear on it while the section *Events* is shown.
+
 In the admin under **Exhibitions**:
 
 - New exhibition: ID (becomes part of the URL, e.g. `brasil-1` → `/exhibition/brasil-1`), title, theme,
@@ -39,9 +50,9 @@ In the admin under **Exhibitions**:
   - *Locked* (default): posters and details are public (Events, home page), the exhibition itself is
     not; its files cannot be fetched.
   - *Locked with link*: like locked, but whoever knows the address `/exhibition/<ID>` sees the
-    exhibition. It is missing from the slideshow, the Exhibitions list and the sitemap and is not indexed.
+    exhibition. It is missing from the Exhibitions list and the sitemap and is not indexed.
     No password protection: the ID can be guessed, so only use it for uncritical previews.
-  - *Public*: visible to everyone, also in the slideshow, the Exhibitions list and the sitemap.
+  - *Public*: visible to everyone, also in the Exhibitions list and the sitemap.
 - Images are stored in three WebP sizes on upload (600/1280/2560 px); the original is kept.
 - Allowed file types: JPEG, PNG, WebP, AVIF, GIF, MP4, WebM, MOV. No SVG, no HEIC
   (export iPhone photos as JPEG first).
@@ -246,7 +257,8 @@ prints the `whsec_…` for `.env`.
   record of a withdrawal stays with its order.
 - **Accessibility:** as a micro-enterprise (fewer than 10 people, at most €2 million turnover) the shop is
   not bound by the accessibility acts (BaFG in Austria, BFSG in Germany); the basics are done anyway
-  (pause button of the slideshow, forms without JavaScript, alt texts).
+  (the exhibition slideshow holds still under the mouse and on keyboard focus, forms without
+  JavaScript, alt texts).
 - **Illegal content (Digital Services Act):** the legal notice names the contact point and how to report
   content; every photo page has “Report this content”. Check reports without delay, remove unlawful
   content and tell the reporter and the uploader what you decided and why.
