@@ -38,11 +38,13 @@ export function imageHtml(media: Media, options: ImageOptions): string {
       .map((name) => sizes[name])
       .find((entry) => entry?.url) || null
   const src = chosen?.url || media.url || ''
+  // Each file once: small originals get the same file for every size (never enlarged)
   const candidates = order
     .map((name) => sizes[name])
     .filter((entry): entry is SizeEntry & { url: string; width: number } =>
       Boolean(entry?.url && entry.width),
     )
+    .filter((entry, index, all) => all.findIndex((other) => other.url === entry.url) === index)
   const width = chosen?.width || media.width
   const height = chosen?.height || media.height
 
