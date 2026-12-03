@@ -723,6 +723,50 @@ main {
   }
 }
 
+/* Exhibition header: title, theme and artists fold away once the page is scrolled down
+   (header_compact, set by exhibition.js); back link, cart and menu stay */
+header:has(.header_details) {
+  transition: padding 0.3s ease;
+}
+
+header:has(.header_details) .header_inner > a {
+  transition: margin 0.3s ease;
+}
+
+.header_details {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0.3s;
+}
+
+.header_details > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+header.header_compact {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+header.header_compact .header_inner > a:not(.cart_link) {
+  margin-bottom: 0;
+}
+
+header.header_compact .header_details {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header:has(.header_details),
+  header:has(.header_details) .header_inner > a,
+  .header_details {
+    transition: none;
+  }
+}
+
 /* Phones: the cover as one large image instead of the slideshow (exhibition.js) */
 .mobile_cover {
   margin: 0 0 var(--gap);

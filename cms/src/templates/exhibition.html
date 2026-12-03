@@ -7,9 +7,14 @@
 	<header>
 		<div class="header_inner">
 			<a href="/">‹ Back to overview</a>
-			<h1 id="title">{{heading}}</h1>
-			<p id="theme">{{theme}}</p>
-			<p id="artists" class="artist_credit" hidden></p>
+			<!-- Fades out once the page is scrolled down, back at the top (exhibition.js) -->
+			<div class="header_details">
+				<div>
+					<h1 id="title">{{heading}}</h1>
+					<p id="theme">{{theme}}</p>
+					<p id="artists" class="artist_credit" hidden></p>
+				</div>
+			</div>
 		</div>
 {{> nav}}
 	</header>
