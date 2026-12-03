@@ -14,6 +14,7 @@ import * as migration_20261126_190945_login_without_lock from './20261126_190945
 import * as migration_20261126_191747_checkout_holds from './20261126_191747_checkout_holds';
 import * as migration_20261127_124907_legal_product_safety from './20261127_124907_legal_product_safety';
 import * as migration_20261203_210451_site_sections from './20261203_210451_site_sections';
+import * as migration_20261203_213311_events from './20261203_213311_events';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20261203_210451_site_sections.up,
     down: migration_20261203_210451_site_sections.down,
-    name: '20261203_210451_site_sections'
+    name: '20261203_210451_site_sections',
+  },
+  {
+    up: migration_20261203_213311_events.up,
+    down: migration_20261203_213311_events.down,
+    name: '20261203_213311_events'
   },
 ];
