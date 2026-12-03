@@ -1,0 +1,154 @@
+// Access checks – Start page as hub (run by scripts/check-access.ts): the poster of what comes
+// next, "Coming up" with exhibitions and events, the section tiles – and that none of it shows
+// what visitors may not see
+import type { AnyDoc, Context } from './context'
+
+export async function checkHub(t: Context): Promise<void> {
+  const { payload, check, file, as } = t
+  const { admin } = t.f
+
+  console.log('Start page')
+
+  const { GET: home } = await import('../../src/app/route')
+  const homeHtml = async () => (await home()).text()
+  const setSections = (sections: AnyDoc[]) =>
+    payload.updateGlobal({ slug: 'site', data: { sections }, ...as(admin) })
+  const upload = (alt: string) =>
+    payload.create({
+      collection: 'media',
+      data: { alt, rightsConfirmed: true },
+      file: file(),
+      ...as(admin),
+    }) as Promise<AnyDoc>
+
+  const partyPoster = await upload('Hub party poster')
+  const lockedPoster = await upload('Hub locked poster')
+  const openPoster = await upload('Hub open poster')
+  const teaser = await upload('Teaser')
+
+  const created: { collection: 'events' | 'exhibitions'; id: number | string }[] = []
+  const create = async (collection: 'events' | 'exhibitions', data: AnyDoc) => {
+    const doc: AnyDoc = await payload.create({ collection, data, ...as(admin) })
+
+    created.push({ collection, id: doc.id })
+
+    return doc
+  }
+
+  await create('events', {
+    title: 'Hub party',
+    slug: 'hub-party',
+    kind: 'party',
+    status: 'published',
+    date: '2099-01-01',
+    posters: [partyPoster.id],
+  })
+  await create('exhibitions', {
+    title: 'Hub locked',
+    slug: 'hub-locked',
+    release: 'scheduled',
+    date: '2099-01-02',
+    visibility: 'locked',
+    posters: [lockedPoster.id],
+  })
+  await create('exhibitions', {
+    title: 'Hub open',
+    slug: 'hub-open',
+    release: 'scheduled',
+    date: '2099-01-03',
+    visibility: 'public',
+    video: 'https://youtu.be/dQw4w9WgXcQ',
+    posters: [openPoster.id],
+  })
+  await create('events', {
+    title: '<b>Hub talk</b>',
+    slug: 'hub-talk',
+    kind: 'premiere',
+    status: 'published',
+    date: '2099-01-04',
+  })
+  await create('events', {
+    title: 'Hub secret',
+    slug: 'hub-secret',
+    kind: 'party',
+    status: 'planning',
+    date: '2099-01-01',
+  })
+
+  await setSections([])
+
+  const html = await homeHtml()
+  const front = html.slice(html.indexOf('id="front_poster"'), html.indexOf('id="slideshow"'))
+  const comingUp = html.slice(html.indexOf('class="coming_up"'), html.indexOf('class="sections"'))
+
+  check(
+    'the earliest upcoming item with a poster is the large poster (also an event)',
+    front.includes('alt="Hub party poster"') && front.includes('fetchpriority="high"'),
+  )
+  check(
+    '"Coming up" lists the other exhibitions and events by date',
+    comingUp.indexOf('Hub locked') > 0 &&
+      comingUp.indexOf('Hub locked') < comingUp.indexOf('Hub open') &&
+      comingUp.indexOf('Hub open') < comingUp.indexOf('Hub talk') &&
+      !comingUp.includes('alt="Hub party poster"'),
+  )
+  check(
+    'a locked exhibition shows its poster without a link',
+    comingUp.includes('alt="Hub locked poster"') && !html.includes('href="/exhibition/hub-locked"'),
+  )
+  check(
+    'an open exhibition with a video opens its intro from the poster',
+    comingUp.includes('href="/exhibition/hub-open" data-id="hub-open" data-intro="true"'),
+  )
+  check(
+    'an event without poster gets its kind and date in the caption',
+    comingUp.includes('Video premiere · &lt;b&gt;Hub talk&lt;/b&gt; · 4 January 2099') &&
+      comingUp.includes('class="upcoming_placeholder"'),
+  )
+  check('titles are escaped', !html.includes('<b>Hub talk</b>'))
+  check('a planned event is not on the start page', !html.includes('Hub secret'))
+  check('"Coming up" links to all events', comingUp.includes('href="/events"'))
+
+  // Section Events switched off: no events, no link to them
+  await setSections([{ section: 'events', shown: false }])
+
+  const withoutEvents = await homeHtml()
+
+  check(
+    'with Events switched off the start page shows no events',
+    !withoutEvents.includes('Hub party') &&
+      !withoutEvents.includes('Hub talk') &&
+      withoutEvents.includes('Hub open') &&
+      !withoutEvents.includes('All events'),
+  )
+  check('… and no Events tile', !withoutEvents.includes('class="tile" href="/events"'))
+
+  // Tiles: order, teaser text and image
+  await setSections([
+    { section: 'about', shown: true, teaserText: 'Who <we> are', teaserImage: teaser.id },
+    { section: 'events', shown: true },
+  ])
+
+  const tilesHtml = await homeHtml()
+  const tiles = tilesHtml.slice(tilesHtml.indexOf('class="sections"'))
+
+  check(
+    'the tiles follow the order of Site settings',
+    tiles.indexOf('href="/about"') > 0 &&
+      tiles.indexOf('href="/about"') < tiles.indexOf('href="/events"') &&
+      tiles.indexOf('href="/events"') < tiles.indexOf('href="/exhibitions"'),
+  )
+  check('a tile shows its teaser text, escaped', tiles.includes('Who &lt;we&gt; are'))
+  // The generated sizes carry the name without its extension (test-1-40x30.webp)
+  check(
+    'a tile shows its teaser image',
+    tiles.includes('<img src=') && tiles.includes(String(teaser.filename).replace(/\.[^.]+$/, '')),
+  )
+
+  // Clean up for the areas after this one
+  await setSections([])
+
+  for (const doc of created) {
+    await payload.delete({ collection: doc.collection, id: doc.id, overrideAccess: true })
+  }
+}
