@@ -31,7 +31,8 @@ In the admin under **Exhibitions**:
   files together (10, 20 or more) and save without adding rows. After saving the exhibition they appear
   as new rows at the end of “Images and videos”. Images without a name are shown without a caption.
 - **Release**:
-  - *Date*: listed under Events, in the Archive after the date.
+  - *Date*: listed under Events, after the date in the **Archive** (the second tab of `/exhibitions`,
+    `/exhibitions?view=archive`; the old address `/archive` redirects there).
   - *Coming soon*: no date, always at the end of the events and the posters on the home page.
   - *Planning*: already created and uploaded, but not visible to visitors anywhere (posters neither).
 - **Visibility**:
