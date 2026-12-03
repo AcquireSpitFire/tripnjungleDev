@@ -49,6 +49,8 @@ erDiagram
   EXHIBITIONS }o--o{ MEDIA : "posters, cover, watermark"
   EXHIBITIONS }o--o{ ARTISTS : credits
   EXHIBITIONS }o--o{ USERS : editors
+  EVENTS }o--o{ MEDIA : posters
+  EVENTS }o--o| EXHIBITIONS : "belongs to"
   ARTISTS }o--o| MEDIA : portrait
   USERS }o--o| ARTISTS : "artist profile"
   ORDERS ||--o{ ORDER_ITEM : "items (snapshot)"
@@ -60,6 +62,7 @@ erDiagram
 | Collection / global | File | What it holds |
 | --- | --- | --- |
 | Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, cover, gallery rows with **prints** |
+| Events | `src/collections/Events.ts` | parties, openings, premieres, releases, drops: date, posters, link, status *planning / published* |
 | Media | `src/collections/Media.ts` (+ `media/`) | uploads with three WebP sizes; `locked`, `forSale`, `watermarkKey` are set by the server |
 | Artists | `src/collections/Artists.ts` | profile pages `/artist/<id>` |
 | Accounts (users) | `src/collections/Users.ts` | roles, sections, contributor terms proof |
@@ -101,8 +104,9 @@ flowchart TD
 - **release**: *scheduled* (with date), *coming soon*, *planning* (invisible for visitors).
 - **visibility**: *locked* (poster and details only), *locked with link* (content only at its own
   address; the address is not secret), *public*.
-- A medium is public as soon as **any** exhibition (or artist portrait) makes it public; the state is
-  recomputed from all exhibitions on every change (`syncMediaLocks`), so it can never drift.
+- A medium is public as soon as **any** exhibition (or artist portrait, poster of a published event,
+  teaser image of a shown section) makes it public; the state is recomputed from all of them on every
+  change (`syncMediaLocks`), so it can never drift.
 - Artists and editors may only **add** media that are public already or their own uploads
   (`assertMediaMayBeAdded`) – otherwise they could publish somebody else's locked photo.
 

@@ -50,6 +50,19 @@ In the admin under **Exhibitions**:
 - **Photo pages**: every photo has its own page `/exhibition/<ID>/photo/<photo ID>` (large photo, name,
   artist, previous/next). Same visibility as the exhibition: with *Locked* it says “not available yet”.
 
+In the admin under **Events** (admins and managers with the section *Events*):
+
+- Everything that is coming up and is not an exhibition: party, exhibition opening, video premiere,
+  release (magazine, music …), merch drop or other. Title, ID (anchor on the page:
+  `/events#<ID>`), kind, date, time, “until” (for several days), location, posters, description and a
+  link (an address on this site such as `/magazine`, or an `https://` link; tickets, video …) with its text.
+- **Status**: *Planning* (only in the admin, posters stay locked) or *Published* (listed under Events,
+  posters become public). Set it back to *Planning* or delete the event and its posters are locked again,
+  unless something else shows them.
+- `/events` lists the published events together with the upcoming exhibitions, sorted by date. An event
+  stays listed until its day is over (or its “until” day). Exhibitions appear there by themselves – an
+  event is only needed for something extra, e.g. the opening party.
+
 ## Accounts and roles
 
 Accounts are managed by admins under **Accounts**. Everybody changes their own name and password via
@@ -66,7 +79,7 @@ ends the session on the server, not only in the browser.
 | Role | May |
 |---|---|
 | **Admin** | Everything: accounts, site settings, all sections. The very first account always becomes admin. |
-| **Manager** | Everything in the sections ticked under “Sections” (one manager account per sub page): *Exhibitions* (exhibitions, media, artists, prints, prices and watermark of an exhibition) and *Shop* (orders and price requests with the buyers' data). No accounts, no site settings. |
+| **Manager** | Everything in the sections ticked under “Sections” (one manager account per sub page): *Exhibitions* (exhibitions, media, artists, prints, prices and watermark of an exhibition), *Events* (the events and their posters) and *Shop* (orders and price requests with the buyers' data). No accounts, no site settings. |
 | **Artist** | Linked to an artist profile (“Artist profile”). Creates exhibitions (always *Planning* + *Locked*, credited to the own profile), edits the exhibitions that credit the profile and the profile itself. Cannot publish, delete or change IDs. |
 | **Editor** | Edits the content of the exhibitions they are assigned to (texts, captions, alt texts, photos and their order). Cannot publish, create, delete or change IDs. |
 
