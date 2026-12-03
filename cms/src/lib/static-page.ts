@@ -22,7 +22,10 @@ type StaticPage = {
   twitterCard?: 'summary'
   jsonLd?: (base: string, description: string) => unknown
   // Additional placeholders, computed from the Site settings
-  values?: (settings: SiteSettings, payload: Payload) => Record<string, string>
+  values?: (
+    settings: SiteSettings,
+    payload: Payload,
+  ) => Record<string, string> | Promise<Record<string, string>>
   // The page belongs to this section (src/lib/sections.ts): 404 while it is switched off
   section?: SectionKey
 }
@@ -52,7 +55,7 @@ export async function renderStaticPage(page: StaticPage): Promise<Response> {
       ...(page.twitterCard ? { twitterCard: page.twitterCard } : {}),
       jsonLd: jsonLdScript(data),
       navItems: navItemsHtml(settings),
-      ...(page.values?.(settings, payload) ?? {}),
+      ...((await page.values?.(settings, payload)) ?? {}),
     }),
     { cache: page.cache || 'public, s-maxage=300, stale-while-revalidate=86400' },
   )

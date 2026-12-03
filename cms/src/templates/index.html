@@ -13,8 +13,9 @@
 
 	<main>
 		<p>Welcome to Tripnjungle.</p>
-		<!-- Poster of the next exhibition. Stays hidden if none is planned. -->
-		<div id="front_poster" class="poster" hidden></div>
+		<!-- Poster of what comes next (exhibition or event), from the server (src/lib/hub.ts).
+		     Empty if nothing with a poster is planned. -->
+		{{{frontPoster}}}
 		<div id="slideshow" class="slideshow">
 
 			<button id="prev" class="nav prev" aria-label="Previous">‹</button>
@@ -26,8 +27,9 @@
 			<div id="dots"></div>
 
 		</div>
-		<!-- All upcoming posters, sorted by date. Hidden if none are planned. -->
-		<div id="upcoming_posters" class="upcoming" hidden></div>
+		<!-- "Coming up": the other upcoming exhibitions and events by date (src/lib/hub.ts).
+		     Empty if nothing else is planned. -->
+		{{{comingUp}}}
 	</main>
 
 {{> footer-shop}}

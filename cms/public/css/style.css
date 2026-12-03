@@ -342,6 +342,37 @@ video {
   letter-spacing: 0.1em;
 }
 
+/* "Coming up" below the slideshow: heading, posters, link to all events */
+.coming_up {
+  margin-top: 4rem;
+}
+
+.coming_up .upcoming {
+  margin-top: 1.5rem;
+}
+
+/* An event without poster: its title on a poster-shaped surface */
+.upcoming_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1.41;
+  padding: 1rem;
+  background: var(--frame);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.coming_up_all {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
 /* Slideshow of the home page: as large as fits on one screen below the header */
 .hub .slide_content > * {
   width: min(100%, max(14rem, 100vh - 14.36rem - 6px) * 3 / 2);
