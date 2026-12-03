@@ -12,7 +12,7 @@ import type { Media, Site } from '../payload-types'
 import { escapeHtml } from './render-template'
 import { toId } from './visibility'
 
-export type SectionKey = 'exhibitions' | 'events' | 'about'
+export type SectionKey = 'exhibitions' | 'events' | 'radio' | 'about'
 
 export type SectionDefinition = {
   key: SectionKey
@@ -41,6 +41,8 @@ export const SECTIONS: readonly SectionDefinition[] = [
     morePages: ['/exhibitions?view=archive'],
   },
   { key: 'events', path: '/events', label: 'Events', shownByDefault: true, priority: '0.8' },
+  // New in 4.2: hidden until it is switched on in Site settings → Sections
+  { key: 'radio', path: '/radio', label: 'Radio', shownByDefault: false, priority: '0.7' },
   { key: 'about', path: '/about', label: 'About', shownByDefault: true, priority: '0.3' },
 ]
 

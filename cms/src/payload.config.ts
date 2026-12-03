@@ -13,6 +13,7 @@ import { SongPicks } from './collections/SongPicks'
 import { Artists } from './collections/Artists'
 import { Orders } from './collections/Orders'
 import { PriceRequests } from './collections/PriceRequests'
+import { RadioSettings } from './globals/RadioSettings'
 import { Site } from './globals/Site'
 import { SITE_NAME, serverUrl } from './lib/site-identity'
 
@@ -99,7 +100,7 @@ export default buildConfig({
     },
   },
   collections: [Exhibitions, Events, SongPicks, Artists, Media, Orders, PriceRequests, Users],
-  globals: [Site],
+  globals: [Site, RadioSettings],
   // No rich text editor needed (only text fields) – saves dependencies and attack surface
   secret,
   // Public API: no deep nesting (expensive queries), no GraphQL (unused)

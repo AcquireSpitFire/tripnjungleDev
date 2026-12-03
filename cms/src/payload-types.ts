@@ -101,9 +101,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     site: Site;
+    'radio-settings': RadioSetting;
   };
   globalsSelect: {
     site: SiteSelect<false> | SiteSelect<true>;
+    'radio-settings': RadioSettingsSelect<false> | RadioSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -1033,7 +1035,7 @@ export interface Site {
    */
   sections?:
     | {
-        section: 'exhibitions' | 'events' | 'about';
+        section: 'exhibitions' | 'events' | 'radio' | 'about';
         /**
          * Off = not in the menu, not on the start page, its pages answer “not found”.
          */
@@ -1198,6 +1200,24 @@ export interface Site {
   createdAt?: string | null;
 }
 /**
+ * Intro and playlists of the radio page (/radio). The page itself is switched on in Site settings → Sections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "radio-settings".
+ */
+export interface RadioSetting {
+  id: number;
+  /**
+   * A few words at the top of /radio. Blank line = new paragraph.
+   */
+  intro?: string | null;
+  playlistSpotify?: string | null;
+  playlistSoundcloud?: string | null;
+  playlistYoutube?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site_select".
  */
@@ -1264,6 +1284,19 @@ export interface SiteSelect<T extends boolean = true> {
   qrShowArtist?: T;
   qrShowExhibition?: T;
   qrFooter?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "radio-settings_select".
+ */
+export interface RadioSettingsSelect<T extends boolean = true> {
+  intro?: T;
+  playlistSpotify?: T;
+  playlistSoundcloud?: T;
+  playlistYoutube?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
