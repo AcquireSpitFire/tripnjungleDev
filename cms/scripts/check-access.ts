@@ -25,6 +25,7 @@ import { checkShopForms } from './access/shop-forms'
 import { checkShopStatus } from './access/shop-status'
 import { checkSections } from './access/sections'
 import { checkEvents } from './access/events'
+import { checkExhibitionsPage } from './access/exhibitions-page'
 
 const AREAS = [
   checkAccounts,
@@ -45,6 +46,7 @@ const AREAS = [
   checkLegal,
   checkSections,
   checkEvents,
+  checkExhibitionsPage,
 ]
 
 async function run() {
