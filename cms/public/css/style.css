@@ -1924,3 +1924,214 @@ header.header_compact .header_details {
 .report_line a {
   color: var(--muted);
 }
+
+
+/* ---------- 14. Radio (radio.html, release 4.2) ---------- */
+
+.radio_page {
+  max-width: 44rem;
+}
+
+.radio_intro p {
+  max-width: 60ch;
+}
+
+.back_link {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+}
+
+.radio_empty {
+  margin: 2rem 0;
+}
+
+/* The song: label, title, artist, image, player, text, reference songs */
+.song {
+  margin: 2rem 0 3rem;
+}
+
+.song_label {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.song_title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.song_artist {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.song_image img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.song_text {
+  margin-top: 2rem;
+}
+
+.song_text p,
+.song_text li {
+  max-width: 60ch;
+}
+
+.song_text h3,
+.song_references h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ref_link {
+  font-size: 0.8em;
+  text-decoration: none;
+}
+
+.also_on {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Reference songs: numbered, role above the name, player on "Listen" */
+.song_references ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.song_references li {
+  margin: 0 0 1.5rem;
+  scroll-margin-top: 8rem;   /* below the sticky header when a [1] link jumps here */
+}
+
+.song_references li:target .reference_title {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.reference_role {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reference_title {
+  margin: 0.15rem 0 0;
+  color: var(--text);
+}
+
+.reference_note {
+  margin: 0.25rem 0 0;
+  max-width: 60ch;
+  font-size: 0.9rem;
+}
+
+/* Player: placeholder with "Open on …", then the notice or the iframe of the service */
+.music_player {
+  margin-top: 0.75rem;
+}
+
+.music_player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.music_player_video iframe {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.music_player .yt_notice {
+  min-height: 9.5rem;
+  height: auto;
+  padding: 1rem;
+}
+
+.music_open {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.music_listen {
+  display: block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--muted);
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.music_listen:hover,
+.music_listen:focus-visible {
+  border-color: var(--text);
+}
+
+/* Playlists of the collective */
+.playlists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 2rem 0 3rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Earlier songs: month, song – artist, start of the text */
+.earlier_songs ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier_songs li {
+  margin: 0 0 1.5rem;
+}
+
+.earlier_songs a {
+  display: block;
+}
+
+.earlier_month {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.earlier_title {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text);
+}
+
+.earlier_text {
+  margin: 0.25rem 0 0;
+  max-width: 60ch;
+  font-size: 0.9rem;
+}
