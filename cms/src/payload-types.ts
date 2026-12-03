@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     exhibitions: Exhibition;
     events: Event;
+    'song-picks': SongPick;
     artists: Artist;
     media: Media;
     orders: Order;
@@ -83,6 +84,7 @@ export interface Config {
   collectionsSelect: {
     exhibitions: ExhibitionsSelect<false> | ExhibitionsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    'song-picks': SongPicksSelect<false> | SongPicksSelect<true>;
     artists: ArtistsSelect<false> | ArtistsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
@@ -419,6 +421,56 @@ export interface Event {
   createdAt: string;
 }
 /**
+ * Radio: one song a month. The newest published one is the song of the month on /radio, all earlier ones are listed below it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "song-picks".
+ */
+export interface SongPick {
+  id: number;
+  /**
+   * Also the address: /radio/2026-12.
+   */
+  month: string;
+  status: 'planning' | 'published';
+  title: string;
+  artist: string;
+  /**
+   * The song on Spotify, SoundCloud and/or YouTube. The first link is the player on the page, the others appear as “Also on …”.
+   */
+  listenLinks?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Cover or photo for the page and for sharing. Becomes public when the pick is published.
+   */
+  image?: (number | null) | Media;
+  /**
+   * The song taken apart. Blank line = new paragraph, “## ” at the start = heading, lines starting with “- ” = list. [1], [2] … point to the reference songs below (1 = the first one).
+   */
+  text?: string | null;
+  /**
+   * The songs this one is made of or relates to: the original of a remix, samples, other versions, influences.
+   */
+  references?:
+    | {
+        title: string;
+        artist?: string | null;
+        role: 'original' | 'sample' | 'remix' | 'version' | 'influence' | 'other';
+        url?: string | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  createdBy?: (number | null) | User;
+  updatedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Orders from the website. “Checkout started” holds the copies for 35 minutes, then they are free again. Set “Shipped” (with tracking) once the parcel is out. Refunds are made in the Stripe dashboard, then set “Refunded” here.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -552,6 +604,10 @@ export interface PayloadLockedDocument {
         value: number | Event;
       } | null)
     | ({
+        relationTo: 'song-picks';
+        value: number | SongPick;
+      } | null)
+    | ({
         relationTo: 'artists';
         value: number | Artist;
       } | null)
@@ -680,6 +736,38 @@ export interface EventsSelect<T extends boolean = true> {
   link?: T;
   linkLabel?: T;
   exhibition?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "song-picks_select".
+ */
+export interface SongPicksSelect<T extends boolean = true> {
+  month?: T;
+  status?: T;
+  title?: T;
+  artist?: T;
+  listenLinks?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  image?: T;
+  text?: T;
+  references?:
+    | T
+    | {
+        title?: T;
+        artist?: T;
+        role?: T;
+        url?: T;
+        note?: T;
+        id?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
