@@ -27,7 +27,7 @@ npm run dev
 1. the **poster of what comes next** – the earliest upcoming exhibition or published event that has a
    poster, large at the top;
 2. **Coming up** – the other upcoming exhibitions and events by date (up to six, then “All events ›”;
-   on phones a row of smaller posters to swipe through);
+   on phones a row of posters to swipe through);
 3. **Explore** – one tile per shown section with its teaser text and image (Site settings → Sections,
    in that order).
 
