@@ -20,11 +20,13 @@ export const ROLE_OPTIONS = [
   { label: 'Editor (assigned exhibitions)', value: 'editor' },
 ] as const
 
-// Sub pages a manager can be responsible for. Release 4.0 adds radio, mag, adventure.
+// Sub pages a manager can be responsible for. Release 4.2 adds radio and magazine.
 //   exhibitions – exhibitions, media, artists and the prints offered in them (prices, copies, watermark)
+//   events      – the events (parties, openings, premieres, releases, drops …)
 //   shop        – orders and price requests (buyers' data, shipping)
 export const SECTION_OPTIONS = [
   { label: 'Exhibitions', value: 'exhibitions' },
+  { label: 'Events', value: 'events' },
   { label: 'Shop (orders and price requests)', value: 'shop' },
 ] as const
 
@@ -67,6 +69,10 @@ function managesSection(user: MaybeUser, section: Section): boolean {
 
 export function canManageExhibitions(user: MaybeUser): boolean {
   return managesSection(user, 'exhibitions')
+}
+
+export function canManageEvents(user: MaybeUser): boolean {
+  return managesSection(user, 'events')
 }
 
 // Orders and price requests contain buyers' data: only for the section "Shop"

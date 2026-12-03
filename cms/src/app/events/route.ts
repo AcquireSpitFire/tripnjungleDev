@@ -1,8 +1,11 @@
-// /events: serves src/templates/events.html with JSON-LD of all upcoming exhibitions.
+// /events: serves src/templates/events.html with JSON-LD of everything that is coming up – the
+// published events (src/collections/Events.ts) and the upcoming exhibitions, sorted by date.
+// The list itself is rendered by public/js/events.js.
 // Section "events" (src/lib/sections.ts): 404 while it is switched off.
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
+import { eventItemJsonLd, findUpcomingEvents } from '@/lib/events'
 import { htmlResponse, renderTemplate } from '@/lib/render-template'
 import { sectionNotFound, sectionPageValues } from '@/lib/sections'
 import { jsonLdScript, ogImageValues } from '@/lib/page'
@@ -20,17 +23,26 @@ export async function GET() {
   }
 
   const base = serverUrl()
-  const upcoming = (await findPublicExhibitions(payload)).filter(hasUpcomingDate)
+  const [exhibitions, events] = await Promise.all([
+    findPublicExhibitions(payload),
+    findUpcomingEvents(payload),
+  ])
+  const items = [
+    ...exhibitions
+      .filter(hasUpcomingDate)
+      .map((exhibition) => ({ date: exhibition.date || '', data: eventJsonLd(exhibition, base) })),
+    ...events.map((event) => ({ date: event.date, data: eventItemJsonLd(event, base) })),
+  ].sort((a, b) => a.date.localeCompare(b.date))
 
-  const jsonLd = upcoming.length
+  const jsonLd = items.length
     ? jsonLdScript({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'Upcoming exhibitions – ' + SITE_NAME,
-        itemListElement: upcoming.map((exhibition, index) => ({
+        name: 'Upcoming events – ' + SITE_NAME,
+        itemListElement: items.map((item, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          item: { '@context': 'https://schema.org', ...eventJsonLd(exhibition, base) },
+          item: { '@context': 'https://schema.org', ...item.data },
         })),
       })
     : ''
@@ -39,7 +51,7 @@ export async function GET() {
     renderTemplate('events.html', {
       ...nav,
       title: `Events – ${SITE_NAME}`,
-      description: `Upcoming ${SITE_NAME} exhibitions: posters, dates, times and locations.`,
+      description: `Upcoming ${SITE_NAME} events: exhibitions, parties, premieres, releases – posters, dates, times and locations.`,
       robots: 'index, follow',
       canonical: base + '/events',
       ...ogImageValues(),

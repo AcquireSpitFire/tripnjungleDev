@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     exhibitions: Exhibition;
+    events: Event;
     artists: Artist;
     media: Media;
     orders: Order;
@@ -81,6 +82,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     exhibitions: ExhibitionsSelect<false> | ExhibitionsSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     artists: ArtistsSelect<false> | ArtistsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
@@ -246,7 +248,7 @@ export interface User {
   /**
    * The sub pages this manager is responsible for.
    */
-  sections?: ('exhibitions' | 'shop')[] | null;
+  sections?: ('exhibitions' | 'events' | 'shop')[] | null;
   /**
    * The profile this account belongs to. The account may edit this profile and every exhibition that credits it.
    */
@@ -374,6 +376,47 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Parties, openings, premieres, releases, drops … Published events are listed under Events together with the upcoming exhibitions (exhibitions appear there by themselves, no event needed).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  /**
+   * Lowercase letters, numbers and hyphens, e.g. summer-party-2027. Used as anchor: /events#summer-party-2027.
+   */
+  slug: string;
+  kind: 'party' | 'opening' | 'premiere' | 'release' | 'drop' | 'other';
+  status: 'planning' | 'published';
+  date: string;
+  time?: string | null;
+  /**
+   * For events over several days.
+   */
+  endDate?: string | null;
+  location?: string | null;
+  /**
+   * Become public as soon as the event is published.
+   */
+  posters?: (number | Media)[] | null;
+  description?: string | null;
+  /**
+   * Tickets, video, release page … An address on this site (“/…”) or an https link.
+   */
+  link?: string | null;
+  linkLabel?: string | null;
+  /**
+   * Optional, e.g. for the opening of an exhibition.
+   */
+  exhibition?: (number | null) | Exhibition;
+  createdBy?: (number | null) | User;
+  updatedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Orders from the website. “Checkout started” holds the copies for 35 minutes, then they are free again. Set “Shipped” (with tracking) once the parcel is out. Refunds are made in the Stripe dashboard, then set “Refunded” here.
@@ -505,6 +548,10 @@ export interface PayloadLockedDocument {
         value: number | Exhibition;
       } | null)
     | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
         relationTo: 'artists';
         value: number | Artist;
       } | null)
@@ -610,6 +657,29 @@ export interface ExhibitionsSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  kind?: T;
+  status?: T;
+  date?: T;
+  time?: T;
+  endDate?: T;
+  location?: T;
+  posters?: T;
+  description?: T;
+  link?: T;
+  linkLabel?: T;
+  exhibition?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

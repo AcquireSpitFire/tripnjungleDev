@@ -3,7 +3,7 @@
 // Needs:    –
 // Provides: SITE_NAME, STORAGE_KEYS, PREVIEW, SIZE_ORDER, getExhibitionLink, isLocked, canView, getYouTubeId,
 //           getToday, isUpcoming, isPast, compareByDate, formatExhibitionDate, isValidId,
-//           loadExhibition, loadExhibitions, getExhibition
+//           loadExhibition, loadExhibitions, getExhibition, EVENT_KINDS, loadUpcomingEvents
 //
 // Classic script (no modules): every page loads the same base scripts in this order
 // (src/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
@@ -41,6 +41,7 @@ const STORAGE_KEYS = {
 };
 
 const API_PATH = "/api/exhibitions";
+const EVENTS_API_PATH = "/api/events";
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 const SIZE_ORDER = ["thumb", "medium", "large"];
 
@@ -331,4 +332,63 @@ async function getExhibition(id) {
   const cached = exhibitionsCache?.find((exhibition) => exhibition.id === id);
 
   return cached || loadExhibition(id);
+}
+
+// ---------- Events (parties, openings, premieres, releases, drops) ----------
+
+// Same names as in the admin (src/collections/Events.ts)
+const EVENT_KINDS = {
+  party: "Party",
+  opening: "Exhibition opening",
+  premiere: "Video premiere",
+  release: "Release",
+  drop: "Merch drop",
+  other: "",
+};
+
+// An event from the API → page format. "isEvent" tells it apart from an exhibition in mixed lists;
+// date, time, location and posters have the same shape as for exhibitions.
+function mapEvent(doc) {
+  return {
+    isEvent: true,
+    id: doc.slug,
+    title: doc.title,
+    kind: EVENT_KINDS[doc.kind] || "",
+    description: doc.description || "",
+    date: doc.date || null,
+    endDate: doc.endDate || null,
+    time: doc.time || "",
+    location: doc.location || "",
+    release: "scheduled",
+    link: doc.link || "",
+    linkLabel: doc.linkLabel || "",
+    posters: (doc.posters || []).map((poster) => mapMedia(poster)).filter(Boolean),
+  };
+}
+
+// "2026-12-24" of a local date
+function toDayString(date) {
+  return (
+    date.getFullYear() +
+    "-" +
+    String(date.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(date.getDate()).padStart(2, "0")
+  );
+}
+
+// Published events still to come or still running, earliest first (the API only returns
+// published events to visitors)
+async function loadUpcomingEvents() {
+  const today = toDayString(getToday());
+  const result = await fetchJson(
+    EVENTS_API_PATH +
+      "?where[or][0][date][greater_than_equal]=" +
+      today +
+      "&where[or][1][endDate][greater_than_equal]=" +
+      today +
+      "&limit=100&depth=1&sort=date",
+  );
+
+  return (result.docs || []).map(mapEvent);
 }

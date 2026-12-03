@@ -5,8 +5,8 @@
 //   - as a poster of an exhibition that is not in "planning"
 //   - as cover or gallery item of an exhibition whose content is open
 //     (public or locked with link, not in planning)
-// or as the portrait of an artist profile, or as the teaser image of a shown section
-// (Site settings → Sections, src/lib/sections.ts).
+// or as the portrait of an artist profile, as the poster of a published event, or as the teaser
+// image of a shown section (Site settings → Sections, src/lib/sections.ts).
 // Otherwise it is locked. Without login the API and the file route only
 // deliver media with locked: false (see src/collections/Media.ts).
 //
@@ -29,6 +29,11 @@ type ExhibitionMedia = {
 }
 
 type Id = number | string
+
+// The posters of an event
+export function eventPosterIds(doc: { posters?: Ref[] | null } | null | undefined): Id[] {
+  return (doc?.posters || []).map(toId).filter((id): id is Id => id !== null)
+}
 
 // All media ids an exhibition refers to
 export function mediaIdsOf(doc: ExhibitionMedia | null | undefined): Id[] {
@@ -151,6 +156,22 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     const id = toId(artist.portrait)
 
     if (id !== null) {
+      open.add(String(id))
+    }
+  }
+
+  // Posters of published events (src/collections/Events.ts)
+  const { docs: events } = await req.payload.find({
+    collection: 'events',
+    where: { and: [{ posters: { in: ids } }, { status: { equals: 'published' } }] },
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+    req,
+  })
+
+  for (const event of events) {
+    for (const id of eventPosterIds(event)) {
       open.add(String(id))
     }
   }

@@ -997,6 +997,15 @@ header.header_compact .header_details {
   letter-spacing: 0.1em;
 }
 
+/* Kind of an event (Party, Video premiere …) above its title */
+.event_kind {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .event_meta {
   margin: 1rem 0;
   font-size: 0.9rem;
