@@ -372,6 +372,42 @@ video {
   letter-spacing: 0.1em;
 }
 
+/* Phones: "Coming up" as one row of smaller posters to swipe through (about two and a half
+   visible, so it is clear there is more), so many posters never push "Explore" far down */
+@media (max-width: 600px) {
+  .coming_up .upcoming {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-pad);
+    scrollbar-width: none;
+  }
+
+  .coming_up .upcoming::-webkit-scrollbar {
+    display: none;
+  }
+
+  .coming_up .upcoming > * {
+    flex: 0 0 40%;
+    scroll-snap-align: start;
+  }
+
+  .coming_up .upcoming_caption {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .coming_up .upcoming_placeholder {
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+}
+
 /* "Explore": one tile per section (teaser image, name, teaser text) */
 .sections {
   margin-top: 4rem;

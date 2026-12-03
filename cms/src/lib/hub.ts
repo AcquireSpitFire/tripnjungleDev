@@ -1,10 +1,10 @@
 // The start page as hub (src/app/route.ts → src/templates/index.html), built on the server so it is
 // in the HTML right away (search engines, no jumping while loading):
-//   - the poster of what comes next (exhibition or event), large, above the slideshow
-//   - "Coming up": the other upcoming exhibitions and events, by date
+//   - the poster of what comes next (exhibition or event), large, at the top
+//   - "Coming up": the other upcoming exhibitions and events, by date (a swipeable strip on phones)
 //   - one tile per shown section (Site settings → Sections: order, teaser text and image)
-// Everything is loaded the way an anonymous visitor sees it. The slideshow itself stays in
-// public/js/script.js; poster links with an intro video carry data-intro for public/js/intro.js.
+// Everything is loaded the way an anonymous visitor sees it. Poster links with an intro video
+// carry data-intro for public/js/intro.js, the only script of the page.
 import type { Payload } from 'payload'
 
 import type { Event, Exhibition, Media } from '../payload-types'
@@ -216,7 +216,7 @@ export function comingUpHtml(
     const image = item.poster
       ? imageHtml(item.poster, {
           size: 'medium',
-          sizes: '(max-width: 600px) 100vw, 25vw',
+          sizes: '(max-width: 600px) 40vw, 25vw',
           alt: item.poster.alt || `Poster: ${item.title}`,
           lazy: true,
         })
