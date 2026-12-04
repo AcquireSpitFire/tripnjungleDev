@@ -35,6 +35,8 @@ export const EVENT_KINDS = [
   { label: 'Video premiere', value: 'premiere' },
   { label: 'Release (magazine, music …)', value: 'release' },
   { label: 'Merch drop', value: 'drop' },
+  // Shown on the start page only in its week and only if nothing else happens then (src/lib/hub.ts)
+  { label: 'Playlist release', value: 'playlist' },
   { label: 'Other', value: 'other' },
 ] as const
 

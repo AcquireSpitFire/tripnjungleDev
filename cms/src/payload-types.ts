@@ -394,7 +394,7 @@ export interface Event {
    * Lowercase letters, numbers and hyphens, e.g. summer-party-2027. Used as anchor: /events#summer-party-2027.
    */
   slug: string;
-  kind: 'party' | 'opening' | 'premiere' | 'release' | 'drop' | 'other';
+  kind: 'party' | 'opening' | 'premiere' | 'release' | 'drop' | 'playlist' | 'other';
   status: 'planning' | 'published';
   date: string;
   time?: string | null;

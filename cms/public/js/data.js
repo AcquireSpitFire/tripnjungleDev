@@ -345,6 +345,7 @@ const EVENT_KINDS = {
   premiere: "Video premiere",
   release: "Release",
   drop: "Merch drop",
+  playlist: "Playlist release",
   other: "",
 };
 
