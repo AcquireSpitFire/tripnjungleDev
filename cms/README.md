@@ -90,9 +90,12 @@ In the admin under **Events** (admins and managers with the section *Events*):
     optional link (same three services) and a short note.
 - `/radio` shows the newest published song big, the playlists and all earlier songs; every song also
   has its own page to share. **Radio settings** (admin): intro text and the links to the playlists on
-  Spotify, SoundCloud and YouTube (only linked).
+  Spotify (`open.spotify.com/playlist/…`), SoundCloud (`soundcloud.com/…/sets/…`) and YouTube
+  (`youtube.com/playlist?list=…`); each one gets a preview player under “Playlists” (other links, e.g. a
+  profile page, stay a plain link).
 - Players load only after the visitor agreed to that service (see “Consent” below); before that the page
-  shows a notice and an “Open on …” link.
+  shows a notice and an “Open on …” link. On phones SoundCloud shows only the cover with the play
+  button, because name and waveform do not fit.
 
 ## Accounts and roles
 

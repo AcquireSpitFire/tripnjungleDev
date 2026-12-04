@@ -72,7 +72,7 @@ erDiagram
 | Orders | `src/collections/Orders.ts` | snapshot of a purchase; created only by the server |
 | Price requests | `src/collections/PriceRequests.ts` | "Request price" forms |
 | Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, sections (menu, start page tiles), legal notice, privacy, shop, contributor terms, QR labels |
-| Radio settings | `src/globals/RadioSettings.ts` | intro of /radio, playlist links; editable by radio managers (not only admins) |
+| Radio settings | `src/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
 
 Music of other services is only stored as **links** (`src/lib/music-links.ts`): the page builds the
 player addresses itself from what it recognised, and `public/js/radio.js` loads a player only after the
