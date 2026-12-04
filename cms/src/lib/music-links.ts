@@ -35,6 +35,8 @@ const SPOTIFY_URI = /^spotify:(track|album|playlist|episode):([A-Za-z0-9]{22})$/
 const SOUNDCLOUD =
   /^https:\/\/(?:www\.|m\.)?soundcloud\.com\/([a-z0-9_-]+)\/((?:sets\/)?[a-z0-9_-]+)\/?(?:[?#].*)?$/i
 const YOUTUBE_HOST = /^https:\/\/(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)\//
+const YOUTUBE_PLAYLIST =
+  /^https:\/\/(?:www\.|m\.|music\.)?youtube\.com\/playlist\?(?:[^#]*&)?list=([\w-]{10,64})(?:[&#].*)?$/
 
 // Not tracks: profile pages and service pages of SoundCloud
 const SOUNDCLOUD_RESERVED = new Set([
@@ -80,6 +82,18 @@ export function parseMusicLink(value: unknown): MusicLink | null {
         '&color=%23000000&auto_play=false&hide_related=true&show_comments=false&show_user=true&visual=false',
       openUrl: page,
       height: isSet ? 300 : 166,
+    }
+  }
+
+  // A YouTube playlist (youtube.com/playlist?list=…): played as a video series
+  const youtubePlaylist = YOUTUBE_PLAYLIST.exec(text)
+
+  if (youtubePlaylist) {
+    return {
+      provider: 'youtube',
+      embedUrl: `https://www.youtube-nocookie.com/embed/videoseries?list=${youtubePlaylist[1]}`,
+      openUrl: `https://www.youtube.com/playlist?list=${youtubePlaylist[1]}`,
+      height: null,
     }
   }
 

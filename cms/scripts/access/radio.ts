@@ -43,6 +43,16 @@ export async function checkRadio(t: Context): Promise<void> {
       !isPlaylistLink('https://evil.example/playlist') &&
       !isPlaylistLink('javascript:alert(1)'),
   )
+  check(
+    'playlists of all three services can be played',
+    parseMusicLink('https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M')?.embedUrl ===
+      'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M' &&
+      Boolean(parseMusicLink('https://soundcloud.com/tripnjungle/sets/radio')?.embedUrl) &&
+      parseMusicLink('https://www.youtube.com/playlist?list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG')
+        ?.embedUrl ===
+        'https://www.youtube-nocookie.com/embed/videoseries?list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG' &&
+      parseMusicLink('https://www.youtube.com/playlist?list=<script>') === null,
+  )
 
   // Who manages the radio
   const radioManager: AnyDoc = await payload.create({
