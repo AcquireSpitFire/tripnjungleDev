@@ -43,11 +43,12 @@ export async function findPublishedPicks(payload: Payload): Promise<SongPick[]> 
   return result.docs
 }
 
-// Published picks of coming months (to announce them), earliest first
+// Published picks of this and the coming months (to announce them on the start page around the
+// 1st of their month), earliest first
 export async function findComingPicks(payload: Payload): Promise<SongPick[]> {
   const result = await payload.find({
     collection: 'song-picks',
-    where: { month: { greater_than: currentMonth() } },
+    where: { month: { greater_than_equal: currentMonth() } },
     depth: 1,
     limit: 3,
     sort: 'month',
