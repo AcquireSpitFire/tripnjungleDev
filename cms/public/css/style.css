@@ -2062,6 +2062,13 @@ header.header_compact .header_details {
   border-radius: 0;
 }
 
+/* Phones, SoundCloud: only the cover with the play button (radio.js), square */
+.music_player_artwork iframe {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
 .music_player .yt_notice {
   min-height: 9.5rem;
   height: auto;

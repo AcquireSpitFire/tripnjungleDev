@@ -17,11 +17,22 @@ const PLAYER_PREFIXES = [
   "https://www.youtube-nocookie.com/embed/",
 ];
 
+// Phones: the SoundCloud player as its cover with the play button only ("visual" mode) – name and
+// waveform of the normal player do not fit next to each other on a narrow screen
+const NARROW = window.matchMedia?.("(max-width: 600px)");
+
 function loadPlayer(box) {
-  const url = box.dataset.embed || "";
+  let url = box.dataset.embed || "";
 
   if (!PLAYER_PREFIXES.some((prefix) => url.startsWith(prefix))) {
     return;
+  }
+
+  const artworkOnly = box.dataset.provider === "soundcloud" && Boolean(NARROW?.matches);
+
+  if (artworkOnly) {
+    url = url.replace("visual=false", "visual=true");
+    box.classList.add("music_player_artwork");
   }
 
   const iframe = document.createElement("iframe");
@@ -31,7 +42,7 @@ function loadPlayer(box) {
   iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
   iframe.loading = "lazy";
 
-  if (box.dataset.height) {
+  if (box.dataset.height && !artworkOnly) {
     iframe.height = box.dataset.height;
   }
 
