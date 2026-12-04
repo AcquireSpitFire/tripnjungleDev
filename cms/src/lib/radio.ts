@@ -7,6 +7,7 @@ import type { Payload } from 'payload'
 
 import { REFERENCE_ROLES } from '../collections/SongPicks'
 import type { RadioSetting, SongPick } from '../payload-types'
+import { todayInVienna } from './events'
 import { imageHtml } from './image-html'
 import { PROVIDER_NAMES, parseMusicLink, type MusicLink } from './music-links'
 import { jsonLdScript, mediaOgImage, ogImageValues } from './page'
@@ -16,13 +17,40 @@ import { htmlParagraphs } from './site-settings'
 import { SITE_NAME } from './site-identity'
 import { formattedTextToHtml } from './text-format'
 
-// Published picks, newest month first. 100 months are more than eight years of songs.
+// "2026-12" of today in Vienna
+export function currentMonth(): string {
+  return todayInVienna().slice(0, 7)
+}
+
+// A song of the month comes out on the 1st of its month ("2027-01" → "2027-01-01")
+export function releaseDay(month: string): string {
+  return `${month}-01`
+}
+
+// Published picks that are out already (month up to the current one), newest month first.
+// A pick published ahead of its month is only announced on the start page (src/lib/hub.ts).
+// 100 months are more than eight years of songs.
 export async function findPublishedPicks(payload: Payload): Promise<SongPick[]> {
   const result = await payload.find({
     collection: 'song-picks',
+    where: { month: { less_than_equal: currentMonth() } },
     depth: 1,
     limit: 100,
     sort: '-month',
+    overrideAccess: false,
+  })
+
+  return result.docs
+}
+
+// Published picks of coming months (to announce them), earliest first
+export async function findComingPicks(payload: Payload): Promise<SongPick[]> {
+  const result = await payload.find({
+    collection: 'song-picks',
+    where: { month: { greater_than: currentMonth() } },
+    depth: 1,
+    limit: 3,
+    sort: 'month',
     overrideAccess: false,
   })
 

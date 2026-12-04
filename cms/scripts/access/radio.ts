@@ -160,7 +160,7 @@ export async function checkRadio(t: Context): Promise<void> {
     collection: 'song-picks',
     data: {
       ...base,
-      month: '2090-05',
+      month: '2001-05',
       title: 'Older song',
       status: 'published',
       text: 'Old text.',
@@ -170,7 +170,7 @@ export async function checkRadio(t: Context): Promise<void> {
   const newest: AnyDoc = await payload.create({
     collection: 'song-picks',
     data: {
-      month: '2090-06',
+      month: '2001-06',
       title: 'Newest <song>',
       artist: 'Band',
       status: 'planning',
@@ -195,7 +195,7 @@ export async function checkRadio(t: Context): Promise<void> {
   })
   const planned: AnyDoc = await payload.create({
     collection: 'song-picks',
-    data: { ...base, month: '2090-07', title: 'Secret song' },
+    data: { ...base, month: '2001-07', title: 'Secret song' },
     ...as(radioManager),
   })
 
@@ -213,7 +213,7 @@ export async function checkRadio(t: Context): Promise<void> {
 
   check(
     'the newest published pick is the song of the month',
-    html.indexOf('Song of the month · June 2090') > 0 &&
+    html.indexOf('Song of the month · June 2001') > 0 &&
       html.indexOf('Newest &lt;song&gt;') < html.indexOf('Older song'),
   )
   check('a planned pick is not on the page', !html.includes('Secret song'))
@@ -235,20 +235,20 @@ export async function checkRadio(t: Context): Promise<void> {
     'the text: headings, lists and [n] links to existing reference songs only',
     html.includes('<h3>Where it comes from</h3>') &&
       html.includes('<ul><li>a list</li></ul>') &&
-      html.includes('href="#ref-2090-06-1">[1]</a>') &&
-      html.includes('href="#ref-2090-06-2">[2]</a>') &&
+      html.includes('href="#ref-2001-06-1">[1]</a>') &&
+      html.includes('href="#ref-2001-06-2">[2]</a>') &&
       html.includes('not on [7]'),
   )
   check(
     'reference songs with role, note and a player on "Listen"',
-    html.includes('id="ref-2090-06-1"') &&
+    html.includes('id="ref-2001-06-1"') &&
       html.includes('From 1979.') &&
       html.includes('data-provider="spotify"') &&
       html.includes('data-lazy="true"'),
   )
   check(
     'earlier songs link to their own page',
-    html.includes('href="/radio/2090-05"') && html.includes('Earlier songs of the month'),
+    html.includes('href="/radio/2001-05"') && html.includes('Earlier songs of the month'),
   )
   check(
     'the playlist gets a preview player (placeholder) and its link',
@@ -261,29 +261,45 @@ export async function checkRadio(t: Context): Promise<void> {
     html.includes('"@type":"MusicRecording"') && html.includes('"isBasedOn"'),
   )
 
-  const single = await monthHtml('2090-05')
+  const single = await monthHtml('2001-05')
   const singleHtml = await single.text()
 
   check(
     'a pick has its own page with its own address',
     single.status === 200 &&
-      singleHtml.includes('rel="canonical" href="http://localhost:3000/radio/2090-05"') &&
+      singleHtml.includes('rel="canonical" href="http://localhost:3000/radio/2001-05"') &&
       singleHtml.includes('Older song') &&
       singleHtml.includes('All songs of the month'),
   )
-  check('a planned month answers 404', (await monthHtml('2090-07')).status === 404)
+  check('a planned month answers 404', (await monthHtml('2001-07')).status === 404)
   check('an invalid month answers 404', (await monthHtml('../admin')).status === 404)
+
+  // A song published ahead of its month: announced on the start page, not out on the radio yet
+  const coming: AnyDoc = await payload.create({
+    collection: 'song-picks',
+    data: { ...base, month: '2090-08', title: 'Coming song', status: 'published' },
+    ...as(radioManager),
+  })
+
+  check(
+    'a song of a coming month is not on /radio before the 1st of its month',
+    !(await (await radioPage()).text()).includes('Coming song') &&
+      (await monthHtml('2090-08')).status === 404,
+  )
 
   const { GET: sitemap } = await import('../../src/app/sitemap.xml/route')
   const sitemapXml = await (await sitemap()).text()
 
   check(
-    'the sitemap lists /radio and the published songs, not the planned one',
+    'the sitemap lists /radio and the songs that are out, not planned or coming ones',
     sitemapXml.includes('/radio</loc>') &&
-      sitemapXml.includes('/radio/2090-05</loc>') &&
-      sitemapXml.includes('/radio/2090-06</loc>') &&
-      !sitemapXml.includes('/radio/2090-07</loc>'),
+      sitemapXml.includes('/radio/2001-05</loc>') &&
+      sitemapXml.includes('/radio/2001-06</loc>') &&
+      !sitemapXml.includes('/radio/2001-07</loc>') &&
+      !sitemapXml.includes('/radio/2090-08</loc>'),
   )
+
+  await payload.delete({ collection: 'song-picks', id: coming.id, overrideAccess: true })
 
   const { GET: privacy } = await import('../../src/app/privacy/route')
   const privacyResponse = await privacy()
