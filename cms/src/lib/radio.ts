@@ -175,6 +175,8 @@ export function earlierHtml(picks: SongPick[]): string {
   )
 }
 
+// The playlists of the collective with a preview: a player (after consent, like the songs) when
+// the link is a playlist the service can embed, otherwise just the link (e.g. a profile page)
 export function playlistsHtml(settings: RadioSetting): string {
   const playlists = [
     ['Spotify', settings.playlistSpotify],
@@ -187,14 +189,23 @@ export function playlistsHtml(settings: RadioSetting): string {
   }
 
   return (
-    '<p class="playlists">' +
+    '<section class="playlists" aria-labelledby="playlists_title">' +
+    '<h2 class="section_title" id="playlists_title">Playlists</h2>' +
     playlists
-      .map(
-        ([name, url]) =>
-          `<a class="playlist_link" href="${escapeHtml(url.trim())}" rel="noopener">Follow the playlist on ${name} ›</a>`,
-      )
+      .map(([name, url]) => {
+        const link = parseMusicLink(url)
+
+        return (
+          '<div class="playlist">' +
+          `<p class="playlist_name">On ${name}</p>` +
+          (link
+            ? playerHtml(link, `${SITE_NAME} playlist on ${name}`)
+            : `<a class="playlist_link" href="${escapeHtml(url.trim())}" rel="noopener">Follow the playlist on ${name} ›</a>`) +
+          '</div>'
+        )
+      })
       .join('') +
-    '</p>'
+    '</section>'
   )
 }
 

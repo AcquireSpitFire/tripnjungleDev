@@ -251,8 +251,10 @@ export async function checkRadio(t: Context): Promise<void> {
     html.includes('href="/radio/2090-05"') && html.includes('Earlier songs of the month'),
   )
   check(
-    'the playlist is linked',
-    html.includes('href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"'),
+    'the playlist gets a preview player (placeholder) and its link',
+    html.includes('data-embed="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M"') &&
+      html.includes('href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"') &&
+      html.includes('id="playlists_title"'),
   )
   check(
     'structured data: MusicRecording based on the reference songs',
