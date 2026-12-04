@@ -33,6 +33,12 @@ npm run dev
 
 Events only appear on it while the section *Events* is shown.
 
+**Playlist releases and new songs of the month** have a lower priority: the start page announces them
+(also as the large poster) only from seven days before their day up to the day itself, and only if
+nothing more important happens in that week – exhibitions and other events first, then playlist
+releases (events of the kind *Playlist release*), then the song of the month (it comes out on the 1st of
+its month; the radio section has to be shown).
+
 In the admin under **Exhibitions**:
 
 - New exhibition: ID (becomes part of the URL, e.g. `brasil-1` → `/exhibition/brasil-1`), title, theme,
@@ -65,7 +71,8 @@ In the admin under **Exhibitions**:
 In the admin under **Events** (admins and managers with the section *Events*):
 
 - Everything that is coming up and is not an exhibition: party, exhibition opening, video premiere,
-  release (magazine, music …), merch drop or other. Title, ID (anchor on the page:
+  release (magazine, music …), merch drop, playlist release (lower priority on the start page, see
+  above) or other. Title, ID (anchor on the page:
   `/events#<ID>`), kind, date, time, “until” (for several days), location, posters, description and a
   link (an address on this site such as `/magazine`, or an `https://` link; tickets, video …) with its text.
 - **Status**: *Planning* (only in the admin, posters stay locked) or *Published* (listed under Events,
@@ -81,6 +88,8 @@ In the admin under **Events** (admins and managers with the section *Events*):
   answers “not found” and it is not in the menu, the start page or the sitemap.
 - **Songs of the month** (admin): month (`2026-12`, also the address `/radio/2026-12`), song, artist,
   status *Planning* / *Published*, an optional image (public once published), and
+  - **Release**: a song comes out on the 1st of its month. Publish it earlier to have it announced on
+    the start page in the week before; `/radio` and its own page show it from the 1st on.
   - **Listen on**: one to three links – Spotify (`open.spotify.com/track/…`), SoundCloud
     (`soundcloud.com/artist/track`, no `on.soundcloud.com` short links) or YouTube; one per service.
     The first one is the player, the others appear as “Also on …”.

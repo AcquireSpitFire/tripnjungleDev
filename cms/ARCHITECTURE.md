@@ -193,7 +193,7 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
-| change what the start page shows (poster, Coming up, tiles) | `src/lib/hub.ts`, `src/app/route.ts`, `src/templates/index.html` |
+| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/lib/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/templates/index.html` |
 | change header/footer on all pages | `src/templates/partials/` |
 | add a section or change the menu | `src/lib/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
