@@ -9,57 +9,15 @@ import type { Payload } from 'payload'
 
 import type { Event, Exhibition, Media } from '../payload-types'
 import { eventKindLabel, findUpcomingEvents } from './events'
+import { imageHtml } from './image-html'
 import { escapeHtml } from './render-template'
 import { asMedia, findPublicExhibitions, hasUpcomingDate, isImage } from './seo'
 import { isSectionShown, visibleSections } from './sections'
 import type { SiteSettings } from './site-settings'
 import { getYouTubeId } from './youtube'
 
-// How many items "Coming up" shows below the slideshow (the rest: /events)
+// How many items "Coming up" shows (the rest: /events)
 const MAX_COMING_UP = 6
-
-type ImageOptions = {
-  size: 'thumb' | 'medium' | 'large'
-  sizes: string
-  alt: string
-  lazy?: boolean
-  priority?: boolean
-}
-
-type SizeEntry = { url?: string | null; width?: number | null; height?: number | null }
-
-// <img> with srcset of the generated sizes – the same as setImageSources in public/js/elements.js
-export function imageHtml(media: Media, options: ImageOptions): string {
-  const sizes = (media.sizes || {}) as Record<string, SizeEntry | undefined>
-  const order = ['thumb', 'medium', 'large']
-  const chosen =
-    order
-      .slice(order.indexOf(options.size))
-      .map((name) => sizes[name])
-      .find((entry) => entry?.url) || null
-  const src = chosen?.url || media.url || ''
-  // Each file once: small originals get the same file for every size (never enlarged)
-  const candidates = order
-    .map((name) => sizes[name])
-    .filter((entry): entry is SizeEntry & { url: string; width: number } =>
-      Boolean(entry?.url && entry.width),
-    )
-    .filter((entry, index, all) => all.findIndex((other) => other.url === entry.url) === index)
-  const width = chosen?.width || media.width
-  const height = chosen?.height || media.height
-
-  return (
-    `<img src="${escapeHtml(src)}"` +
-    (candidates.length > 1
-      ? ` srcset="${escapeHtml(candidates.map((entry) => `${entry.url} ${entry.width}w`).join(', '))}" sizes="${escapeHtml(options.sizes)}"`
-      : '') +
-    (width && height ? ` width="${width}" height="${height}"` : '') +
-    ` alt="${escapeHtml(options.alt)}" decoding="async"` +
-    (options.lazy ? ' loading="lazy"' : '') +
-    (options.priority ? ' fetchpriority="high"' : '') +
-    '>'
-  )
-}
 
 // "24 December 2026" of a stored date (day in Vienna)
 function formatDay(value: string): string {

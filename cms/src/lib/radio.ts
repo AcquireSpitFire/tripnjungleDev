@@ -7,7 +7,7 @@ import type { Payload } from 'payload'
 
 import { REFERENCE_ROLES } from '../collections/SongPicks'
 import type { RadioSetting, SongPick } from '../payload-types'
-import { imageHtml } from './hub'
+import { imageHtml } from './image-html'
 import { PROVIDER_NAMES, parseMusicLink, type MusicLink } from './music-links'
 import { jsonLdScript, mediaOgImage, ogImageValues } from './page'
 import { escapeHtml, summarize } from './render-template'
