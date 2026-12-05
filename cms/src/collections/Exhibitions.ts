@@ -48,7 +48,7 @@ import { printsField } from './exhibitions/prints-field'
 //
 // Access without login:
 //   - The API does not return exhibitions in "planning".
-//   - Cover and gallery are missing from the response, except for public and link.
+//   - The gallery (and with it the cover) is missing from the response, except for public and link.
 //   - The media files themselves are protected by the media collection
 //     (field "locked", kept in sync by src/lib/media-lock.ts).
 //
@@ -64,7 +64,7 @@ const publicWhere: Where = {
   or: [{ release: { not_equals: 'planning' } }, { release: { exists: false } }],
 }
 
-// Cover and gallery: visible when logged in (the collection read access already
+// Gallery (with the cover): visible when logged in (the collection read access already
 // limits artists/editors to their own exhibitions), public, or "with link" – the latter
 // only when the request asks for exactly this exhibition (not in lists, see requestedSlug)
 const onlyWhenUnlocked: FieldAccess = ({ req, doc }) => {

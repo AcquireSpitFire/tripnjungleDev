@@ -3,7 +3,7 @@
 //
 // A medium is public (locked: false) as soon as ANY exhibition makes it public:
 //   - as a poster of an exhibition that is not in "planning"
-//   - as cover or gallery item of an exhibition whose content is open
+//   - as gallery item (the cover is one of them) of an exhibition whose content is open
 //     (public or locked with link, not in planning)
 // or as the portrait of an artist profile, as the poster of a published event, as the image of a
 // published song of the month, or as the teaser image of a shown section (Site settings →
@@ -25,7 +25,6 @@ import { watermarkKey, watermarkSettings, watermarkSourceId } from './watermark'
 
 type ExhibitionMedia = {
   posters?: Ref[] | null
-  frontPage?: Ref
   gallery?: { file?: Ref }[] | null
 }
 
@@ -49,13 +48,13 @@ export function mediaIdsOf(doc: ExhibitionMedia | null | undefined): Id[] {
     return []
   }
 
-  return [...(doc.posters || []), doc.frontPage, ...(doc.gallery || []).map((row) => row.file)]
+  return [...(doc.posters || []), ...(doc.gallery || []).map((row) => row.file)]
     .map(toId)
     .filter((id): id is Id => id !== null)
 }
 
 // Accounts without the right to publish (artists, editors) must not be able to make a
-// locked medium public by placing it somewhere public: as a poster, as cover or gallery item
+// locked medium public by placing it somewhere public: as a poster, as gallery item
 // of an open exhibition, or as an artist portrait. Media they ADD therefore have to be
 // public already or their own upload. Media that were in the document before are not
 // checked, so saving or reordering an existing exhibition keeps working.
@@ -116,7 +115,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
   const { docs: exhibitions } = await req.payload.find({
     collection: 'exhibitions',
     where: {
-      or: [{ posters: { in: ids } }, { frontPage: { in: ids } }, { 'gallery.file': { in: ids } }],
+      or: [{ posters: { in: ids } }, { 'gallery.file': { in: ids } }],
     },
     depth: 0,
     pagination: false,
@@ -138,10 +137,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     }
 
     if (contentIsOpen(exhibition)) {
-      for (const ref of [
-        exhibition.frontPage,
-        ...(exhibition.gallery || []).map((row) => row.file),
-      ]) {
+      for (const ref of [...(exhibition.gallery || []).map((row) => row.file)]) {
         const id = toId(ref)
 
         if (id !== null) {
