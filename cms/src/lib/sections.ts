@@ -28,6 +28,8 @@ export type SectionDefinition = {
   priority: string
   // Further fixed pages of the section for the sitemap (not in the menu)
   morePages?: readonly string[]
+  // false = no tile on the start page (still in the menu), e.g. About, which the footer links
+  tile?: boolean
 }
 
 export const SECTIONS: readonly SectionDefinition[] = [
@@ -43,7 +45,15 @@ export const SECTIONS: readonly SectionDefinition[] = [
   { key: 'events', path: '/events', label: 'Events', shownByDefault: true, priority: '0.8' },
   // New in 4.2: hidden until it is switched on in Site settings → Sections
   { key: 'radio', path: '/radio', label: 'Radio', shownByDefault: false, priority: '0.7' },
-  { key: 'about', path: '/about', label: 'About', shownByDefault: true, priority: '0.3' },
+  // No tile: the footer of every page links it already
+  {
+    key: 'about',
+    path: '/about',
+    label: 'About',
+    shownByDefault: true,
+    priority: '0.3',
+    tile: false,
+  },
 ]
 
 export type SectionSettingsRow = NonNullable<Site['sections']>[number]

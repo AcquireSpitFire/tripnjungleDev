@@ -296,10 +296,11 @@ export function comingUpHtml(
   )
 }
 
-// One tile per shown section, in the order of Site settings → Sections. The teaser images are
-// loaded as a visitor: only public ones are shown (they are public while their section is).
+// One tile per shown section, in the order of Site settings → Sections – except sections without
+// a tile (About). The teaser images are loaded as a visitor: only public ones are shown (they are
+// public while their section is).
 export async function sectionTilesHtml(payload: Payload, settings: SiteSettings): Promise<string> {
-  const sections = visibleSections(settings)
+  const sections = visibleSections(settings).filter((section) => section.tile !== false)
   const imageIds = sections
     .map((section) => section.teaserImageId)
     .filter((id): id is number | string => id !== null)

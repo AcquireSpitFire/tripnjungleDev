@@ -126,7 +126,7 @@ export async function checkHub(t: Context): Promise<void> {
 
   // Tiles: order, teaser text and image
   await setSections([
-    { section: 'about', shown: true, teaserText: 'Who <we> are', teaserImage: teaser.id },
+    { section: 'radio', shown: true, teaserText: 'What <we> listen to', teaserImage: teaser.id },
     { section: 'events', shown: true },
   ])
 
@@ -135,11 +135,16 @@ export async function checkHub(t: Context): Promise<void> {
 
   check(
     'the tiles follow the order of Site settings',
-    tiles.indexOf('href="/about"') > 0 &&
-      tiles.indexOf('href="/about"') < tiles.indexOf('href="/events"') &&
+    tiles.indexOf('href="/radio"') > 0 &&
+      tiles.indexOf('href="/radio"') < tiles.indexOf('href="/events"') &&
       tiles.indexOf('href="/events"') < tiles.indexOf('href="/exhibitions"'),
   )
-  check('a tile shows its teaser text, escaped', tiles.includes('Who &lt;we&gt; are'))
+  check(
+    'About has no tile (the footer links it) but stays in the menu',
+    !tiles.includes('class="tile" href="/about"') &&
+      tilesHtml.includes('<li><a href="/about">About</a></li>'),
+  )
+  check('a tile shows its teaser text, escaped', tiles.includes('What &lt;we&gt; listen to'))
   // The generated sizes carry the name without its extension (test-1-40x30.webp)
   check(
     'a tile shows its teaser image',
