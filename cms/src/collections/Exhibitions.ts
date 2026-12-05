@@ -347,15 +347,15 @@ export const Exhibitions: CollectionConfig = {
       },
     },
     {
+      // Legacy (up to release 4.1 the cover was a separate upload). The migration
+      // 20261205_cover_from_gallery moved every cover into the gallery (ticked "Cover") and emptied
+      // this field. It stays hidden only so the database table is not rebuilt; remove in release 5.
       name: 'frontPage',
-      label: 'Cover',
+      label: 'Cover (old)',
       type: 'upload',
       relationTo: 'media',
-      filterOptions: readableMediaOnly,
-      access: { read: onlyWhenUnlocked },
-      admin: {
-        description: 'Image or video for the slideshow and the Exhibitions list.',
-      },
+      access: { read: () => false, create: () => false, update: () => false },
+      admin: { hidden: true },
     },
     {
       // Bulk upload: "Create New" opens Payload's dialog for multiple files.
@@ -381,9 +381,30 @@ export const Exhibitions: CollectionConfig = {
       maxRows: 300,
       access: { read: onlyWhenUnlocked },
       admin: {
-        description: 'Reorder by drag & drop. Shown in the slideshow and the gallery.',
+        description:
+          'Reorder by drag & drop. Shown in the slideshow and the gallery. Tick “Cover” at the item that represents the exhibition (Exhibitions list, preview when shared); none ticked = the first item.',
+      },
+      // A custom validate replaces Payload's own maxRows check, so it is repeated here
+      validate: (rows: unknown) => {
+        const list = Array.isArray(rows) ? rows : []
+
+        if (list.length > 300) {
+          return 'At most 300 items.'
+        }
+
+        return (
+          list.filter((row) => (row as { cover?: unknown })?.cover === true).length <= 1 ||
+          'Only one item can be the cover – untick the others.'
+        )
       },
       fields: [
+        {
+          // The cover of the exhibition (src/lib/cover.ts): not shown a second time, it is one of
+          // the items. No default value on purpose: empty = not the cover, no column default.
+          name: 'cover',
+          label: 'Cover',
+          type: 'checkbox',
+        },
         {
           name: 'file',
           label: 'File',

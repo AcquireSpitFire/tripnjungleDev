@@ -180,19 +180,17 @@ export interface Exhibition {
    * Posters for the home page, Events and Archive. Public, except in the release “Planning”.
    */
   posters?: (number | Media)[] | null;
-  /**
-   * Image or video for the slideshow and the Exhibitions list.
-   */
   frontPage?: (number | null) | Media;
   /**
    * Choose “Create New”, drop all files at once (10, 20 or more) and save; the alt text can already be entered per file. After saving the exhibition they appear below under “Images and videos”, where name and alt text can be changed at any time.
    */
   bulkMedia?: (number | Media)[] | null;
   /**
-   * Reorder by drag & drop. Shown in the slideshow and the gallery.
+   * Reorder by drag & drop. Shown in the slideshow and the gallery. Tick “Cover” at the item that represents the exhibition (Exhibitions list, preview when shared); none ticked = the first item.
    */
   gallery?:
     | {
+        cover?: boolean | null;
         file: number | Media;
         name?: string | null;
         /**
@@ -696,6 +694,7 @@ export interface ExhibitionsSelect<T extends boolean = true> {
   gallery?:
     | T
     | {
+        cover?: T;
         file?: T;
         name?: T;
         alt?: T;
