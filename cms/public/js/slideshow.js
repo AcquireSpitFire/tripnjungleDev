@@ -1,4 +1,4 @@
-// The slideshow of the home page (script.js) and of the exhibition page (exhibition.js):
+// The slideshow of the exhibition page (exhibition.js):
 // one item after the other, dots, arrows, swipe, arrow keys, next item after 5 seconds
 // (videos: when they end). It holds still under the mouse and while it has the keyboard focus;
 // visitors who asked their system for reduced motion get it paused from the start.

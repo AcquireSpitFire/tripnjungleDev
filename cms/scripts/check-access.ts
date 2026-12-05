@@ -23,6 +23,12 @@ import { checkSeo } from './access/seo'
 import { checkLegal } from './access/legal'
 import { checkShopForms } from './access/shop-forms'
 import { checkShopStatus } from './access/shop-status'
+import { checkSections } from './access/sections'
+import { checkEvents } from './access/events'
+import { checkExhibitionsPage } from './access/exhibitions-page'
+import { checkHub } from './access/hub'
+import { checkRadio } from './access/radio'
+import { checkExhibitionCover } from './access/exhibition-cover'
 
 const AREAS = [
   checkAccounts,
@@ -41,6 +47,12 @@ const AREAS = [
   checkShopStatus,
   checkSeo,
   checkLegal,
+  checkSections,
+  checkEvents,
+  checkExhibitionsPage,
+  checkHub,
+  checkRadio,
+  checkExhibitionCover,
 ]
 
 async function run() {

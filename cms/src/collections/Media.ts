@@ -23,7 +23,8 @@ import {
 //
 // "locked" is not set by hand but by src/lib/media-lock.ts: a medium is public
 // as soon as any exhibition makes it public (poster outside "planning", cover or
-// gallery item of an exhibition that is public or locked with link).
+// gallery item of an exhibition that is public or locked with link), or the portrait of an
+// artist, the poster of a published event or the teaser image of a shown section does.
 // Without login the API (and the file route /api/media/file/…) only
 // returns media with locked: false. New uploads are locked until an
 // exhibition uses them.

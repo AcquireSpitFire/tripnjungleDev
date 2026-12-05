@@ -9,6 +9,8 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { sectionValues } from '@/lib/sections'
+import { coverMedia } from '@/lib/cover'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
 import {
   artistsJsonLd,
@@ -29,10 +31,9 @@ export const dynamic = 'force-dynamic'
 // The first image of the slideshow is the most important one of the page (LCP): the browser may
 // fetch it before the scripts run. Same size choice as the slideshow (public/js/elements.js).
 function preloadFirstImage(exhibition: Exhibition): string {
-  const first = [
-    asMedia(exhibition.frontPage),
-    ...(exhibition.gallery || []).map((row) => asMedia(row.file)),
-  ].find((media): media is Media => Boolean(media))
+  const first = [...(exhibition.gallery || []).map((row) => asMedia(row.file))].find(
+    (media): media is Media => Boolean(media),
+  )
 
   if (!isImage(first)) {
     return ''
@@ -65,11 +66,13 @@ function preloadFirstImage(exhibition: Exhibition): string {
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const payload = await getPayload({ config: configPromise })
+  const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const notFound = () =>
     htmlResponse(
       renderTemplate('exhibition.html', {
+        ...nav,
         ogType: 'article',
         title: 'Exhibition not found – ' + SITE_NAME,
         description: SITE_DESCRIPTION,
@@ -104,7 +107,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const ogImage = linkOnly
     ? null
     : mediaOgImage(asMedia(exhibition.posters?.[0]), 'Poster: ' + exhibition.title) ||
-      mediaOgImage(asMedia(exhibition.frontPage), exhibition.title)
+      mediaOgImage(coverMedia(exhibition), exhibition.title)
 
   const graph: Record<string, unknown>[] = []
 
@@ -132,6 +135,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 
   return htmlResponse(
     renderTemplate('exhibition.html', {
+      ...nav,
       ogType: 'article',
       title: `${exhibition.title}${exhibition.theme ? ' – ' + exhibition.theme : ''} – ${SITE_NAME}`,
       description,

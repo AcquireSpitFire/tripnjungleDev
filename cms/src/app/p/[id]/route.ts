@@ -7,6 +7,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { htmlResponse, renderTemplate } from '@/lib/render-template'
+import { sectionValues } from '@/lib/sections'
 import { ogImageValues } from '@/lib/page'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/lib/site-identity'
 
@@ -15,11 +16,13 @@ export const dynamic = 'force-dynamic'
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const payload = await getPayload({ config: configPromise })
+  const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const missing = () =>
     htmlResponse(
       renderTemplate('photo.html', {
+        ...nav,
         title: 'Photo not found – ' + SITE_NAME,
         description: SITE_DESCRIPTION,
         canonical: base + '/p/' + encodeURIComponent(id),

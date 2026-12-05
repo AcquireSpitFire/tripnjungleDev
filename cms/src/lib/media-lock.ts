@@ -3,9 +3,11 @@
 //
 // A medium is public (locked: false) as soon as ANY exhibition makes it public:
 //   - as a poster of an exhibition that is not in "planning"
-//   - as cover or gallery item of an exhibition whose content is open
+//   - as gallery item (the cover is one of them) of an exhibition whose content is open
 //     (public or locked with link, not in planning)
-// or as the portrait of an artist profile.
+// or as the portrait of an artist profile, as the poster of a published event, as the image of a
+// published song of the month, or as the teaser image of a shown section (Site settings →
+// Sections, src/lib/sections.ts).
 // Otherwise it is locked. Without login the API and the file route only
 // deliver media with locked: false (see src/collections/Media.ts).
 //
@@ -15,18 +17,30 @@
 import { ValidationError, type PayloadRequest } from 'payload'
 
 import { canManageExhibitions, getUserId } from '../access/roles'
-import type { Exhibition, Media } from '../payload-types'
+import type { Exhibition, Media, Site } from '../payload-types'
+import { teaserImageIds } from './sections'
 import { isOffered, isSellableMedia } from './shop/catalog'
 import { contentIsOpen, getRelease, toId, type Ref } from './visibility'
 import { watermarkKey, watermarkSettings, watermarkSourceId } from './watermark'
 
 type ExhibitionMedia = {
   posters?: Ref[] | null
-  frontPage?: Ref
   gallery?: { file?: Ref }[] | null
 }
 
 type Id = number | string
+
+// The posters of an event
+export function eventPosterIds(doc: { posters?: Ref[] | null } | null | undefined): Id[] {
+  return (doc?.posters || []).map(toId).filter((id): id is Id => id !== null)
+}
+
+// The image of a song of the month (as a list, like the posters)
+export function songPickImageIds(doc: { image?: Ref } | null | undefined): Id[] {
+  const id = toId(doc?.image)
+
+  return id === null ? [] : [id]
+}
 
 // All media ids an exhibition refers to
 export function mediaIdsOf(doc: ExhibitionMedia | null | undefined): Id[] {
@@ -34,13 +48,13 @@ export function mediaIdsOf(doc: ExhibitionMedia | null | undefined): Id[] {
     return []
   }
 
-  return [...(doc.posters || []), doc.frontPage, ...(doc.gallery || []).map((row) => row.file)]
+  return [...(doc.posters || []), ...(doc.gallery || []).map((row) => row.file)]
     .map(toId)
     .filter((id): id is Id => id !== null)
 }
 
 // Accounts without the right to publish (artists, editors) must not be able to make a
-// locked medium public by placing it somewhere public: as a poster, as cover or gallery item
+// locked medium public by placing it somewhere public: as a poster, as gallery item
 // of an open exhibition, or as an artist portrait. Media they ADD therefore have to be
 // public already or their own upload. Media that were in the document before are not
 // checked, so saving or reordering an existing exhibition keeps working.
@@ -101,7 +115,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
   const { docs: exhibitions } = await req.payload.find({
     collection: 'exhibitions',
     where: {
-      or: [{ posters: { in: ids } }, { frontPage: { in: ids } }, { 'gallery.file': { in: ids } }],
+      or: [{ posters: { in: ids } }, { 'gallery.file': { in: ids } }],
     },
     depth: 0,
     pagination: false,
@@ -123,10 +137,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     }
 
     if (contentIsOpen(exhibition)) {
-      for (const ref of [
-        exhibition.frontPage,
-        ...(exhibition.gallery || []).map((row) => row.file),
-      ]) {
+      for (const ref of [...(exhibition.gallery || []).map((row) => row.file)]) {
         const id = toId(ref)
 
         if (id !== null) {
@@ -153,6 +164,44 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     }
   }
 
+  // Posters of published events (src/collections/Events.ts)
+  const { docs: events } = await req.payload.find({
+    collection: 'events',
+    where: { and: [{ posters: { in: ids } }, { status: { equals: 'published' } }] },
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+    req,
+  })
+
+  for (const event of events) {
+    for (const id of eventPosterIds(event)) {
+      open.add(String(id))
+    }
+  }
+
+  // Images of published songs of the month (src/collections/SongPicks.ts)
+  const { docs: picks } = await req.payload.find({
+    collection: 'song-picks',
+    where: { and: [{ image: { in: ids } }, { status: { equals: 'published' } }] },
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+    req,
+  })
+
+  for (const pick of picks) {
+    for (const id of songPickImageIds(pick)) {
+      open.add(String(id))
+    }
+  }
+
+  const site = await req.payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true, req })
+
+  for (const id of teaserImageIds(site)) {
+    open.add(String(id))
+  }
+
   const { docs: media } = await req.payload.find({
     collection: 'media',
     where: { id: { in: ids } },
@@ -162,7 +211,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     req,
   })
 
-  const sale = await saleState(req, exhibitions)
+  const sale = await saleState(req, exhibitions, site)
 
   for (const medium of media) {
     const locked = !open.has(String(medium.id))
@@ -191,6 +240,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
 async function saleState(
   req: PayloadRequest,
   exhibitions: Pick<Exhibition, 'id' | 'gallery' | 'watermark'>[],
+  site: Site,
 ): Promise<{ forSale: Set<string>; keyFor: (medium: Media) => string }> {
   const forSale = new Set<string>()
 
@@ -208,7 +258,6 @@ async function saleState(
     return { forSale, keyFor: () => '' }
   }
 
-  const site = await req.payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true, req })
   const settings = watermarkSettings(site)
   const sourceOf = new Map(
     [...forSale].map((id) => [id, watermarkSourceId(id, exhibitions, site.watermarkImage)]),

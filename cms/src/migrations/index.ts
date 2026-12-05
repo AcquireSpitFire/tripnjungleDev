@@ -13,6 +13,11 @@ import * as migration_20261125_202951_rights_confirmation from './20261125_20295
 import * as migration_20261126_190945_login_without_lock from './20261126_190945_login_without_lock';
 import * as migration_20261126_191747_checkout_holds from './20261126_191747_checkout_holds';
 import * as migration_20261127_124907_legal_product_safety from './20261127_124907_legal_product_safety';
+import * as migration_20261203_210451_site_sections from './20261203_210451_site_sections';
+import * as migration_20261203_213311_events from './20261203_213311_events';
+import * as migration_20261203_225331_song_picks from './20261203_225331_song_picks';
+import * as migration_20261203_225618_radio_settings from './20261203_225618_radio_settings';
+import * as migration_20261205_165340_cover_from_gallery from './20261205_165340_cover_from_gallery';
 
 export const migrations = [
   {
@@ -88,6 +93,31 @@ export const migrations = [
   {
     up: migration_20261127_124907_legal_product_safety.up,
     down: migration_20261127_124907_legal_product_safety.down,
-    name: '20261127_124907_legal_product_safety'
+    name: '20261127_124907_legal_product_safety',
+  },
+  {
+    up: migration_20261203_210451_site_sections.up,
+    down: migration_20261203_210451_site_sections.down,
+    name: '20261203_210451_site_sections',
+  },
+  {
+    up: migration_20261203_213311_events.up,
+    down: migration_20261203_213311_events.down,
+    name: '20261203_213311_events',
+  },
+  {
+    up: migration_20261203_225331_song_picks.up,
+    down: migration_20261203_225331_song_picks.down,
+    name: '20261203_225331_song_picks',
+  },
+  {
+    up: migration_20261203_225618_radio_settings.up,
+    down: migration_20261203_225618_radio_settings.down,
+    name: '20261203_225618_radio_settings',
+  },
+  {
+    up: migration_20261205_165340_cover_from_gallery.up,
+    down: migration_20261205_165340_cover_from_gallery.down,
+    name: '20261205_165340_cover_from_gallery'
   },
 ];

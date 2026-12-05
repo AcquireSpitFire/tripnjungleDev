@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+</head>
+<body data-page="radio">
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Radio</h1>
+		</div>
+{{> nav}}
+	</header>
+
+	<!-- Built on the server (src/lib/radio.ts). The players are placeholders with an
+	     "Open on …" link; public/js/radio.js loads a player after the visitor agreed. -->
+	<main class="radio_page">
+		{{{backLink}}}
+		<div class="radio_intro">{{{intro}}}</div>
+
+		{{{songHtml}}}
+
+		{{{playlists}}}
+
+		{{{earlier}}}
+	</main>
+
+{{> footer}}
+
+{{> scripts}}
+	<script defer src="/js/radio.js"></script>
+</body>
+</html>

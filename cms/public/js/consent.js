@@ -1,34 +1,52 @@
-// YouTube consent. Videos are hosted on YouTube. Before the first contact with Google (player
-// script, iframe) the visitor has to agree (§ 25 TDDDG / § 165 TKG, GDPR). The decision is
-// remembered in localStorage; /privacy offers a button to reset it.
+// Consent for players of other services. Videos are hosted on YouTube, the music of the radio on
+// Spotify, SoundCloud or YouTube. Before the first contact with such a service (player script,
+// iframe) the visitor has to agree – per service (§ 25 TDDDG / § 165 TKG, GDPR). The decision is
+// remembered in localStorage; /privacy offers a button per service to reset it.
 //
 // Needs:    data.js (STORAGE_KEYS), elements.js (setImageSources)
-// Provides: hasYouTubeConsent, createYouTubeNotice
+// Provides: hasConsent, createConsentNotice, hasYouTubeConsent, createYouTubeNotice
 
-function hasYouTubeConsent() {
+const CONSENT_PROVIDERS = {
+  youtube: { name: "YouTube", company: "Google", key: STORAGE_KEYS.youtubeConsent },
+  spotify: { name: "Spotify", company: "Spotify", key: STORAGE_KEYS.spotifyConsent },
+  soundcloud: { name: "SoundCloud", company: "SoundCloud", key: STORAGE_KEYS.soundcloudConsent },
+};
+
+function hasConsent(provider) {
+  const entry = CONSENT_PROVIDERS[provider];
+
   try {
-    return localStorage.getItem(STORAGE_KEYS.youtubeConsent) === "1";
+    return Boolean(entry) && localStorage.getItem(entry.key) === "1";
   } catch (error) {
     return false;
   }
 }
 
-function setYouTubeConsent(value) {
+function setConsent(provider, value) {
+  const entry = CONSENT_PROVIDERS[provider];
+
+  if (!entry) {
+    return;
+  }
+
   try {
     if (value) {
-      localStorage.setItem(STORAGE_KEYS.youtubeConsent, "1");
+      localStorage.setItem(entry.key, "1");
     } else {
-      localStorage.removeItem(STORAGE_KEYS.youtubeConsent);
+      localStorage.removeItem(entry.key);
     }
   } catch (error) {
     // localStorage not available – then the consent only applies to this click
   }
 }
 
-// Notice card in place of the video. options:
-//   cover   – medium (cover/poster) as background, from our own server
-//   onPlay  – called after the click on "Play video"
-function createYouTubeNotice(options = {}) {
+// Notice card in place of the player. options:
+//   cover      – medium (cover/poster) as background, from our own server
+//   what       – "video", "song" … (for the text)
+//   buttonText – label of the button, default "▶ Play"
+//   onPlay     – called after the click on the button
+function createConsentNotice(provider, options = {}) {
+  const entry = CONSENT_PROVIDERS[provider];
   const notice = document.createElement("div");
 
   notice.className = "yt_notice";
@@ -50,7 +68,13 @@ function createYouTubeNotice(options = {}) {
 
   text.className = "yt_notice_text";
   text.append(
-    "This video is hosted on YouTube. If you play it, your IP address and device information are sent to Google. Details in the ",
+    "This " +
+      (options.what || "video") +
+      " is hosted on " +
+      entry.name +
+      ". If you play it, your IP address and device information are sent to " +
+      entry.company +
+      ". Details in the ",
   );
 
   const link = document.createElement("a");
@@ -65,9 +89,9 @@ function createYouTubeNotice(options = {}) {
 
   button.type = "button";
   button.className = "yt_notice_button";
-  button.textContent = "▶ Play video";
+  button.textContent = options.buttonText || "▶ Play";
   button.addEventListener("click", () => {
-    setYouTubeConsent(true);
+    setConsent(provider, true);
     options.onPlay?.();
   });
   body.appendChild(button);
@@ -77,15 +101,30 @@ function createYouTubeNotice(options = {}) {
   return notice;
 }
 
-// /privacy: "Forget my YouTube consent"
+// The YouTube shortcuts used by the exhibition page and the intro
+function hasYouTubeConsent() {
+  return hasConsent("youtube");
+}
+
+function createYouTubeNotice(options = {}) {
+  return createConsentNotice("youtube", { ...options, what: "video", buttonText: "▶ Play video" });
+}
+
+// /privacy: "Forget my … consent" (data-reset-consent="spotify"; data-reset-youtube-consent is
+// the older form of the YouTube button)
 document.addEventListener("click", (event) => {
-  const button = event.target.closest?.("[data-reset-youtube-consent]");
+  const button = event.target.closest?.("[data-reset-consent], [data-reset-youtube-consent]");
 
   if (!button) {
     return;
   }
 
-  setYouTubeConsent(false);
-  button.textContent = "Done – the notice will be shown again before videos.";
+  const provider = button.dataset.resetConsent || "youtube";
+
+  setConsent(provider, false);
+  button.textContent =
+    "Done – the notice will be shown again before " +
+    (CONSENT_PROVIDERS[provider]?.name || "") +
+    " players.";
   button.disabled = true;
 });

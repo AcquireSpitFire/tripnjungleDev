@@ -68,6 +68,8 @@ export interface Config {
   blocks: {};
   collections: {
     exhibitions: Exhibition;
+    events: Event;
+    'song-picks': SongPick;
     artists: Artist;
     media: Media;
     orders: Order;
@@ -81,6 +83,8 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     exhibitions: ExhibitionsSelect<false> | ExhibitionsSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
+    'song-picks': SongPicksSelect<false> | SongPicksSelect<true>;
     artists: ArtistsSelect<false> | ArtistsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
@@ -97,9 +101,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     site: Site;
+    'radio-settings': RadioSetting;
   };
   globalsSelect: {
     site: SiteSelect<false> | SiteSelect<true>;
+    'radio-settings': RadioSettingsSelect<false> | RadioSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -174,19 +180,17 @@ export interface Exhibition {
    * Posters for the home page, Events and Archive. Public, except in the release “Planning”.
    */
   posters?: (number | Media)[] | null;
-  /**
-   * Image or video for the slideshow and the Exhibitions list.
-   */
   frontPage?: (number | null) | Media;
   /**
    * Choose “Create New”, drop all files at once (10, 20 or more) and save; the alt text can already be entered per file. After saving the exhibition they appear below under “Images and videos”, where name and alt text can be changed at any time.
    */
   bulkMedia?: (number | Media)[] | null;
   /**
-   * Reorder by drag & drop. Shown in the slideshow and the gallery.
+   * Reorder by drag & drop. Shown in the slideshow and the gallery. Tick “Cover” at the item that represents the exhibition (Exhibitions list, preview when shared); none ticked = the first item.
    */
   gallery?:
     | {
+        cover?: boolean | null;
         file: number | Media;
         name?: string | null;
         /**
@@ -246,7 +250,7 @@ export interface User {
   /**
    * The sub pages this manager is responsible for.
    */
-  sections?: ('exhibitions' | 'shop')[] | null;
+  sections?: ('exhibitions' | 'events' | 'radio' | 'shop')[] | null;
   /**
    * The profile this account belongs to. The account may edit this profile and every exhibition that credits it.
    */
@@ -374,6 +378,97 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Parties, openings, premieres, releases, drops … Published events are listed under Events together with the upcoming exhibitions (exhibitions appear there by themselves, no event needed).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  /**
+   * Lowercase letters, numbers and hyphens, e.g. summer-party-2027. Used as anchor: /events#summer-party-2027.
+   */
+  slug: string;
+  kind: 'party' | 'opening' | 'premiere' | 'release' | 'drop' | 'playlist' | 'other';
+  status: 'planning' | 'published';
+  date: string;
+  time?: string | null;
+  /**
+   * For events over several days.
+   */
+  endDate?: string | null;
+  location?: string | null;
+  /**
+   * Become public as soon as the event is published.
+   */
+  posters?: (number | Media)[] | null;
+  description?: string | null;
+  /**
+   * Tickets, video, release page … An address on this site (“/…”) or an https link.
+   */
+  link?: string | null;
+  linkLabel?: string | null;
+  /**
+   * Optional, e.g. for the opening of an exhibition.
+   */
+  exhibition?: (number | null) | Exhibition;
+  createdBy?: (number | null) | User;
+  updatedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Radio: one song a month. The newest published one is the song of the month on /radio, all earlier ones are listed below it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "song-picks".
+ */
+export interface SongPick {
+  id: number;
+  /**
+   * Also the address: /radio/2026-12.
+   */
+  month: string;
+  status: 'planning' | 'published';
+  title: string;
+  artist: string;
+  /**
+   * The song on Spotify, SoundCloud and/or YouTube. The first link is the player on the page, the others appear as “Also on …”.
+   */
+  listenLinks?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Cover or photo for the page and for sharing. Becomes public when the pick is published.
+   */
+  image?: (number | null) | Media;
+  /**
+   * The song taken apart. Blank line = new paragraph, “## ” at the start = heading, lines starting with “- ” = list. [1], [2] … point to the reference songs below (1 = the first one).
+   */
+  text?: string | null;
+  /**
+   * The songs this one is made of or relates to: the original of a remix, samples, other versions, influences.
+   */
+  references?:
+    | {
+        title: string;
+        artist?: string | null;
+        role: 'original' | 'sample' | 'remix' | 'version' | 'influence' | 'other';
+        url?: string | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  createdBy?: (number | null) | User;
+  updatedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Orders from the website. “Checkout started” holds the copies for 35 minutes, then they are free again. Set “Shipped” (with tracking) once the parcel is out. Refunds are made in the Stripe dashboard, then set “Refunded” here.
@@ -505,6 +600,14 @@ export interface PayloadLockedDocument {
         value: number | Exhibition;
       } | null)
     | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'song-picks';
+        value: number | SongPick;
+      } | null)
+    | ({
         relationTo: 'artists';
         value: number | Artist;
       } | null)
@@ -591,6 +694,7 @@ export interface ExhibitionsSelect<T extends boolean = true> {
   gallery?:
     | T
     | {
+        cover?: T;
         file?: T;
         name?: T;
         alt?: T;
@@ -608,6 +712,61 @@ export interface ExhibitionsSelect<T extends boolean = true> {
               copies?: T;
               id?: T;
             };
+        id?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  kind?: T;
+  status?: T;
+  date?: T;
+  time?: T;
+  endDate?: T;
+  location?: T;
+  posters?: T;
+  description?: T;
+  link?: T;
+  linkLabel?: T;
+  exhibition?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "song-picks_select".
+ */
+export interface SongPicksSelect<T extends boolean = true> {
+  month?: T;
+  status?: T;
+  title?: T;
+  artist?: T;
+  listenLinks?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  image?: T;
+  text?: T;
+  references?:
+    | T
+    | {
+        title?: T;
+        artist?: T;
+        role?: T;
+        url?: T;
+        note?: T;
         id?: T;
       };
   createdBy?: T;
@@ -870,6 +1029,24 @@ export interface Site {
    */
   aboutText?: string | null;
   contactEmail?: string | null;
+  /**
+   * Drag to change the order in the menu and on the start page. A section not listed here keeps its default: Exhibitions, Events and About are shown, new sections stay hidden until you add them here and tick “Shown”.
+   */
+  sections?:
+    | {
+        section: 'exhibitions' | 'events' | 'radio' | 'about';
+        /**
+         * Off = not in the menu, not on the start page, its pages answer “not found”.
+         */
+        shown?: boolean | null;
+        teaserText?: string | null;
+        /**
+         * Becomes public as soon as the section is shown.
+         */
+        teaserImage?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   jurisdiction: 'de' | 'at';
   operatorName?: string | null;
   operatorStreet?: string | null;
@@ -1022,6 +1199,24 @@ export interface Site {
   createdAt?: string | null;
 }
 /**
+ * Intro and playlists of the radio page (/radio). The page itself is switched on in Site settings → Sections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "radio-settings".
+ */
+export interface RadioSetting {
+  id: number;
+  /**
+   * A few words at the top of /radio. Blank line = new paragraph.
+   */
+  intro?: string | null;
+  playlistSpotify?: string | null;
+  playlistSoundcloud?: string | null;
+  playlistYoutube?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site_select".
  */
@@ -1029,6 +1224,15 @@ export interface SiteSelect<T extends boolean = true> {
   siteDescription?: T;
   aboutText?: T;
   contactEmail?: T;
+  sections?:
+    | T
+    | {
+        section?: T;
+        shown?: T;
+        teaserText?: T;
+        teaserImage?: T;
+        id?: T;
+      };
   jurisdiction?: T;
   operatorName?: T;
   operatorStreet?: T;
@@ -1079,6 +1283,19 @@ export interface SiteSelect<T extends boolean = true> {
   qrShowArtist?: T;
   qrShowExhibition?: T;
   qrFooter?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "radio-settings_select".
+ */
+export interface RadioSettingsSelect<T extends boolean = true> {
+  intro?: T;
+  playlistSpotify?: T;
+  playlistSoundcloud?: T;
+  playlistYoutube?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

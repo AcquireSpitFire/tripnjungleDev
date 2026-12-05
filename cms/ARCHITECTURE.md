@@ -46,9 +46,13 @@ erDiagram
   EXHIBITIONS ||--o{ GALLERY_ROW : "gallery (array)"
   GALLERY_ROW }o--|| MEDIA : file
   GALLERY_ROW ||--o{ PRINT : "prints (array)"
-  EXHIBITIONS }o--o{ MEDIA : "posters, cover, watermark"
+  EXHIBITIONS }o--o{ MEDIA : "posters, watermark"
   EXHIBITIONS }o--o{ ARTISTS : credits
   EXHIBITIONS }o--o{ USERS : editors
+  EVENTS }o--o{ MEDIA : posters
+  EVENTS }o--o| EXHIBITIONS : "belongs to"
+  SONG_PICKS }o--o| MEDIA : image
+  SONG_PICKS ||--o{ REFERENCE_SONG : "references (array)"
   ARTISTS }o--o| MEDIA : portrait
   USERS }o--o| ARTISTS : "artist profile"
   ORDERS ||--o{ ORDER_ITEM : "items (snapshot)"
@@ -59,13 +63,21 @@ erDiagram
 
 | Collection / global | File | What it holds |
 | --- | --- | --- |
-| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, cover, gallery rows with **prints** |
+| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, gallery rows (one ticked as **cover**, `src/lib/cover.ts`) with **prints** |
+| Events | `src/collections/Events.ts` | parties, openings, premieres, releases, drops: date, posters, link, status *planning / published* |
+| Songs of the month | `src/collections/SongPicks.ts` | radio: month, song, listen links (Spotify, SoundCloud, YouTube), image, text, reference songs, status |
 | Media | `src/collections/Media.ts` (+ `media/`) | uploads with three WebP sizes; `locked`, `forSale`, `watermarkKey` are set by the server |
 | Artists | `src/collections/Artists.ts` | profile pages `/artist/<id>` |
 | Accounts (users) | `src/collections/Users.ts` | roles, sections, contributor terms proof |
 | Orders | `src/collections/Orders.ts` | snapshot of a purchase; created only by the server |
 | Price requests | `src/collections/PriceRequests.ts` | "Request price" forms |
-| Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, legal notice, privacy, shop, contributor terms, QR labels |
+| Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, sections (menu, start page tiles), legal notice, privacy, shop, contributor terms, QR labels |
+| Radio settings | `src/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
+
+Music of other services is only stored as **links** (`src/lib/music-links.ts`): the page builds the
+player addresses itself from what it recognised, and `public/js/radio.js` loads a player only after the
+visitor agreed to that service (`public/js/consent.js`, one decision per service). The Content Security
+Policy allows exactly these player hosts.
 
 Prints are not a collection of their own: they live in the gallery row of the photo, so a print can
 never point to a photo that is not in the exhibition. Orders keep a full **snapshot** (names, prices,
@@ -101,8 +113,9 @@ flowchart TD
 - **release**: *scheduled* (with date), *coming soon*, *planning* (invisible for visitors).
 - **visibility**: *locked* (poster and details only), *locked with link* (content only at its own
   address; the address is not secret), *public*.
-- A medium is public as soon as **any** exhibition (or artist portrait) makes it public; the state is
-  recomputed from all exhibitions on every change (`syncMediaLocks`), so it can never drift.
+- A medium is public as soon as **any** exhibition (or artist portrait, poster of a published event,
+  image of a published song of the month, teaser image of a shown section) makes it public; the state
+  is recomputed from all of them on every change (`syncMediaLocks`), so it can never drift.
 - Artists and editors may only **add** media that are public already or their own uploads
   (`assertMediaMayBeAdded`) – otherwise they could publish somebody else's locked photo.
 
@@ -146,9 +159,12 @@ key and for the file – one rule in one place.
 
 Classic scripts sharing globals, loaded with `defer` in this order on every page
 (`src/templates/partials/scripts.html`): `data.js` → `elements.js` → `consent.js` → `nav.js` →
-`cart-store.js` → `shop.js`, then the page script (`script.js` home, `exhibition.js`, `photo.js`,
-`events.js`, `exhibitions.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
-`slideshow.js` / `viewer.js` where needed. Every file starts with **Needs / Provides**.
+`cart-store.js` → `shop.js`, then the page script (`exhibition.js`, `photo.js`,
+`events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
+`slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built on the
+server, `src/lib/hub.ts`). Every file starts with **Needs / Provides**.
+`/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
+for its `<body data-page>`, so their top-level names must not clash.
 
 ## Folder map
 
@@ -163,7 +179,7 @@ cms/
     endpoints/               custom Payload endpoints (QR, shop status, contributor terms)
     fields/                  shared field definitions
     globals/Site.ts, site/   Site settings, one file per tab
-    lib/                     server logic (seo, page values, http helpers, media lock, watermark, shop/)
+    lib/                     server logic (seo, page values, sections, hub, events, radio, music links, text format, http helpers, media lock, watermark, shop/)
     migrations/              database migrations for production (generated)
     templates/, partials/    the HTML pages
     proxy.ts                 rate limits (Next.js proxy = middleware)
@@ -177,7 +193,9 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
-| change header/footer/nav on all pages | `src/templates/partials/` |
+| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/lib/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/templates/index.html` |
+| change header/footer on all pages | `src/templates/partials/` |
+| add a section or change the menu | `src/lib/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/lib/shop/` |

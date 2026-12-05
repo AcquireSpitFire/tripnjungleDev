@@ -3,7 +3,7 @@
 // Needs:    –
 // Provides: SITE_NAME, STORAGE_KEYS, PREVIEW, SIZE_ORDER, getExhibitionLink, isLocked, canView, getYouTubeId,
 //           getToday, isUpcoming, isPast, compareByDate, formatExhibitionDate, isValidId,
-//           loadExhibition, loadExhibitions, getExhibition
+//           loadExhibition, loadExhibitions, getExhibition, EVENT_KINDS, loadUpcomingEvents
 //
 // Classic script (no modules): every page loads the same base scripts in this order
 // (src/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
@@ -14,7 +14,7 @@
 //   id, title, theme, description, date, time, location,
 //   locked (true/false), visibility ("locked"|"link"|"public"),
 //   release ("scheduled"|"comingSoon"), video (YouTube URL or ID),
-//   posters [ medium ], frontPage medium, gallery [ medium ], artists [ artist ]
+//   posters [ medium ], cover medium (one of the gallery items), gallery [ medium ], artists [ artist ]
 // A medium: { id, type ("image"|"video"), src, alt, name, width, height,
 //             sizes: { thumb, medium, large } (each {url, width, height}),
 //             artist (only gallery items by someone else, otherwise null) }
@@ -34,13 +34,16 @@ const SITE_NAME = "Tripnjungle";
 
 // Everything this site keeps in the visitor's browser (see the privacy policy, section 4)
 const STORAGE_KEYS = {
-  exhibitionCache: "tj:exhibition:v2:", // + id, sessionStorage, a few minutes
+  exhibitionCache: "tj:exhibition:v3:", // + id, sessionStorage, a few minutes (v3: cover from the gallery)
   youtubeConsent: "tj:consent:youtube", // localStorage, consent.js
+  spotifyConsent: "tj:consent:spotify", // localStorage, consent.js
+  soundcloudConsent: "tj:consent:soundcloud", // localStorage, consent.js
   cart: "tj:cart:v1", // localStorage, cart-store.js
   cartCountry: "tj:cart:country", // localStorage, cart.js
 };
 
 const API_PATH = "/api/exhibitions";
+const EVENTS_API_PATH = "/api/events";
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 const SIZE_ORDER = ["thumb", "medium", "large"];
 
@@ -228,6 +231,17 @@ function mapMedia(media, name, alt, artist) {
 }
 
 function mapExhibition(doc) {
+  const items = (doc.gallery || [])
+    .map((row) => ({
+      media: mapMedia(row.file, row.name, row.alt, row.artist),
+      cover: row.cover === true,
+    }))
+    .filter((item) => item.media);
+  const gallery = items.map((item) => item.media);
+  // The cover: the item ticked "Cover", otherwise the first one – the same rule as
+  // src/lib/cover.ts. It is one of the gallery items, never shown a second time.
+  const cover = (items.find((item) => item.cover) || items[0])?.media || null;
+
   return {
     id: doc.slug,
     title: doc.title,
@@ -242,10 +256,8 @@ function mapExhibition(doc) {
     release: doc.release || "scheduled",
     video: doc.video || "",
     posters: (doc.posters || []).map((poster) => mapMedia(poster)).filter(Boolean),
-    frontPage: mapMedia(doc.frontPage),
-    gallery: (doc.gallery || [])
-      .map((row) => mapMedia(row.file, row.name, row.alt, row.artist))
-      .filter(Boolean),
+    cover,
+    gallery,
     artists: (doc.artists || []).map(mapArtist).filter(Boolean),
   };
 }
@@ -331,4 +343,64 @@ async function getExhibition(id) {
   const cached = exhibitionsCache?.find((exhibition) => exhibition.id === id);
 
   return cached || loadExhibition(id);
+}
+
+// ---------- Events (parties, openings, premieres, releases, drops) ----------
+
+// Same names as in the admin (src/collections/Events.ts)
+const EVENT_KINDS = {
+  party: "Party",
+  opening: "Exhibition opening",
+  premiere: "Video premiere",
+  release: "Release",
+  drop: "Merch drop",
+  playlist: "Playlist release",
+  other: "",
+};
+
+// An event from the API → page format. "isEvent" tells it apart from an exhibition in mixed lists;
+// date, time, location and posters have the same shape as for exhibitions.
+function mapEvent(doc) {
+  return {
+    isEvent: true,
+    id: doc.slug,
+    title: doc.title,
+    kind: EVENT_KINDS[doc.kind] || "",
+    description: doc.description || "",
+    date: doc.date || null,
+    endDate: doc.endDate || null,
+    time: doc.time || "",
+    location: doc.location || "",
+    release: "scheduled",
+    link: doc.link || "",
+    linkLabel: doc.linkLabel || "",
+    posters: (doc.posters || []).map((poster) => mapMedia(poster)).filter(Boolean),
+  };
+}
+
+// "2026-12-24" of a local date
+function toDayString(date) {
+  return (
+    date.getFullYear() +
+    "-" +
+    String(date.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(date.getDate()).padStart(2, "0")
+  );
+}
+
+// Published events still to come or still running, earliest first (the API only returns
+// published events to visitors)
+async function loadUpcomingEvents() {
+  const today = toDayString(getToday());
+  const result = await fetchJson(
+    EVENTS_API_PATH +
+      "?where[or][0][date][greater_than_equal]=" +
+      today +
+      "&where[or][1][endDate][greater_than_equal]=" +
+      today +
+      "&limit=100&depth=1&sort=date",
+  );
+
+  return (result.docs || []).map(mapEvent);
 }

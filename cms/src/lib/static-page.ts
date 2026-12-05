@@ -1,10 +1,11 @@
-// Serve static pages (home, Exhibitions, Archive, About, Imprint, Privacy)
-// from src/templates with absolute canonical/OG values
+// Serve static pages (home, Exhibitions, About, Imprint, Privacy, …)
+// from src/templates with absolute canonical/OG values and the menu (src/lib/sections.ts)
 import configPromise from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
 import { htmlResponse, renderTemplate } from './render-template'
 import { jsonLdScript, ogImageValues } from './page'
+import { isSectionShown, navItemsHtml, sectionNotFound, type SectionKey } from './sections'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from './site-identity'
 import { getSiteSettings, type SiteSettings } from './site-settings'
 
@@ -21,12 +22,22 @@ type StaticPage = {
   twitterCard?: 'summary'
   jsonLd?: (base: string, description: string) => unknown
   // Additional placeholders, computed from the Site settings
-  values?: (settings: SiteSettings, payload: Payload) => Record<string, string>
+  values?: (
+    settings: SiteSettings,
+    payload: Payload,
+  ) => Record<string, string> | Promise<Record<string, string>>
+  // The page belongs to this section (src/lib/sections.ts): 404 while it is switched off
+  section?: SectionKey
 }
 
 export async function renderStaticPage(page: StaticPage): Promise<Response> {
   const payload = await getPayload({ config: configPromise })
   const settings = await getSiteSettings(payload)
+
+  if (page.section && !isSectionShown(settings, page.section)) {
+    return sectionNotFound()
+  }
+
   const base = serverUrl()
   const description =
     (typeof page.description === 'function' ? page.description(settings) : page.description) ||
@@ -43,7 +54,8 @@ export async function renderStaticPage(page: StaticPage): Promise<Response> {
       robots: page.robots || 'index, follow',
       ...(page.twitterCard ? { twitterCard: page.twitterCard } : {}),
       jsonLd: jsonLdScript(data),
-      ...(page.values?.(settings, payload) ?? {}),
+      navItems: navItemsHtml(settings),
+      ...((await page.values?.(settings, payload)) ?? {}),
     }),
     { cache: page.cache || 'public, s-maxage=300, stale-while-revalidate=86400' },
   )

@@ -4,6 +4,86 @@ What changed in each release and what to do when updating a running site. Before
 **download a backup of `tripnjungle.db` and `media/`** from the volume (see README → Hosting). Railway
 runs the database migrations automatically when the new version starts (`npm start`).
 
+## Release 4.2 – the hub: sections, events, radio
+
+### Start page and sections
+
+- The start page is the **hub** of the collective: the poster of what comes next, the **song of the
+  month**, **Coming up** (exhibitions and events by date, a swipeable row on phones) and **Explore**
+  (one tile per section). The slideshow of the start page is gone.
+- **Sections** (Exhibitions, Events, Radio, About) come from one list in code (`src/lib/sections.ts`)
+  and from **Site settings → Sections**: shown on/off, order, teaser text and image. The menu, the
+  sitemap and the tiles follow it; a hidden section answers “not found”. About has no tile (the footer
+  links it). How to add a section: CONTRIBUTING.md → “Add a section”.
+- Without an exhibition or event with a fixed date coming, the radio is the top of the start page:
+  the song of the month and, in such a quiet time, the playlists with their preview players.
+
+### Events
+
+- New in the admin: **Events** – party, exhibition opening, video premiere, release, merch drop,
+  playlist release, other – with date, “until”, time, location, posters, description, link and
+  status *Planning / Published*. `/events` lists them together with the upcoming exhibitions.
+- Posters of published events are public, planned ones stay locked.
+- **Playlist releases** and **new songs of the month** are announced on the start page only in the
+  seven days before their day, and only if no exhibition or other event falls into that week
+  (playlist before song).
+- New manager section **Events**.
+
+### Exhibitions
+
+- `/exhibitions` has two tabs: **Exhibitions** and **Archive**. `/archive` redirects to the archive tab.
+- The **cover** is now one of the exhibition's own images or videos, ticked “Cover” (none ticked =
+  the first). It is no longer shown a second time in front of the slideshow. The separate cover upload
+  is gone (its database column stays empty until release 5).
+
+### Radio
+
+- New section **Radio** (`/radio`, switched off until you switch it on): **song of the month** with
+  listen links to Spotify, SoundCloud or YouTube, a text that takes the song apart (`[1]` links to the
+  reference songs), reference songs (original, samples, versions …) and an optional image. Every song
+  has its own page `/radio/<month>`. A song comes out on the 1st of its month.
+- **Radio settings** (admin): intro text and the playlists on Spotify, SoundCloud and YouTube, shown
+  with preview players. New manager section **Radio**, which may also change the radio settings.
+- Players load only after the visitor agreed to **that** service; the consent is remembered per
+  service and can be reset per service on `/privacy`. On phones SoundCloud shows only its cover with
+  the play button.
+
+### Privacy and security
+
+- The privacy policy has a paragraph on **Spotify and SoundCloud** with a reset button each.
+- The Content Security Policy allows exactly the players of Spotify, SoundCloud and YouTube.
+- Music links are only accepted from the three services; the player addresses are built on the
+  server. Images of published songs of the month are public, others stay locked.
+
+### Updating to 4.2
+
+1. **Backup first** (see above). The migrations add the tables for sections, events, songs of the
+   month and radio settings, and the “Cover” tick of gallery items. **The cover migration moves data:**
+   an old separate cover is ticked in the gallery, or added as the first gallery item and ticked if it
+   was not in the gallery yet.
+2. No new server variables.
+3. Watch the deploy log: five migrations (`site_sections`, `events`, `song_picks`, `radio_settings`,
+   `cover_from_gallery`) and then the server start.
+4. **Site settings → Sections:** check the order and add teaser texts and images (without an image a
+   tile shows a grey frame).
+5. **Exhibitions:** check in each exhibition which item is ticked “Cover”.
+6. **Radio** (optional): fill in Radio settings, add and publish a song of the month, then add *Radio*
+   in Site settings → Sections and tick “Shown”.
+7. **Accounts:** give managers who look after events or the radio the new section *Events* or *Radio*.
+8. Have the new privacy paragraph on Spotify and SoundCloud checked together with the other legal texts.
+
+## Release 4.0 – exhibition and shop details
+
+- Exhibition page: title, theme and artist fold away when scrolling down; the photos can be swiped in
+  the fullscreen view (no slideshow on phones); the fullscreen arrows are invisible click areas; the
+  slideshow has no pause button anymore (it holds still under the mouse and on keyboard focus).
+- Admin: easier to use on phones.
+- Shop: before paying, the buyer ticks that apart from the statutory right of withdrawal there are no
+  refunds or exchanges and that return shipping is paid by the buyer (checked on the server, also in
+  the terms and on the Stripe page). “Withdraw from contract here” is linked in the footer of the start
+  page and the shop pages, no longer on every page.
+- Nothing to do when updating (no migrations).
+
 ## Release 3.0 – prints shop, security and clean-up
 
 ### Shop

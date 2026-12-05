@@ -1,7 +1,15 @@
 // Who may read, change and download media (src/collections/Media.ts).
 import type { AccessResult, PayloadRequest, Where } from 'payload'
 
-import { canManageExhibitions, getAccessibleMediaIds, getRole, getUserId } from '../../access/roles'
+import {
+  canManageEvents,
+  canManageExhibitions,
+  canManageRadio,
+  getAccessibleMediaIds,
+  getRole,
+  getUserId,
+} from '../../access/roles'
+import { eventPosterIds, songPickImageIds } from '../../lib/media-lock'
 import { toId } from '../../lib/visibility'
 
 type Id = number | string
@@ -15,8 +23,9 @@ function isDirectMediaApiRequest(req: PayloadRequest): boolean {
 }
 
 // Managers: everything. Artists/editors: public media, their own uploads and the media of their
-// exhibitions. Visitors: public media, embedded in exhibitions/artists – /api/media itself is not
-// public, so nobody can browse all public files at once.
+// exhibitions. Event managers additionally: the posters of all events; radio managers: the images
+// of all songs of the month. Visitors: public media, embedded in exhibitions/artists – /api/media
+// itself is not public, so nobody can browse all public files at once.
 export async function readMedia({ req }: { req: PayloadRequest }): Promise<AccessResult> {
   if (canManageExhibitions(req.user)) {
     return true
@@ -29,13 +38,46 @@ export async function readMedia({ req }: { req: PayloadRequest }): Promise<Acces
   }
 
   const conditions: Where[] = [{ locked: { equals: false } }, { createdBy: { equals: userId } }]
-  const ids = await getAccessibleMediaIds(req)
+  const ids = [
+    ...(await getAccessibleMediaIds(req)),
+    ...(canManageEvents(req.user) ? await allEventPosterIds(req) : []),
+    ...(canManageRadio(req.user) ? await allSongPickImageIds(req) : []),
+  ]
 
   if (ids.length) {
     conditions.push({ id: { in: ids } })
   }
 
   return { or: conditions }
+}
+
+// Event managers see the posters of all events (also of planned ones another account uploaded),
+// otherwise they could not open or save those events
+async function allEventPosterIds(req: PayloadRequest): Promise<Id[]> {
+  const { docs } = await req.payload.find({
+    collection: 'events',
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+    select: { posters: true },
+    req,
+  })
+
+  return docs.flatMap((event) => eventPosterIds(event))
+}
+
+// The same for radio managers and the images of the songs of the month
+async function allSongPickImageIds(req: PayloadRequest): Promise<Id[]> {
+  const { docs } = await req.payload.find({
+    collection: 'song-picks',
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+    select: { image: true },
+    req,
+  })
+
+  return docs.flatMap((pick) => songPickImageIds(pick))
 }
 
 // Images used as a watermark (Site settings → Shop, or the watermark of an exhibition)

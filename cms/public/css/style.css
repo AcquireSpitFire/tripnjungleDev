@@ -160,11 +160,6 @@ main {
   white-space: nowrap;
 }
 
-/* Home page without poster: fixed height, the footer would steal the space */
-.fit .site_footer {
-  display: none;
-}
-
 /* Menu button: three bars top right, an × when open */
 
 .menu_toggle {
@@ -291,44 +286,10 @@ video {
 
 /* ---------- 5. Home page (index.html) ---------- */
 
-/* Page frame: <html class="fit">
-   The page is exactly as large as the screen and fixed in place:
-   nothing can be scrolled or moved. The image fills the space left
-   over next to header, text, link and dots. */
+/* The home page is the hub (<html class="hub">): the poster of what comes next, "Coming up" and
+   the tiles of the sections. It scrolls like every page. */
 
-.fit,
-.fit body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;   /* no rubber-band effect at the edges */
-}
-
-.fit body {
-  position: fixed;             /* prevents any shifting, also on iPhone */
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.fit header {
-  flex: none;
-}
-
-.fit main {
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.fit main > p {
-  flex: none;
-}
-
-/* Poster of the next exhibition (portrait). It fills the first screen and
-   the slideshow moves below it: <html class="has_poster"> then replaces
-   "fit" and the page scrolls normally. */
+/* Poster of the next exhibition or event (portrait). It fills the first screen. */
 
 .poster {
   --poster-max-height: max(20rem, 100svh - 12rem);   /* space below title and welcome text */
@@ -380,14 +341,106 @@ video {
   letter-spacing: 0.1em;
 }
 
-/* Slideshow below the poster: same size as without poster */
-.has_poster .slide_content > * {
-  width: min(100%, max(14rem, 100vh - 14.36rem - 6px) * 3 / 2);
-  margin-inline: auto;
+/* "Coming up" below the slideshow: heading, posters, link to all events */
+.coming_up {
+  margin-top: 4rem;
 }
 
-.has_poster .slide_content > a:not(.slide_link) {
+.coming_up .upcoming {
+  margin-top: 1.5rem;
+}
+
+/* An event without poster: its title on a poster-shaped surface */
+.upcoming_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1.41;
+  padding: 1rem;
+  background: var(--frame);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.coming_up_all {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Phones: "Coming up" as one row of posters to swipe through – large enough to read, about one
+   and a half visible so it is clear there is more – so many posters never push "Explore" far down */
+@media (max-width: 600px) {
+  .coming_up .upcoming {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-pad);
+    scrollbar-width: none;
+  }
+
+  .coming_up .upcoming::-webkit-scrollbar {
+    display: none;
+  }
+
+  .coming_up .upcoming > * {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+  }
+
+  .coming_up .upcoming_caption {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* "Explore": one tile per section (teaser image, name, teaser text) */
+.sections {
+  margin-top: 4rem;
+}
+
+.tile_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: 1.5rem;
+}
+
+.tile {
   display: block;
+}
+
+.tile img,
+.tile_placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--frame);
+}
+
+.tile_title {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tile_text {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
 }
 
 /* Slideshow: arrow | image | arrow, dots below */
@@ -399,35 +452,9 @@ video {
   gap: var(--gap);
 }
 
-.fit .slideshow {
-  flex: 1;
-  min-height: 0;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-
 .slide_content {
   min-width: 0;
   touch-action: pan-y;   /* vertical scrolls the page, horizontal swipes the slideshow */
-}
-
-/* The free space for image + link is measured (container query) */
-.fit .slide_content {
-  height: 100%;
-  container-type: size;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;   /* image centered in the free space */
-  align-items: center;
-}
-
-/* Image as large as possible: as wide as the space allows, but only so
-   tall that the link (about 2.5rem) still fits below it */
-.fit .slide_content > * {
-  width: min(100cqw, (100cqh - 2.5rem) * 3 / 2);
-}
-
-.fit .slide_content > a:not(.slide_link) {
-  display: block;
 }
 
 /* Link below the image (home page) or name of the image (exhibition) */
@@ -907,7 +934,28 @@ header.header_compact .header_details {
 }
 
 
-/* ---------- 6c. Lists (exhibitions.html, events.html, archive.html) ---------- */
+/* ---------- 6c. Lists (exhibitions.html, events.html) ---------- */
+
+/* Exhibitions | Archive: two views of /exhibitions, plain links */
+.view_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 2rem;
+}
+
+.view_tabs a {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.view_tabs a[aria-current="page"] {
+  border-bottom-color: currentColor;
+  color: var(--text);
+}
 
 /* Exhibitions: grid of cards with cover, title, theme */
 
@@ -995,6 +1043,15 @@ header.header_compact .header_details {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
+}
+
+/* Kind of an event (Party, Video premiere …) above its title */
+.event_kind {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .event_meta {
@@ -1107,54 +1164,7 @@ header.header_compact .header_details {
 }
 
 
-/* ---------- 8. Phone portrait ---------- */
-
-/* The landscape image is always much lower than the screen here.
-   Instead of centering it, image, link and dots form a block right
-   below the welcome text. */
-@media (max-width: 600px) and (orientation: portrait) {
-  .fit .slideshow {
-    flex: none;
-    grid-template-rows: auto auto;
-    align-content: start;
-  }
-
-  .fit .slide_content {
-    height: auto;
-    container-type: inline-size;   /* only measure the width, the height follows from the image */
-  }
-
-  .fit .slide_content > * {
-    width: 100%;
-  }
-}
-
-
-/* ---------- 9. Phone landscape (low screens) ---------- */
-
-/* Smaller gaps so the image is larger */
-@media (max-height: 500px) {
-  .fit body {
-    padding-bottom: 0.75rem;
-  }
-
-  .fit header {
-    padding-top: 0.75rem;
-    padding-bottom: 0.5rem;
-  }
-
-  .fit main > p {
-    margin-bottom: 0.5rem;
-  }
-
-  .fit .slideshow {
-    row-gap: 0.5rem;
-  }
-
-  .fit .slide_link {
-    margin-top: 0.25rem;
-  }
-}
+/* (Sections 8 and 9 held the one-screen home layout of release 3, removed in 4.2.) */
 
 
 /* ---------- 10. YouTube notice (before a video is loaded for the first time) ---------- */
@@ -1913,4 +1923,284 @@ header.header_compact .header_details {
 
 .report_line a {
   color: var(--muted);
+}
+
+
+/* ---------- 14. Radio (radio.html, release 4.2) ---------- */
+
+.radio_page {
+  max-width: 44rem;
+}
+
+.radio_intro p {
+  max-width: 60ch;
+}
+
+.back_link {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+}
+
+.radio_empty {
+  margin: 2rem 0;
+}
+
+/* The song: label, title, artist, image, player, text, reference songs */
+.song {
+  margin: 2rem 0 3rem;
+}
+
+.song_label {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.song_title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.song_artist {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.song_image img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.song_text {
+  margin-top: 2rem;
+}
+
+.song_text p,
+.song_text li {
+  max-width: 60ch;
+}
+
+.song_text h3,
+.song_references h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ref_link {
+  font-size: 0.8em;
+  text-decoration: none;
+}
+
+.also_on {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Reference songs: numbered, role above the name, player on "Listen" */
+.song_references ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.song_references li {
+  margin: 0 0 1.5rem;
+  scroll-margin-top: 8rem;   /* below the sticky header when a [1] link jumps here */
+}
+
+.song_references li:target .reference_title {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.reference_role {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reference_title {
+  margin: 0.15rem 0 0;
+  color: var(--text);
+}
+
+.reference_note {
+  margin: 0.25rem 0 0;
+  max-width: 60ch;
+  font-size: 0.9rem;
+}
+
+/* Player: placeholder with "Open on …", then the notice or the iframe of the service */
+.music_player {
+  margin-top: 0.75rem;
+}
+
+.music_player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.music_player_video iframe {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+/* Phones, SoundCloud: only the cover with the play button (radio.js), square */
+.music_player_artwork iframe {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.music_player .yt_notice {
+  min-height: 9.5rem;
+  height: auto;
+  padding: 1rem;
+}
+
+.music_open {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.music_listen {
+  display: block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--muted);
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.music_listen:hover,
+.music_listen:focus-visible {
+  border-color: var(--text);
+}
+
+/* Playlists of the collective: one preview player per service */
+.playlists {
+  margin: 3rem 0;
+}
+
+.playlist {
+  margin: 1rem 0 2rem;
+}
+
+.playlist_name {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.playlist_link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Earlier songs: month, song – artist, start of the text */
+.earlier_songs ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier_songs li {
+  margin: 0 0 1.5rem;
+}
+
+.earlier_songs a {
+  display: block;
+}
+
+.earlier_month {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.earlier_title {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text);
+}
+
+.earlier_text {
+  margin: 0.25rem 0 0;
+  max-width: 60ch;
+  font-size: 0.9rem;
+}
+
+/* Song of the month on the start page (src/lib/radio.ts → radioFeatureHtml): at the top, or right
+   below the poster of the next dated event. Image left, song and player right; stacked on phones. */
+.radio_feature {
+  margin: 0 0 4rem;
+}
+
+.radio_feature_body {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 1.5rem var(--gap);
+  align-items: start;
+}
+
+.radio_feature_body:not(:has(.radio_feature_image)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.radio_feature_image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.radio_feature .song_artist {
+  margin-bottom: 1rem;
+}
+
+.radio_feature_more {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.poster + .radio_feature {
+  margin-top: -1rem;
+}
+
+@media (max-width: 600px) {
+  .radio_feature_body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Start page in a quiet time: the playlists below the song of the month */
+.radio_playlists .playlists {
+  margin: 0 0 4rem;
 }

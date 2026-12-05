@@ -10,6 +10,7 @@ export async function GET() {
   return renderStaticPage({
     template: 'about.html',
     path: '/about',
+    section: 'about',
     title: `About – ${SITE_NAME}`,
     // Its own description (not the one of the home page): the start of the About text
     description: (settings) =>
