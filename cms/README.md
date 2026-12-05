@@ -26,10 +26,13 @@ npm run dev
 
 1. the **poster of what comes next** – the earliest upcoming exhibition or published event that has a
    poster, large at the top;
-2. **Coming up** – the other upcoming exhibitions and events by date (up to six, then “All events ›”;
+2. the **song of the month** (while the radio is shown and a song is out) – big, with its player:
+   right below that poster, or **at the very top** if no exhibition or event with a fixed date is coming
+   (undated “coming soon” posters then appear under “Coming up”);
+3. **Coming up** – the other upcoming exhibitions and events by date (up to six, then “All events ›”;
    on phones a row of posters to swipe through);
-3. **Explore** – one tile per shown section with its teaser text and image (Site settings → Sections,
-   in that order).
+4. **Explore** – one tile per shown section with its teaser text and image (Site settings → Sections,
+   in that order). About has no tile, the footer links it.
 
 Events only appear on it while the section *Events* is shown.
 
