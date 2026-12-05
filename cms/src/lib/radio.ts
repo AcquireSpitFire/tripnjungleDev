@@ -58,6 +58,20 @@ export async function findComingPicks(payload: Payload): Promise<SongPick[]> {
   return result.docs
 }
 
+// The song of the month that is out now (the newest published one up to this month), or null
+export async function findCurrentPick(payload: Payload): Promise<SongPick | null> {
+  const result = await payload.find({
+    collection: 'song-picks',
+    where: { month: { less_than_equal: currentMonth() } },
+    depth: 1,
+    limit: 1,
+    sort: '-month',
+    overrideAccess: false,
+  })
+
+  return result.docs[0] || null
+}
+
 export async function getRadioSettings(payload: Payload): Promise<RadioSetting> {
   return payload.findGlobal({ slug: 'radio-settings', depth: 0, overrideAccess: true })
 }
@@ -174,6 +188,36 @@ export function pickHtml(pick: SongPick, options: { current: boolean }): string 
       : '') +
     referencesHtml +
     '</article>'
+  )
+}
+
+// The song of the month as a block for the start page (src/lib/hub.ts): label, image, song,
+// artist, its player (placeholder, public/js/radio.js) and the way to the radio. "top" = it is the
+// first thing on the page, so its image loads with high priority.
+export function radioFeatureHtml(pick: SongPick, top: boolean): string {
+  const link = listenLinks(pick)[0]
+  const songTitle = `${pick.title} – ${pick.artist}`
+  const image = asMedia(pick.image)
+
+  return (
+    '<section class="radio_feature" aria-labelledby="radio_feature_title">' +
+    `<p class="song_label">Song of the month · ${escapeHtml(monthLabel(pick.month))}</p>` +
+    '<div class="radio_feature_body">' +
+    (isImage(image)
+      ? `<a class="radio_feature_image" href="/radio" tabindex="-1">${imageHtml(image, {
+          size: 'medium',
+          sizes: '(max-width: 600px) 100vw, 22rem',
+          alt: image.alt || songTitle,
+          priority: top,
+          lazy: !top,
+        })}</a>`
+      : '') +
+    '<div class="radio_feature_text">' +
+    `<h2 class="song_title" id="radio_feature_title">${escapeHtml(pick.title)}</h2>` +
+    `<p class="song_artist">${escapeHtml(pick.artist)}</p>` +
+    (link ? playerHtml(link, songTitle) : '') +
+    '<p class="radio_feature_more"><a href="/radio">To the radio ›</a></p>' +
+    '</div></div></section>'
   )
 }
 

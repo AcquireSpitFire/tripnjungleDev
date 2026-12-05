@@ -13,8 +13,9 @@
 
 	<main>
 		<p>Welcome to Tripnjungle.</p>
-		<!-- Poster of what comes next (exhibition or event), from the server (src/lib/hub.ts).
-		     Empty if nothing with a poster is planned. -->
+		<!-- The top, from the server (src/lib/hub.ts → topOfPageHtml): the poster of the next
+		     exhibition or event with a date and the song of the month below it – or, without such a
+		     date, the song of the month first. The player is a placeholder (radio.js). -->
 		{{{frontPoster}}}
 		<!-- "Coming up": the other upcoming exhibitions and events by date (src/lib/hub.ts).
 		     Empty if nothing else is planned. -->
@@ -27,5 +28,6 @@
 
 {{> scripts}}
 	<script defer src="/js/intro.js"></script>
+	<script defer src="/js/radio.js"></script>
 </body>
 </html>
