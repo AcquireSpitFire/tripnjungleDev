@@ -1,65 +1,25 @@
 // The start page as hub (src/app/route.ts → src/templates/index.html), built on the server so it is
 // in the HTML right away (search engines, no jumping while loading):
-//   - the poster of what comes next (exhibition or event), large, at the top
+//   - the poster of what comes next (exhibition, event, playlist release or song of the month),
+//     large, at the top
 //   - "Coming up": the other upcoming exhibitions and events, by date (a swipeable strip on phones)
 //   - one tile per shown section (Site settings → Sections: order, teaser text and image)
 // Everything is loaded the way an anonymous visitor sees it. Poster links with an intro video
 // carry data-intro for public/js/intro.js, the only script of the page.
 import type { Payload } from 'payload'
 
-import type { Event, Exhibition, Media } from '../payload-types'
-import { eventKindLabel, findUpcomingEvents } from './events'
+import type { Event, Exhibition, Media, SongPick } from '../payload-types'
+import { eventKindLabel, findUpcomingEvents, todayInVienna } from './events'
+import { imageHtml } from './image-html'
+import { findComingPicks, releaseDay } from './radio'
 import { escapeHtml } from './render-template'
 import { asMedia, findPublicExhibitions, hasUpcomingDate, isImage } from './seo'
 import { isSectionShown, visibleSections } from './sections'
 import type { SiteSettings } from './site-settings'
 import { getYouTubeId } from './youtube'
 
-// How many items "Coming up" shows below the slideshow (the rest: /events)
+// How many items "Coming up" shows (the rest: /events)
 const MAX_COMING_UP = 6
-
-type ImageOptions = {
-  size: 'thumb' | 'medium' | 'large'
-  sizes: string
-  alt: string
-  lazy?: boolean
-  priority?: boolean
-}
-
-type SizeEntry = { url?: string | null; width?: number | null; height?: number | null }
-
-// <img> with srcset of the generated sizes – the same as setImageSources in public/js/elements.js
-export function imageHtml(media: Media, options: ImageOptions): string {
-  const sizes = (media.sizes || {}) as Record<string, SizeEntry | undefined>
-  const order = ['thumb', 'medium', 'large']
-  const chosen =
-    order
-      .slice(order.indexOf(options.size))
-      .map((name) => sizes[name])
-      .find((entry) => entry?.url) || null
-  const src = chosen?.url || media.url || ''
-  // Each file once: small originals get the same file for every size (never enlarged)
-  const candidates = order
-    .map((name) => sizes[name])
-    .filter((entry): entry is SizeEntry & { url: string; width: number } =>
-      Boolean(entry?.url && entry.width),
-    )
-    .filter((entry, index, all) => all.findIndex((other) => other.url === entry.url) === index)
-  const width = chosen?.width || media.width
-  const height = chosen?.height || media.height
-
-  return (
-    `<img src="${escapeHtml(src)}"` +
-    (candidates.length > 1
-      ? ` srcset="${escapeHtml(candidates.map((entry) => `${entry.url} ${entry.width}w`).join(', '))}" sizes="${escapeHtml(options.sizes)}"`
-      : '') +
-    (width && height ? ` width="${width}" height="${height}"` : '') +
-    ` alt="${escapeHtml(options.alt)}" decoding="async"` +
-    (options.lazy ? ' loading="lazy"' : '') +
-    (options.priority ? ' fetchpriority="high"' : '') +
-    '>'
-  )
-}
 
 // "24 December 2026" of a stored date (day in Vienna)
 function formatDay(value: string): string {
@@ -134,22 +94,124 @@ function byDate(a: ComingUpItem, b: ComingUpItem): number {
   return a.date.localeCompare(b.date)
 }
 
+// ---------- Announcements with a lower priority ----------
+//
+// Playlist releases (events of the kind "playlist") and new songs of the month are only
+// announced on the start page from ANNOUNCE_DAYS days before their day up to the day itself –
+// and only if nothing more important happens in that week:
+//   1. exhibitions and all other events (always shown)
+//   2. playlist releases: only if no exhibition/other event falls into their week
+//   3. songs of the month (out on the 1st of their month): only if neither an exhibition/other
+//      event nor a playlist release falls into their week
+
+export const ANNOUNCE_DAYS = 7
+
+// A day range "YYYY-MM-DD" (both included)
+export type DayRange = { from: string; to: string }
+
+// "2026-12-24" in Vienna of a stored date
+export function dayOf(value: string): string {
+  const date = new Date(value)
+
+  return Number.isNaN(date.getTime())
+    ? ''
+    : new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna' }).format(date)
+}
+
+function addDays(day: string, days: number): string {
+  const date = new Date(`${day}T12:00:00Z`)
+
+  date.setUTCDate(date.getUTCDate() + days)
+
+  return date.toISOString().slice(0, 10)
+}
+
+function overlaps(a: DayRange, b: DayRange): boolean {
+  return a.from <= b.to && b.from <= a.to
+}
+
+// Which announcements to show today. Pure (no database, "today" given), so the rule can be
+// checked with fixed dates (scripts/access/hub.ts).
+export function chooseAnnouncements<P extends { day: string }, S extends { day: string }>(input: {
+  today: string
+  // When the exhibitions and other events take place
+  busy: DayRange[]
+  playlists: P[]
+  songs: S[]
+}): { playlists: P[]; songs: S[] } {
+  const week = (day: string): DayRange => ({ from: addDays(day, -ANNOUNCE_DAYS), to: day })
+  const isDue = (day: string) => input.today >= week(day).from && input.today <= day
+  const playlists = input.playlists.filter(
+    (playlist) =>
+      isDue(playlist.day) && !input.busy.some((range) => overlaps(range, week(playlist.day))),
+  )
+  // Playlist releases block a song's week whether they are shown or not
+  const busyForSongs = [
+    ...input.busy,
+    ...input.playlists.map((playlist) => ({ from: playlist.day, to: playlist.day })),
+  ]
+  const songs = input.songs.filter(
+    (song) => isDue(song.day) && !busyForSongs.some((range) => overlaps(range, week(song.day))),
+  )
+
+  return { playlists, songs }
+}
+
+function songItem(pick: SongPick): ComingUpItem {
+  const day = releaseDay(pick.month)
+  const image = asMedia(pick.image)
+
+  return {
+    title: `${pick.title} – ${pick.artist}`,
+    kind: 'Song of the month',
+    dateLabel: formatDay(day),
+    date: day,
+    poster: isImage(image) ? image : null,
+    href: '/radio',
+    external: false,
+    introId: null,
+  }
+}
+
 // Everything that is coming up: exhibitions with an upcoming date or "Coming soon", and – while
-// the section Events is shown – the published upcoming events
+// the section Events is shown – the published upcoming events; playlist releases and new songs of
+// the month (radio shown) only as announced by chooseAnnouncements
 export async function findComingUp(
   payload: Payload,
   settings: SiteSettings,
 ): Promise<ComingUpItem[]> {
-  const [exhibitions, events] = await Promise.all([
+  const [exhibitions, events, picks] = await Promise.all([
     findPublicExhibitions(payload),
     isSectionShown(settings, 'events') ? findUpcomingEvents(payload) : Promise.resolve([]),
+    isSectionShown(settings, 'radio') ? findComingPicks(payload) : Promise.resolve([]),
   ])
+  const upcomingExhibitions = exhibitions.filter(
+    (exhibition) => hasUpcomingDate(exhibition) || exhibition.release === 'comingSoon',
+  )
+  const otherEvents = events.filter((event) => event.kind !== 'playlist')
+  const busy: DayRange[] = [
+    ...upcomingExhibitions
+      .filter((exhibition) => exhibition.release !== 'comingSoon' && exhibition.date)
+      .map((exhibition) => ({ from: dayOf(exhibition.date!), to: dayOf(exhibition.date!) })),
+    ...otherEvents.map((event) => ({
+      from: dayOf(event.date),
+      to: dayOf(event.endDate || event.date),
+    })),
+  ]
+  const announced = chooseAnnouncements({
+    today: todayInVienna(),
+    busy,
+    playlists: events
+      .filter((event) => event.kind === 'playlist')
+      .map((event) => ({ day: dayOf(event.date), event })),
+    songs: picks.map((pick) => ({ day: releaseDay(pick.month), pick })),
+  })
 
   return [
-    ...exhibitions
-      .filter((exhibition) => hasUpcomingDate(exhibition) || exhibition.release === 'comingSoon')
-      .map(exhibitionItem),
-    ...events.map(eventItem),
+    ...upcomingExhibitions.map(exhibitionItem),
+    ...otherEvents.map(eventItem),
+    ...announced.playlists.map(({ event }) => eventItem(event)),
+    ...announced.songs.map(({ pick }) => songItem(pick)),
   ].sort(byDate)
 }
 

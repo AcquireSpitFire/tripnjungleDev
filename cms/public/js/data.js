@@ -36,6 +36,8 @@ const SITE_NAME = "Tripnjungle";
 const STORAGE_KEYS = {
   exhibitionCache: "tj:exhibition:v2:", // + id, sessionStorage, a few minutes
   youtubeConsent: "tj:consent:youtube", // localStorage, consent.js
+  spotifyConsent: "tj:consent:spotify", // localStorage, consent.js
+  soundcloudConsent: "tj:consent:soundcloud", // localStorage, consent.js
   cart: "tj:cart:v1", // localStorage, cart-store.js
   cartCountry: "tj:cart:country", // localStorage, cart.js
 };
@@ -343,6 +345,7 @@ const EVENT_KINDS = {
   premiere: "Video premiere",
   release: "Release",
   drop: "Merch drop",
+  playlist: "Playlist release",
   other: "",
 };
 

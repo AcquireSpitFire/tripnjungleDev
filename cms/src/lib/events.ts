@@ -8,7 +8,7 @@ import { absolute, asMedia, centralEuropeanOffset, imageUrl } from './seo'
 import { SITE_NAME } from './site-identity'
 
 // The day as "YYYY-MM-DD" in Vienna (events are planned in local time)
-function todayInVienna(): string {
+export function todayInVienna(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna' }).format(new Date())
 }
 
@@ -38,6 +38,7 @@ const KIND_LABELS: Record<Event['kind'], string> = {
   premiere: 'Video premiere',
   release: 'Release',
   drop: 'Merch drop',
+  playlist: 'Playlist release',
   other: '',
 }
 

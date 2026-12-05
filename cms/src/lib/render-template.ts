@@ -5,6 +5,7 @@
 import fs from 'fs'
 import path from 'path'
 
+import { PLAYER_HOSTS } from './music-links'
 import { SITE_NAME, serverUrl } from './site-identity'
 
 // Relative to the working directory (cms/), because the bundled code lives
@@ -85,7 +86,8 @@ export function summarize(text: string | null | undefined, max = 160): string {
 }
 
 // Content security policy for the frontend pages (not for /admin, which has its own rules).
-// Allowed: own scripts/styles/images, the YouTube player (API script + iframe), nothing else.
+// Allowed: own scripts/styles/images, the YouTube player (API script + iframe) and the players of
+// Spotify and SoundCloud (iframe only), nothing else.
 // Inline scripts are not allowed; the JSON-LD is a data block and is not executed.
 function contentSecurityPolicy(): string {
   // Media URLs are absolute on the server address; if the page is opened under a different
@@ -99,7 +101,8 @@ function contentSecurityPolicy(): string {
     `img-src ${self} data:`,
     `media-src ${self}`,
     `connect-src ${self}`,
-    'frame-src https://www.youtube-nocookie.com https://www.youtube.com',
+    // Players only from the music/video services (src/lib/music-links.ts)
+    `frame-src ${[...PLAYER_HOSTS, 'https://www.youtube.com'].join(' ')}`,
     "font-src 'self'",
     "manifest-src 'self'",
     "object-src 'none'",

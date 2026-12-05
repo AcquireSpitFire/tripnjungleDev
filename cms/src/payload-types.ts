@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     exhibitions: Exhibition;
     events: Event;
+    'song-picks': SongPick;
     artists: Artist;
     media: Media;
     orders: Order;
@@ -83,6 +84,7 @@ export interface Config {
   collectionsSelect: {
     exhibitions: ExhibitionsSelect<false> | ExhibitionsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    'song-picks': SongPicksSelect<false> | SongPicksSelect<true>;
     artists: ArtistsSelect<false> | ArtistsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
@@ -99,9 +101,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     site: Site;
+    'radio-settings': RadioSetting;
   };
   globalsSelect: {
     site: SiteSelect<false> | SiteSelect<true>;
+    'radio-settings': RadioSettingsSelect<false> | RadioSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -248,7 +252,7 @@ export interface User {
   /**
    * The sub pages this manager is responsible for.
    */
-  sections?: ('exhibitions' | 'events' | 'shop')[] | null;
+  sections?: ('exhibitions' | 'events' | 'radio' | 'shop')[] | null;
   /**
    * The profile this account belongs to. The account may edit this profile and every exhibition that credits it.
    */
@@ -390,7 +394,7 @@ export interface Event {
    * Lowercase letters, numbers and hyphens, e.g. summer-party-2027. Used as anchor: /events#summer-party-2027.
    */
   slug: string;
-  kind: 'party' | 'opening' | 'premiere' | 'release' | 'drop' | 'other';
+  kind: 'party' | 'opening' | 'premiere' | 'release' | 'drop' | 'playlist' | 'other';
   status: 'planning' | 'published';
   date: string;
   time?: string | null;
@@ -413,6 +417,56 @@ export interface Event {
    * Optional, e.g. for the opening of an exhibition.
    */
   exhibition?: (number | null) | Exhibition;
+  createdBy?: (number | null) | User;
+  updatedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Radio: one song a month. The newest published one is the song of the month on /radio, all earlier ones are listed below it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "song-picks".
+ */
+export interface SongPick {
+  id: number;
+  /**
+   * Also the address: /radio/2026-12.
+   */
+  month: string;
+  status: 'planning' | 'published';
+  title: string;
+  artist: string;
+  /**
+   * The song on Spotify, SoundCloud and/or YouTube. The first link is the player on the page, the others appear as “Also on …”.
+   */
+  listenLinks?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Cover or photo for the page and for sharing. Becomes public when the pick is published.
+   */
+  image?: (number | null) | Media;
+  /**
+   * The song taken apart. Blank line = new paragraph, “## ” at the start = heading, lines starting with “- ” = list. [1], [2] … point to the reference songs below (1 = the first one).
+   */
+  text?: string | null;
+  /**
+   * The songs this one is made of or relates to: the original of a remix, samples, other versions, influences.
+   */
+  references?:
+    | {
+        title: string;
+        artist?: string | null;
+        role: 'original' | 'sample' | 'remix' | 'version' | 'influence' | 'other';
+        url?: string | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   createdBy?: (number | null) | User;
   updatedBy?: (number | null) | User;
   updatedAt: string;
@@ -552,6 +606,10 @@ export interface PayloadLockedDocument {
         value: number | Event;
       } | null)
     | ({
+        relationTo: 'song-picks';
+        value: number | SongPick;
+      } | null)
+    | ({
         relationTo: 'artists';
         value: number | Artist;
       } | null)
@@ -680,6 +738,38 @@ export interface EventsSelect<T extends boolean = true> {
   link?: T;
   linkLabel?: T;
   exhibition?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "song-picks_select".
+ */
+export interface SongPicksSelect<T extends boolean = true> {
+  month?: T;
+  status?: T;
+  title?: T;
+  artist?: T;
+  listenLinks?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  image?: T;
+  text?: T;
+  references?:
+    | T
+    | {
+        title?: T;
+        artist?: T;
+        role?: T;
+        url?: T;
+        note?: T;
+        id?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -945,7 +1035,7 @@ export interface Site {
    */
   sections?:
     | {
-        section: 'exhibitions' | 'events' | 'about';
+        section: 'exhibitions' | 'events' | 'radio' | 'about';
         /**
          * Off = not in the menu, not on the start page, its pages answer “not found”.
          */
@@ -1110,6 +1200,24 @@ export interface Site {
   createdAt?: string | null;
 }
 /**
+ * Intro and playlists of the radio page (/radio). The page itself is switched on in Site settings → Sections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "radio-settings".
+ */
+export interface RadioSetting {
+  id: number;
+  /**
+   * A few words at the top of /radio. Blank line = new paragraph.
+   */
+  intro?: string | null;
+  playlistSpotify?: string | null;
+  playlistSoundcloud?: string | null;
+  playlistYoutube?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site_select".
  */
@@ -1176,6 +1284,19 @@ export interface SiteSelect<T extends boolean = true> {
   qrShowArtist?: T;
   qrShowExhibition?: T;
   qrFooter?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "radio-settings_select".
+ */
+export interface RadioSettingsSelect<T extends boolean = true> {
+  intro?: T;
+  playlistSpotify?: T;
+  playlistSoundcloud?: T;
+  playlistYoutube?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

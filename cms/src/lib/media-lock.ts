@@ -5,8 +5,9 @@
 //   - as a poster of an exhibition that is not in "planning"
 //   - as cover or gallery item of an exhibition whose content is open
 //     (public or locked with link, not in planning)
-// or as the portrait of an artist profile, as the poster of a published event, or as the teaser
-// image of a shown section (Site settings → Sections, src/lib/sections.ts).
+// or as the portrait of an artist profile, as the poster of a published event, as the image of a
+// published song of the month, or as the teaser image of a shown section (Site settings →
+// Sections, src/lib/sections.ts).
 // Otherwise it is locked. Without login the API and the file route only
 // deliver media with locked: false (see src/collections/Media.ts).
 //
@@ -33,6 +34,13 @@ type Id = number | string
 // The posters of an event
 export function eventPosterIds(doc: { posters?: Ref[] | null } | null | undefined): Id[] {
   return (doc?.posters || []).map(toId).filter((id): id is Id => id !== null)
+}
+
+// The image of a song of the month (as a list, like the posters)
+export function songPickImageIds(doc: { image?: Ref } | null | undefined): Id[] {
+  const id = toId(doc?.image)
+
+  return id === null ? [] : [id]
 }
 
 // All media ids an exhibition refers to
@@ -172,6 +180,22 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
 
   for (const event of events) {
     for (const id of eventPosterIds(event)) {
+      open.add(String(id))
+    }
+  }
+
+  // Images of published songs of the month (src/collections/SongPicks.ts)
+  const { docs: picks } = await req.payload.find({
+    collection: 'song-picks',
+    where: { and: [{ image: { in: ids } }, { status: { equals: 'published' } }] },
+    depth: 0,
+    pagination: false,
+    overrideAccess: true,
+    req,
+  })
+
+  for (const pick of picks) {
+    for (const id of songPickImageIds(pick)) {
       open.add(String(id))
     }
   }

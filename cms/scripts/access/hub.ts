@@ -1,6 +1,7 @@
 // Access checks – Start page as hub (run by scripts/check-access.ts): the poster of what comes
-// next, "Coming up" with exhibitions and events, the section tiles – and that none of it shows
-// what visitors may not see
+// next, "Coming up" with exhibitions and events, the announcements of playlist releases and songs
+// of the month (lower priority), the section tiles – and that none of it shows what visitors may
+// not see
 import type { AnyDoc, Context } from './context'
 
 export async function checkHub(t: Context): Promise<void> {
@@ -143,6 +144,94 @@ export async function checkHub(t: Context): Promise<void> {
   check(
     'a tile shows its teaser image',
     tiles.includes('<img src=') && tiles.includes(String(teaser.filename).replace(/\.[^.]+$/, '')),
+  )
+
+  // Announcements with a lower priority: the rule with fixed dates
+  const { chooseAnnouncements } = await import('../../src/lib/hub')
+  const announce = (today: string, busy: { from: string; to: string }[], withPlaylist = true) => {
+    const result = chooseAnnouncements({
+      today,
+      busy,
+      playlists: withPlaylist ? [{ day: '2027-02-01' }] : [],
+      songs: [{ day: '2027-02-01' }],
+    })
+
+    return `${result.playlists.length}/${result.songs.length}`
+  }
+
+  check(
+    'a playlist release is announced in its week and outranks the song of the month',
+    announce('2027-01-28', []) === '1/0',
+    announce('2027-01-28', []),
+  )
+  check(
+    'a song of the month is announced in its week when nothing else happens',
+    announce('2027-01-28', [], false) === '0/1' && announce('2027-02-01', [], false) === '0/1',
+  )
+  check(
+    'not earlier than seven days before and not after its day',
+    announce('2027-01-24', [], false) === '0/0' &&
+      announce('2027-01-25', [], false) === '0/1' &&
+      announce('2027-02-02', [], false) === '0/0',
+  )
+  check(
+    'an exhibition or event in that week hides both announcements',
+    announce('2027-01-28', [{ from: '2027-01-30', to: '2027-01-30' }]) === '0/0' &&
+      announce('2027-01-28', [{ from: '2027-01-20', to: '2027-01-26' }]) === '0/0',
+  )
+  check(
+    'events after the day or before the week do not count',
+    announce('2027-01-28', [
+      { from: '2027-02-05', to: '2027-02-05' },
+      { from: '2027-01-10', to: '2027-01-24' },
+    ]) === '1/0',
+  )
+
+  // And on the real start page: a playlist release three days from today
+  const { todayInVienna } = await import('../../src/lib/events')
+  const inDays = (days: number) => {
+    const date = new Date(`${todayInVienna()}T12:00:00Z`)
+
+    date.setUTCDate(date.getUTCDate() + days)
+
+    return date.toISOString().slice(0, 10)
+  }
+
+  await setSections([])
+
+  const playlistRelease = await create('events', {
+    title: 'Hub playlist',
+    slug: 'hub-playlist',
+    kind: 'playlist',
+    status: 'published',
+    date: inDays(3),
+  })
+  const quietHome = await homeHtml()
+
+  check(
+    'in a quiet week the start page announces the playlist release',
+    quietHome.includes('Playlist release · Hub playlist'),
+  )
+
+  const party = await create('events', {
+    title: 'Hub week party',
+    slug: 'hub-week-party',
+    kind: 'party',
+    status: 'published',
+    date: inDays(1),
+  })
+  const busyHome = await homeHtml()
+
+  check(
+    'an event in the same week takes its place',
+    busyHome.includes('Hub week party') && !busyHome.includes('Hub playlist'),
+  )
+  const { GET: eventsPage } = await import('../../src/app/events/route')
+  const eventsHtml = await (await eventsPage()).text()
+
+  check(
+    'the playlist release stays listed on /events',
+    Boolean(playlistRelease && party) && eventsHtml.includes('"name":"Hub playlist"'),
   )
 
   // Clean up for the areas after this one
