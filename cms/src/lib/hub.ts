@@ -262,8 +262,12 @@ export function frontPosterHtml(items: ComingUpItem[]): {
     : { html: '', item: null }
 }
 
-// The top of the start page with the radio (radioBlock builds the song of the month for the top or
-// for below the poster; null without a song):
+// Where the radio block goes: "top" = first thing on the page (its image loads with priority),
+// "quiet" = no exhibition or event with a fixed date is coming (then the playlists come along)
+export type RadioPlace = { top: boolean; quiet: boolean }
+
+// The top of the start page with the radio (radioBlock builds the song of the month – and in a
+// quiet time the playlists – for its place; null while the radio is off or has nothing to show):
 //   - an exhibition or event with a fixed date is coming → its poster, the radio right below it
 //   - otherwise (only "coming soon" or nothing) → the radio is the top; undated posters go to
 //     "Coming up"
@@ -271,21 +275,20 @@ export function frontPosterHtml(items: ComingUpItem[]): {
 // (left out of "Coming up").
 export function topOfPageHtml(
   items: ComingUpItem[],
-  radioBlock: ((top: boolean) => string) | null,
+  radioBlock: ((place: RadioPlace) => string) | null,
 ): { html: string; item: ComingUpItem | null } {
-  if (!radioBlock) {
-    return frontPosterHtml(items)
-  }
-
   const fixed = items.filter((item) => item.date !== null && item.kind !== SONG_KIND)
 
   if (!fixed.length) {
-    return { html: radioBlock(true), item: null }
+    const radio = radioBlock?.({ top: true, quiet: true }) || ''
+
+    return radio ? { html: radio, item: null } : frontPosterHtml(items)
   }
 
   const front = frontPosterHtml(fixed)
+  const radio = radioBlock?.({ top: !front.item, quiet: false }) || ''
 
-  return { html: front.html + radioBlock(!front.item), item: front.item }
+  return radio ? { html: front.html + radio, item: front.item } : frontPosterHtml(items)
 }
 
 // "Coming up" below the top: the other items (with or without poster), at most

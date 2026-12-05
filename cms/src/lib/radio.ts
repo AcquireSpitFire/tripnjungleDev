@@ -221,6 +221,20 @@ export function radioFeatureHtml(pick: SongPick, top: boolean): string {
   )
 }
 
+// The radio on the start page (src/lib/hub.ts → topOfPageHtml): the song of the month that is out,
+// and – when no exhibition or event with a fixed date is coming – the playlists with their preview
+// players. '' if there is nothing to show at that place.
+export function radioBlockHtml(
+  pick: SongPick | null,
+  settings: RadioSetting | null,
+  place: { top: boolean; quiet: boolean },
+): string {
+  const song = pick ? radioFeatureHtml(pick, place.top) : ''
+  const playlists = place.quiet && settings ? playlistsHtml(settings) : ''
+
+  return song + (playlists ? `<div class="radio_playlists">${playlists}</div>` : '')
+}
+
 // The earlier songs: month, song, artist, the start of the text, link to their page
 export function earlierHtml(picks: SongPick[]): string {
   if (!picks.length) {
