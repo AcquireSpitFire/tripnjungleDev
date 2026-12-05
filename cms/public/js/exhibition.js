@@ -1,8 +1,8 @@
 // Shows one exhibition: /exhibition/<id> (the old form exhibition.html?id=… is redirected by the
 // server).
 //
-// Top: title, theme, "by <artists>" and the slideshow with the cover + all images/videos – on
-// phones (≤ 600 px) no slideshow, only the cover as one large image.
+// Top: title, theme, "by <artists>" and the slideshow with all images/videos (the cover is one of
+// them, ticked in the admin) – on phones (≤ 600 px) no slideshow, only the cover as one large image.
 // Below: description, gallery with all images/videos (phone: stacked, desktop: horizontally
 // scrolling strip), the artists with their short text and at the very bottom the intro video to
 // watch again. Locked exhibitions (locked: true) only show a notice, except with visibility
@@ -81,17 +81,10 @@ function renderSlide(item, index, content) {
   return video;
 }
 
-// Cover first, then all gallery items – without showing the cover twice
+// The items of the exhibition in their order. The cover is one of them (ticked in the admin), so
+// it is not put in front a second time.
 function mediaItems(exhibition) {
-  const gallery = exhibition.gallery || [];
-  const frontPage = exhibition.frontPage;
-
-  return frontPage
-    ? [
-        frontPage,
-        ...gallery.filter((item) => item.id !== frontPage.id && item.src !== frontPage.src),
-      ]
-    : gallery.slice();
+  return (exhibition.gallery || []).slice();
 }
 
 // Phones get no slideshow (swiping through the photos happens in the fullscreen view)
@@ -114,7 +107,7 @@ function buildSlideshow(items) {
 
 // Phones: the cover as one large image where the slideshow would be (tap → fullscreen view)
 function showCover(exhibition) {
-  const cover = mediaItems(exhibition)[0];
+  const cover = exhibition.cover || mediaItems(exhibition)[0];
 
   if (!cover) {
     return;
@@ -408,7 +401,7 @@ function setupVideo(exhibition) {
   if (hasYouTubeConsent()) {
     embedVideo(exhibition, videoId, false);
   } else {
-    const cover = exhibition.frontPage || exhibition.posters?.[0];
+    const cover = exhibition.cover || exhibition.posters?.[0];
 
     videoBox.appendChild(
       createYouTubeNotice({

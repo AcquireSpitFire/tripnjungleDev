@@ -66,11 +66,11 @@ function setImageSources(image, media, options = {}) {
 }
 
 // Pull the images of an exhibition into the browser cache ahead of time
-// (cover + the first gallery items), e.g. while the intro video is playing
+// (the first gallery items), e.g. while the intro video is playing
 function preloadExhibitionImages(exhibition, count = 6) {
-  const items = [exhibition.frontPage, ...(exhibition.gallery || [])]
+  const items = [...(exhibition.gallery || [])]
     .filter((item) => item && item.type === "image")
-    .slice(0, count + 1);
+    .slice(0, count);
 
   items.forEach((item) => {
     const image = new Image();

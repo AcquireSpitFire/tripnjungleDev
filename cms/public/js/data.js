@@ -14,7 +14,7 @@
 //   id, title, theme, description, date, time, location,
 //   locked (true/false), visibility ("locked"|"link"|"public"),
 //   release ("scheduled"|"comingSoon"), video (YouTube URL or ID),
-//   posters [ medium ], frontPage medium, gallery [ medium ], artists [ artist ]
+//   posters [ medium ], cover medium (one of the gallery items), gallery [ medium ], artists [ artist ]
 // A medium: { id, type ("image"|"video"), src, alt, name, width, height,
 //             sizes: { thumb, medium, large } (each {url, width, height}),
 //             artist (only gallery items by someone else, otherwise null) }
@@ -34,7 +34,7 @@ const SITE_NAME = "Tripnjungle";
 
 // Everything this site keeps in the visitor's browser (see the privacy policy, section 4)
 const STORAGE_KEYS = {
-  exhibitionCache: "tj:exhibition:v2:", // + id, sessionStorage, a few minutes
+  exhibitionCache: "tj:exhibition:v3:", // + id, sessionStorage, a few minutes (v3: cover from the gallery)
   youtubeConsent: "tj:consent:youtube", // localStorage, consent.js
   spotifyConsent: "tj:consent:spotify", // localStorage, consent.js
   soundcloudConsent: "tj:consent:soundcloud", // localStorage, consent.js
@@ -231,6 +231,17 @@ function mapMedia(media, name, alt, artist) {
 }
 
 function mapExhibition(doc) {
+  const items = (doc.gallery || [])
+    .map((row) => ({
+      media: mapMedia(row.file, row.name, row.alt, row.artist),
+      cover: row.cover === true,
+    }))
+    .filter((item) => item.media);
+  const gallery = items.map((item) => item.media);
+  // The cover: the item ticked "Cover", otherwise the first one – the same rule as
+  // src/lib/cover.ts. It is one of the gallery items, never shown a second time.
+  const cover = (items.find((item) => item.cover) || items[0])?.media || null;
+
   return {
     id: doc.slug,
     title: doc.title,
@@ -245,10 +256,8 @@ function mapExhibition(doc) {
     release: doc.release || "scheduled",
     video: doc.video || "",
     posters: (doc.posters || []).map((poster) => mapMedia(poster)).filter(Boolean),
-    frontPage: mapMedia(doc.frontPage),
-    gallery: (doc.gallery || [])
-      .map((row) => mapMedia(row.file, row.name, row.alt, row.artist))
-      .filter(Boolean),
+    cover,
+    gallery,
     artists: (doc.artists || []).map(mapArtist).filter(Boolean),
   };
 }
