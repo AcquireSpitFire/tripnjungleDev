@@ -253,6 +253,23 @@ export async function checkHub(t: Context): Promise<void> {
   const comingSoonPoster = await upload('Coming soon poster')
 
   await setSections([{ section: 'radio', shown: true }])
+  await payload.updateGlobal({
+    slug: 'radio-settings',
+    data: { playlistSpotify: 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M' },
+    ...as(admin),
+  })
+
+  // No song yet, nothing dated: the playlists alone are the top
+  const onlyPlaylists = await homeHtml()
+
+  check(
+    'in a quiet time without a song the playlists are the top of the start page',
+    onlyPlaylists.includes('class="radio_playlists"') &&
+      onlyPlaylists.includes('data-embed="https://open.spotify.com/embed/playlist/') &&
+      !onlyPlaylists.includes('class="radio_feature"') &&
+      !onlyPlaylists.includes('id="front_poster"'),
+  )
+
   await create('song-picks', {
     month: '2001-01',
     title: 'Hub song',
@@ -284,6 +301,11 @@ export async function checkHub(t: Context): Promise<void> {
     '… and an undated "coming soon" poster moves to "Coming up"',
     radioTop.slice(radioTop.indexOf('class="coming_up"')).includes('alt="Coming soon poster"'),
   )
+  check(
+    '… with the playlists right below the song',
+    radioAt < radioTop.indexOf('class="radio_playlists"') &&
+      radioTop.indexOf('class="radio_playlists"') < radioTop.indexOf('class="coming_up"'),
+  )
 
   await create('events', {
     title: 'Hub dated party',
@@ -302,6 +324,10 @@ export async function checkHub(t: Context): Promise<void> {
       radioBelow.indexOf('id="front_poster"') < radioBelow.indexOf('class="radio_feature"') &&
       radioBelow.indexOf('class="radio_feature"') < radioBelow.indexOf('class="coming_up"'),
   )
+  check(
+    '… and without the playlists (an event is coming)',
+    !radioBelow.includes('class="radio_playlists"'),
+  )
 
   await setSections([{ section: 'radio', shown: false }])
   check(
@@ -310,6 +336,11 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   await setSections([])
+  await payload.updateGlobal({
+    slug: 'radio-settings',
+    data: { playlistSpotify: '' },
+    ...as(admin),
+  })
 
   for (const doc of created) {
     await payload.delete({ collection: doc.collection, id: doc.id, overrideAccess: true })

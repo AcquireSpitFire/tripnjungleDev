@@ -2199,3 +2199,8 @@ header.header_compact .header_details {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Start page in a quiet time: the playlists below the song of the month */
+.radio_playlists .playlists {
+  margin: 0 0 4rem;
+}

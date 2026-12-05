@@ -1,7 +1,8 @@
 // "/" – home page (the hub) from src/templates/index.html: the top (poster of what comes next and/or
-// the song of the month), "Coming up" and the section tiles, all from the server (src/lib/hub.ts)
+// the radio: song of the month, in a quiet time also the playlists), "Coming up" and the section
+// tiles, all from the server (src/lib/hub.ts, src/lib/radio.ts)
 import { comingUpHtml, findComingUp, sectionTilesHtml, topOfPageHtml } from '@/lib/hub'
-import { findCurrentPick, radioFeatureHtml } from '@/lib/radio'
+import { findCurrentPick, getRadioSettings, radioBlockHtml } from '@/lib/radio'
 import { isSectionShown } from '@/lib/sections'
 import { renderStaticPage } from '@/lib/static-page'
 import { SITE_NAME } from '@/lib/site-identity'
@@ -14,12 +15,17 @@ export async function GET() {
     path: '/',
     title: `${SITE_NAME} – Photo & video exhibitions`,
     values: async (settings, payload) => {
-      const [items, sectionTiles, pick] = await Promise.all([
+      const radioShown = isSectionShown(settings, 'radio')
+      const [items, sectionTiles, pick, radioSettings] = await Promise.all([
         findComingUp(payload, settings),
         sectionTilesHtml(payload, settings),
-        isSectionShown(settings, 'radio') ? findCurrentPick(payload) : Promise.resolve(null),
+        radioShown ? findCurrentPick(payload) : Promise.resolve(null),
+        radioShown ? getRadioSettings(payload) : Promise.resolve(null),
       ])
-      const top = topOfPageHtml(items, pick ? (atTop) => radioFeatureHtml(pick, atTop) : null)
+      const top = topOfPageHtml(
+        items,
+        radioShown ? (place) => radioBlockHtml(pick, radioSettings, place) : null,
+      )
 
       return {
         frontPoster: top.html,

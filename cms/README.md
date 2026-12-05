@@ -28,7 +28,9 @@ npm run dev
    poster, large at the top;
 2. the **song of the month** (while the radio is shown and a song is out) – big, with its player:
    right below that poster, or **at the very top** if no exhibition or event with a fixed date is coming
-   (undated “coming soon” posters then appear under “Coming up”);
+   (undated “coming soon” posters then appear under “Coming up”). In such a quiet time the **playlists**
+   of the radio settings follow with their preview players (they are the top on their own if no song
+   is out yet);
 3. **Coming up** – the other upcoming exhibitions and events by date (up to six, then “All events ›”;
    on phones a row of posters to swipe through);
 4. **Explore** – one tile per shown section with its teaser text and image (Site settings → Sections,
