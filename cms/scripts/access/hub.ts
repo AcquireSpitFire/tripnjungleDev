@@ -27,8 +27,8 @@ export async function checkHub(t: Context): Promise<void> {
   const openPoster = await upload('Hub open poster')
   const teaser = await upload('Teaser')
 
-  const created: { collection: 'events' | 'exhibitions'; id: number | string }[] = []
-  const create = async (collection: 'events' | 'exhibitions', data: AnyDoc) => {
+  const created: { collection: 'events' | 'exhibitions' | 'song-picks'; id: number | string }[] = []
+  const create = async (collection: 'events' | 'exhibitions' | 'song-picks', data: AnyDoc) => {
     const doc: AnyDoc = await payload.create({ collection, data, ...as(admin) })
 
     created.push({ collection, id: doc.id })
@@ -126,7 +126,7 @@ export async function checkHub(t: Context): Promise<void> {
 
   // Tiles: order, teaser text and image
   await setSections([
-    { section: 'about', shown: true, teaserText: 'Who <we> are', teaserImage: teaser.id },
+    { section: 'radio', shown: true, teaserText: 'What <we> listen to', teaserImage: teaser.id },
     { section: 'events', shown: true },
   ])
 
@@ -135,11 +135,16 @@ export async function checkHub(t: Context): Promise<void> {
 
   check(
     'the tiles follow the order of Site settings',
-    tiles.indexOf('href="/about"') > 0 &&
-      tiles.indexOf('href="/about"') < tiles.indexOf('href="/events"') &&
+    tiles.indexOf('href="/radio"') > 0 &&
+      tiles.indexOf('href="/radio"') < tiles.indexOf('href="/events"') &&
       tiles.indexOf('href="/events"') < tiles.indexOf('href="/exhibitions"'),
   )
-  check('a tile shows its teaser text, escaped', tiles.includes('Who &lt;we&gt; are'))
+  check(
+    'About has no tile (the footer links it) but stays in the menu',
+    !tiles.includes('class="tile" href="/about"') &&
+      tilesHtml.includes('<li><a href="/about">About</a></li>'),
+  )
+  check('a tile shows its teaser text, escaped', tiles.includes('What &lt;we&gt; listen to'))
   // The generated sizes carry the name without its extension (test-1-40x30.webp)
   check(
     'a tile shows its teaser image',
@@ -235,6 +240,75 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // Clean up for the areas after this one
+  await setSections([])
+
+  for (const doc of created) {
+    await payload.delete({ collection: doc.collection, id: doc.id, overrideAccess: true })
+  }
+
+  created.length = 0
+
+  // The song of the month on the start page
+  const songImage = await upload('Song cover')
+  const comingSoonPoster = await upload('Coming soon poster')
+
+  await setSections([{ section: 'radio', shown: true }])
+  await create('song-picks', {
+    month: '2001-01',
+    title: 'Hub song',
+    artist: 'Hub band',
+    status: 'published',
+    image: songImage.id,
+    listenLinks: [{ url: 'https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC' }],
+  })
+  await create('exhibitions', {
+    title: 'Hub soon',
+    slug: 'hub-soon',
+    release: 'comingSoon',
+    visibility: 'locked',
+    posters: [comingSoonPoster.id],
+  })
+
+  const radioTop = await homeHtml()
+  const radioAt = radioTop.indexOf('class="radio_feature"')
+
+  check(
+    'without a dated exhibition or event the song of the month is the top of the start page',
+    radioAt > 0 &&
+      !radioTop.includes('id="front_poster"') &&
+      radioTop.includes('Song of the month · January 2001') &&
+      radioTop.includes('data-provider="spotify"') &&
+      radioAt < radioTop.indexOf('class="coming_up"'),
+  )
+  check(
+    '… and an undated "coming soon" poster moves to "Coming up"',
+    radioTop.slice(radioTop.indexOf('class="coming_up"')).includes('alt="Coming soon poster"'),
+  )
+
+  await create('events', {
+    title: 'Hub dated party',
+    slug: 'hub-dated-party',
+    kind: 'party',
+    status: 'published',
+    date: '2099-03-03',
+    posters: [partyPoster.id],
+  })
+
+  const radioBelow = await homeHtml()
+
+  check(
+    'with a dated event its poster comes first, the song of the month right below it',
+    radioBelow.indexOf('id="front_poster"') > 0 &&
+      radioBelow.indexOf('id="front_poster"') < radioBelow.indexOf('class="radio_feature"') &&
+      radioBelow.indexOf('class="radio_feature"') < radioBelow.indexOf('class="coming_up"'),
+  )
+
+  await setSections([{ section: 'radio', shown: false }])
+  check(
+    'with the radio switched off there is no song on the start page',
+    !(await homeHtml()).includes('class="radio_feature"'),
+  )
+
   await setSections([])
 
   for (const doc of created) {

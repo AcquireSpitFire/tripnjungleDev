@@ -2156,3 +2156,46 @@ header.header_compact .header_details {
   max-width: 60ch;
   font-size: 0.9rem;
 }
+
+/* Song of the month on the start page (src/lib/radio.ts → radioFeatureHtml): at the top, or right
+   below the poster of the next dated event. Image left, song and player right; stacked on phones. */
+.radio_feature {
+  margin: 0 0 4rem;
+}
+
+.radio_feature_body {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 1.5rem var(--gap);
+  align-items: start;
+}
+
+.radio_feature_body:not(:has(.radio_feature_image)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.radio_feature_image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.radio_feature .song_artist {
+  margin-bottom: 1rem;
+}
+
+.radio_feature_more {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.poster + .radio_feature {
+  margin-top: -1rem;
+}
+
+@media (max-width: 600px) {
+  .radio_feature_body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

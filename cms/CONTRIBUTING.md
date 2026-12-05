@@ -116,7 +116,8 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
 4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) in
    `src/app/sitemap.xml/route.ts`.
 5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media lock).
-6. **Go live**: Site settings → Sections → add the section, tick “Shown”, add teaser text and image.
+6. **Go live**: Site settings → Sections → add the section, tick “Shown”, add teaser text and image
+   (a section with `tile: false` in `SECTIONS` gets no start page tile, e.g. About).
 
 ## Tests
 

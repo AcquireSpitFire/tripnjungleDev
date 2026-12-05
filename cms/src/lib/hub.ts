@@ -104,6 +104,9 @@ function byDate(a: ComingUpItem, b: ComingUpItem): number {
 //   3. songs of the month (out on the 1st of their month): only if neither an exhibition/other
 //      event nor a playlist release falls into their week
 
+// Kind label of an announced song of the month (also tells it apart in topOfPageHtml)
+const SONG_KIND = 'Song of the month'
+
 export const ANNOUNCE_DAYS = 7
 
 // A day range "YYYY-MM-DD" (both included)
@@ -163,7 +166,7 @@ function songItem(pick: SongPick): ComingUpItem {
 
   return {
     title: `${pick.title} – ${pick.artist}`,
-    kind: 'Song of the month',
+    kind: SONG_KIND,
     dateLabel: formatDay(day),
     date: day,
     poster: isImage(image) ? image : null,
@@ -230,36 +233,62 @@ function posterOpen(item: ComingUpItem): { open: string; close: string } {
   return { open: `<a ${attributes.join(' ')}>`, close: '</a>' }
 }
 
-// The large poster above the slideshow: the first item that has one
+function posterBlockHtml(item: ComingUpItem & { poster: Media }): string {
+  const { open, close } = posterOpen(item)
+
+  return (
+    '<div id="front_poster" class="poster">' +
+    open +
+    imageHtml(item.poster, {
+      size: 'large',
+      sizes: '(max-width: 600px) 100vw, min(100vw, 70vh)',
+      alt: item.poster.alt || `Poster: ${item.title}`,
+      priority: true,
+    }) +
+    close +
+    '</div>'
+  )
+}
+
+// The large poster at the top: the first item that has one
 export function frontPosterHtml(items: ComingUpItem[]): {
   html: string
   item: ComingUpItem | null
 } {
   const item = items.find((candidate) => candidate.poster) || null
 
-  if (!item?.poster) {
-    return { html: '', item: null }
-  }
-
-  const { open, close } = posterOpen(item)
-
-  return {
-    item,
-    html:
-      '<div id="front_poster" class="poster">' +
-      open +
-      imageHtml(item.poster, {
-        size: 'large',
-        sizes: '(max-width: 600px) 100vw, min(100vw, 70vh)',
-        alt: item.poster.alt || `Poster: ${item.title}`,
-        priority: true,
-      }) +
-      close +
-      '</div>',
-  }
+  return item?.poster
+    ? { html: posterBlockHtml(item as ComingUpItem & { poster: Media }), item }
+    : { html: '', item: null }
 }
 
-// "Coming up" below the slideshow: the other items (with or without poster), at most
+// The top of the start page with the radio (radioBlock builds the song of the month for the top or
+// for below the poster; null without a song):
+//   - an exhibition or event with a fixed date is coming → its poster, the radio right below it
+//   - otherwise (only "coming soon" or nothing) → the radio is the top; undated posters go to
+//     "Coming up"
+// Without a radio block it is the large poster as before. "item" = the item shown as the poster
+// (left out of "Coming up").
+export function topOfPageHtml(
+  items: ComingUpItem[],
+  radioBlock: ((top: boolean) => string) | null,
+): { html: string; item: ComingUpItem | null } {
+  if (!radioBlock) {
+    return frontPosterHtml(items)
+  }
+
+  const fixed = items.filter((item) => item.date !== null && item.kind !== SONG_KIND)
+
+  if (!fixed.length) {
+    return { html: radioBlock(true), item: null }
+  }
+
+  const front = frontPosterHtml(fixed)
+
+  return { html: front.html + radioBlock(!front.item), item: front.item }
+}
+
+// "Coming up" below the top: the other items (with or without poster), at most
 // MAX_COMING_UP, and the link to all events while that section is shown
 export function comingUpHtml(
   items: ComingUpItem[],
@@ -296,10 +325,11 @@ export function comingUpHtml(
   )
 }
 
-// One tile per shown section, in the order of Site settings → Sections. The teaser images are
-// loaded as a visitor: only public ones are shown (they are public while their section is).
+// One tile per shown section, in the order of Site settings → Sections – except sections without
+// a tile (About). The teaser images are loaded as a visitor: only public ones are shown (they are
+// public while their section is).
 export async function sectionTilesHtml(payload: Payload, settings: SiteSettings): Promise<string> {
-  const sections = visibleSections(settings)
+  const sections = visibleSections(settings).filter((section) => section.tile !== false)
   const imageIds = sections
     .map((section) => section.teaserImageId)
     .filter((id): id is number | string => id !== null)

@@ -1,5 +1,6 @@
-// Radio pages (/radio, /radio/<month>): turns the player placeholders of the server
-// (src/lib/radio.ts) into players – only after the visitor agreed to that service (consent.js).
+// Radio pages (/radio, /radio/<month>) and the song of the month on the start page: turns the
+// player placeholders of the server (src/lib/radio.ts) into players – only after the visitor
+// agreed to that service (consent.js).
 //
 //   <div class="music_player" data-provider="spotify" data-embed="…" data-height="152"
 //        data-title="Song – Artist" [data-lazy="true"]>  <a class="music_open" …>Open on …</a>
