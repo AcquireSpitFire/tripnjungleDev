@@ -45,7 +45,11 @@ its month; the radio section has to be shown).
 In the admin under **Exhibitions**:
 
 - New exhibition: ID (becomes part of the URL, e.g. `brasil-1` → `/exhibition/brasil-1`), title, theme,
-  description, date, time, location, intro video (YouTube), posters, cover, images and videos.
+  description, date, time, location, intro video (YouTube), posters, images and videos.
+- **Cover**: tick “Cover” at one of the images and videos – it represents the exhibition in the
+  Exhibitions list, as the large image on phones and as the preview when the link is shared. It is not
+  shown a second time; without a tick the first item is the cover. (Until release 4.1 the cover was a
+  separate upload; the update moved each one into the gallery as its first, ticked item.)
 - Add, reorder (drag & drop) or remove photos/videos/posters at any time.
 - **Several photos at once**: in the field “Add several photos at once” choose “Create New”, drop all
   files together (10, 20 or more) and save without adding rows. After saving the exhibition they appear
@@ -133,7 +137,7 @@ ends the session on the server, not only in the browser.
 - **Assign an editor**: in the exhibition, sidebar → **Editors** (managers and admins only).
 - Artists and editors only see their own exhibitions, the media of those and their own uploads.
 - Artists and editors can only **add** photos that are public already or that they uploaded themselves
-  (as poster, cover, gallery item or portrait). Other locked photos need a manager – otherwise they
+  (as poster, gallery item or portrait). Other locked photos need a manager – otherwise they
   could publish a photo a manager keeps locked.
 - Their own uploads can be changed or deleted only while they are still locked; once a photo is public,
   only managers change it.

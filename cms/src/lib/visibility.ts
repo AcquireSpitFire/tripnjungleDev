@@ -18,7 +18,7 @@ export function getRelease(doc: VisibilitySettings | null | undefined): Release 
   return doc?.release || 'scheduled'
 }
 
-// Content (cover, gallery) available to visitors? Public or "locked with link", not in planning
+// Content (the gallery, the cover is one of its items) available to visitors? Public or "locked with link", not in planning
 export function contentIsOpen(doc: VisibilitySettings | null | undefined): boolean {
   return getRelease(doc) !== 'planning' && getVisibility(doc) !== 'locked'
 }

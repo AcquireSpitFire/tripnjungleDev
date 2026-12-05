@@ -158,7 +158,7 @@
       } else {
         box.appendChild(
           createYouTubeNotice({
-            cover: exhibition.posters?.[0] || exhibition.frontPage,
+            cover: exhibition.posters?.[0] || exhibition.cover,
             onPlay: () => {
               box.innerHTML = "";
               box.appendChild(createPlayerTarget());

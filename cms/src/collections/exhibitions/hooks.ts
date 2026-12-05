@@ -129,7 +129,6 @@ export const appendBulkUploads: CollectionBeforeChangeHook = async ({ data, orig
 export const checkAddedMedia: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
   const posters = (data.posters ?? originalDoc?.posters) as Ref[] | undefined
   const content = {
-    frontPage: 'frontPage' in data ? data.frontPage : originalDoc?.frontPage,
     gallery: data.gallery ?? originalDoc?.gallery,
   }
 
@@ -142,7 +141,7 @@ export const checkAddedMedia: CollectionBeforeChangeHook = async ({ data, origin
   await assertMediaMayBeAdded(
     req,
     mediaIdsOf(content),
-    mediaIdsOf({ frontPage: originalDoc?.frontPage, gallery: originalDoc?.gallery }),
+    mediaIdsOf({ gallery: originalDoc?.gallery }),
     'exhibitions',
   )
 

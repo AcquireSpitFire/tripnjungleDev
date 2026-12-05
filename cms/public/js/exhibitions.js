@@ -10,29 +10,29 @@ const cardList = document.getElementById("list");
 
 function createCard(exhibition, index) {
   const card = document.createElement("a");
-  const frontPage = exhibition.frontPage;
+  const cover = exhibition.cover;
 
   card.className = "card";
   card.href = getExhibitionLink(exhibition);
 
-  if (frontPage?.type === "video") {
+  if (cover?.type === "video") {
     const video = document.createElement("video");
 
-    video.src = frontPage.src;
+    video.src = cover.src;
     video.muted = true;
     video.playsInline = true;
     video.preload = "metadata";
     card.appendChild(video);
-  } else if (frontPage?.src) {
+  } else if (cover?.src) {
     const image = document.createElement("img");
 
-    setImageSources(image, frontPage, {
+    setImageSources(image, cover, {
       size: "medium",
       sizes: "(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 400px",
       lazy: index > 2,
       priority: index === 0,
     });
-    image.alt = frontPage.alt || exhibition.title;
+    image.alt = cover.alt || exhibition.title;
     card.appendChild(image);
   } else {
     const placeholder = document.createElement("div");

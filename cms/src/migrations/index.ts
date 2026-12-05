@@ -17,6 +17,7 @@ import * as migration_20261203_210451_site_sections from './20261203_210451_site
 import * as migration_20261203_213311_events from './20261203_213311_events';
 import * as migration_20261203_225331_song_picks from './20261203_225331_song_picks';
 import * as migration_20261203_225618_radio_settings from './20261203_225618_radio_settings';
+import * as migration_20261205_165340_cover_from_gallery from './20261205_165340_cover_from_gallery';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261203_225618_radio_settings.up,
     down: migration_20261203_225618_radio_settings.down,
-    name: '20261203_225618_radio_settings'
+    name: '20261203_225618_radio_settings',
+  },
+  {
+    up: migration_20261205_165340_cover_from_gallery.up,
+    down: migration_20261205_165340_cover_from_gallery.down,
+    name: '20261205_165340_cover_from_gallery'
   },
 ];

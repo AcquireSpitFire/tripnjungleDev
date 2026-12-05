@@ -46,7 +46,7 @@ erDiagram
   EXHIBITIONS ||--o{ GALLERY_ROW : "gallery (array)"
   GALLERY_ROW }o--|| MEDIA : file
   GALLERY_ROW ||--o{ PRINT : "prints (array)"
-  EXHIBITIONS }o--o{ MEDIA : "posters, cover, watermark"
+  EXHIBITIONS }o--o{ MEDIA : "posters, watermark"
   EXHIBITIONS }o--o{ ARTISTS : credits
   EXHIBITIONS }o--o{ USERS : editors
   EVENTS }o--o{ MEDIA : posters
@@ -63,7 +63,7 @@ erDiagram
 
 | Collection / global | File | What it holds |
 | --- | --- | --- |
-| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, cover, gallery rows with **prints** |
+| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, gallery rows (one ticked as **cover**, `src/lib/cover.ts`) with **prints** |
 | Events | `src/collections/Events.ts` | parties, openings, premieres, releases, drops: date, posters, link, status *planning / published* |
 | Songs of the month | `src/collections/SongPicks.ts` | radio: month, song, listen links (Spotify, SoundCloud, YouTube), image, text, reference songs, status |
 | Media | `src/collections/Media.ts` (+ `media/`) | uploads with three WebP sizes; `locked`, `forSale`, `watermarkKey` are set by the server |

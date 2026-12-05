@@ -186,11 +186,7 @@ export async function getAccessibleMediaIds(req: PayloadRequest): Promise<(numbe
     })
 
     for (const doc of result.docs) {
-      for (const ref of [
-        ...(doc.posters || []),
-        doc.frontPage,
-        ...(doc.gallery || []).map((row) => row.file),
-      ]) {
+      for (const ref of [...(doc.posters || []), ...(doc.gallery || []).map((row) => row.file)]) {
         const id = ref && typeof ref === 'object' ? ref.id : ref
 
         if (id !== null && id !== undefined) {
