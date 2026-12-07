@@ -1,8 +1,10 @@
 // Shows one exhibition: /exhibition/<id> (the old form exhibition.html?id=… is redirected by the
 // server).
 //
-// Top: title, theme, "by <artists>" and the slideshow with all images/videos (the cover is one of
-// them, ticked in the admin) – on phones (≤ 600 px) no slideshow, only the cover as one large image.
+// Top: title, theme, "by <artists>" and the slideshow with all images/videos – on phones
+// (≤ 600 px) no slideshow: the page starts with the text. The item ticked "Cover" in the admin
+// has no special role here: it is one of the items, at its place. It only stands for the
+// exhibition on the other pages (Exhibitions list, preview when shared).
 // Below: description, gallery with all images/videos (phone: stacked, desktop: horizontally
 // scrolling strip), the artists with their short text and at the very bottom the intro video to
 // watch again. Locked exhibitions (locked: true) only show a notice, except with visibility
@@ -81,8 +83,8 @@ function renderSlide(item, index, content) {
   return video;
 }
 
-// The items of the exhibition in their order. The cover is one of them (ticked in the admin), so
-// it is not put in front a second time.
+// The items of the exhibition in their order (the order of the admin). The cover is one of them
+// and stays at its place: it is neither put in front nor left out.
 function mediaItems(exhibition) {
   return (exhibition.gallery || []).slice();
 }
@@ -105,26 +107,6 @@ function buildSlideshow(items) {
   slideshow.show(0);
 }
 
-// Phones: the cover as one large image where the slideshow would be (tap → fullscreen view)
-function showCover(exhibition) {
-  const cover = exhibition.cover || mediaItems(exhibition)[0];
-
-  if (!cover) {
-    return;
-  }
-
-  const figure = document.createElement("figure");
-  const media = createMedia(cover, {
-    sizes: "100vw",
-    lazy: wideScreen.matches,
-    priority: !wideScreen.matches,
-  });
-
-  figure.className = "mobile_cover";
-  figure.appendChild(media);
-  slideshowElement.insertAdjacentElement("afterend", figure);
-}
-
 function setupSlideshow(exhibition) {
   const items = mediaItems(exhibition);
 
@@ -137,8 +119,6 @@ function setupSlideshow(exhibition) {
   if (items.length === 1) {
     slideshowElement.classList.add("single");
   }
-
-  showCover(exhibition);
 
   if (wideScreen.matches) {
     buildSlideshow(items);
@@ -159,11 +139,17 @@ function setupSlideshow(exhibition) {
 // ---------- Gallery ----------
 
 function setupGallery(exhibition) {
-  (exhibition.gallery || []).forEach((item) => {
+  (exhibition.gallery || []).forEach((item, index) => {
     // Every image/video sits in a <figure>, its name below it (if any)
     const figure = document.createElement("figure");
     const name = getName(item);
-    const media = createMedia(item, { sizes: "(max-width: 600px) 100vw, 480px" });
+    // Phones have no slideshow: there the first item of the gallery is the first image of the
+    // page, so it is loaded right away
+    const firstOnPage = index === 0 && !wideScreen.matches;
+    const media = createMedia(item, {
+      sizes: "(max-width: 600px) 100vw, 480px",
+      ...(firstOnPage ? { lazy: false, priority: true } : {}),
+    });
 
     // Every photo has a page of its own (QR codes, prints): the image links there. A plain click
     // opens the fullscreen view instead (setupViewer); Ctrl/Cmd/middle click opens the page.
@@ -246,7 +232,7 @@ function setupGallery(exhibition) {
 }
 
 // ---------- Fullscreen ----------
-// Clicking an image (slideshow, cover or gallery) shows it filling the screen; swipe or the arrow
+// Clicking an image (slideshow or gallery) shows it filling the screen; swipe or the arrow
 // keys go to the next/previous photo (viewer.js).
 
 function setupViewer(exhibition) {
@@ -267,14 +253,7 @@ function setupViewer(exhibition) {
   document.querySelector("main").addEventListener("click", (event) => {
     const image = event.target.closest?.("img[data-media-id]");
 
-    if (
-      !image ||
-      !(
-        slideContent.contains(image) ||
-        galleryElement.contains(image) ||
-        image.closest(".mobile_cover")
-      )
-    ) {
+    if (!image || !(slideContent.contains(image) || galleryElement.contains(image))) {
       return;
     }
 
@@ -372,8 +351,8 @@ function showLocked(exhibition) {
 }
 
 // Embed the intro video of the exhibition below the gallery.
-// Without stored YouTube consent there is a notice card first (cover/poster
-// as background, from our own server); the iframe only comes after the click.
+// Without stored YouTube consent there is a notice card first (the poster as
+// background, from our own server); the iframe only comes after the click.
 function embedVideo(exhibition, videoId, autoplay) {
   const iframe = document.createElement("iframe");
 
@@ -401,11 +380,9 @@ function setupVideo(exhibition) {
   if (hasYouTubeConsent()) {
     embedVideo(exhibition, videoId, false);
   } else {
-    const cover = exhibition.cover || exhibition.posters?.[0];
-
     videoBox.appendChild(
       createYouTubeNotice({
-        cover,
+        cover: exhibition.posters?.[0],
         onPlay: () => embedVideo(exhibition, videoId, true),
       }),
     );
