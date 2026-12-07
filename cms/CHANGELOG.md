@@ -15,6 +15,11 @@ runs the database migrations automatically when the new version starts (`npm sta
   them, at its place. Desktop is unchanged (slideshow, text, gallery).
 - The notice in front of the intro video uses the poster as background, no longer the cover.
 
+### Header
+
+- The header starts with **Tripnjungle**, linked to the start page, on every page: the exhibition
+  page shows it instead of “‹ Back to overview”, and on the start page the name is a link too.
+
 ### Updating to 4.3
 
 - No database changes so far.
