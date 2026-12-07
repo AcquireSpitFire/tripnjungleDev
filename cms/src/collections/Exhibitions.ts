@@ -382,7 +382,7 @@ export const Exhibitions: CollectionConfig = {
       access: { read: onlyWhenUnlocked },
       admin: {
         description:
-          'Reorder by drag & drop. Shown in the slideshow and the gallery. Tick “Cover” at the item that represents the exhibition (Exhibitions list, preview when shared); none ticked = the first item.',
+          'Reorder by drag & drop. Shown in the slideshow and the gallery in this order. Tick “Cover” at the item that stands for the exhibition on the other pages (Exhibitions list, preview when shared); none ticked = the first item. In the exhibition itself the cover is a normal item at its place.',
       },
       // A custom validate replaces Payload's own maxRows check, so it is repeated here
       validate: (rows: unknown) => {
@@ -399,8 +399,9 @@ export const Exhibitions: CollectionConfig = {
       },
       fields: [
         {
-          // The cover of the exhibition (src/lib/cover.ts): not shown a second time, it is one of
-          // the items. No default value on purpose: empty = not the cover, no column default.
+          // The cover of the exhibition (src/lib/cover.ts): the image of the Exhibitions list and
+          // of link previews. In the exhibition it is a normal item at its place. No default
+          // value on purpose: empty = not the cover, no column default.
           name: 'cover',
           label: 'Cover',
           type: 'checkbox',
