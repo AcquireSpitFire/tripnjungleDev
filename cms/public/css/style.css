@@ -113,7 +113,7 @@ main {
   margin: 0 auto;
 }
 
-/* Brand name on sub pages (looks like the h1 of the home page) */
+/* Brand name at the top of every page, linked to the start page (there it is the h1) */
 .site_name {
   margin: 0;
   font-size: 1.1rem;
@@ -536,6 +536,7 @@ video {
 
 /* ---------- 6. Exhibition (exhibition.html) ---------- */
 
+/* Back link of the photo page (photo.html) */
 .header_inner > a {
   display: inline-block;
   margin-bottom: 1.5rem;
@@ -733,13 +734,14 @@ main {
   }
 }
 
-/* Exhibition header: title, theme and artists fold away once the page is scrolled down
-   (header_compact, set by exhibition.js); back link, cart and menu stay */
+/* Exhibition header: below the brand, title, theme and artists fold away once the page is
+   scrolled down (header_compact, set by exhibition.js); brand, cart and menu stay */
 header:has(.header_details) {
   transition: padding 0.3s ease;
 }
 
-header:has(.header_details) .header_inner > a {
+header:has(.header_details) .site_name {
+  margin-bottom: 1.5rem;
   transition: margin 0.3s ease;
 }
 
@@ -759,7 +761,7 @@ header.header_compact {
   padding-bottom: 1rem;
 }
 
-header.header_compact .header_inner > a:not(.cart_link) {
+header.header_compact .site_name {
   margin-bottom: 0;
 }
 
@@ -771,7 +773,7 @@ header.header_compact .header_details {
 
 @media (prefers-reduced-motion: reduce) {
   header:has(.header_details),
-  header:has(.header_details) .header_inner > a,
+  header:has(.header_details) .site_name,
   .header_details {
     transition: none;
   }

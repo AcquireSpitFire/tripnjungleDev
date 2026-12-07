@@ -457,7 +457,7 @@ async function startExhibition() {
 }
 
 // Title, theme and artists fade out once the page is scrolled down and come back only at the very
-// top; back link, cart and menu stay in the sticky header. Two thresholds, because the shrinking
+// top; brand, cart and menu stay in the sticky header. Two thresholds, because the shrinking
 // header itself moves the page – one value would make it flicker at the edge. Pages that are only
 // a little longer than the screen keep the full header (collapsing could end the scrolling there).
 function setupCompactHeader() {
