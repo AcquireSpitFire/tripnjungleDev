@@ -547,7 +547,7 @@ main {
   --gallery-item-width: min(480px, 80%);
 }
 
-/* Slideshow at the top (cover + all images): arrow | image | arrow like on
+/* Slideshow at the top (all images in their order): arrow | image | arrow like on
    the home page, so the image on desktop is just as large as there */
 .exhibition_slideshow {
   margin-bottom: 2rem;
@@ -777,30 +777,7 @@ header.header_compact .header_details {
   }
 }
 
-/* Phones: the cover as one large image instead of the slideshow (exhibition.js) */
-.mobile_cover {
-  margin: 0 0 var(--gap);
-}
-
-.mobile_cover img,
-.mobile_cover video {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 85svh;
-  aspect-ratio: auto;        /* its own shape, not the 3:2 box of the slideshow */
-}
-
-.mobile_cover img {
-  cursor: zoom-in;
-}
-
-@media (min-width: 601px) {
-  .mobile_cover {
-    display: none;
-  }
-}
-
+/* Phones: no slideshow, the page starts with the text and the gallery (exhibition.js) */
 @media (max-width: 600px) {
   .exhibition_slideshow {
     display: none;

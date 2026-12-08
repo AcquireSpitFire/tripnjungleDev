@@ -4,6 +4,21 @@ What changed in each release and what to do when updating a running site. Before
 **download a backup of `tripnjungle.db` and `media/`** from the volume (see README → Hosting). Railway
 runs the database migrations automatically when the new version starts (`npm start`).
 
+## Release 4.3 – in progress
+
+### Exhibitions
+
+- The **cover** only stands for the exhibition on the other pages (Exhibitions list, preview when
+  shared). In the exhibition itself it has no special role anymore: on phones the large cover image
+  at the top is gone – it was shown a second time in the gallery right below. The page now starts
+  with the text, followed by all images and videos in the order of the admin; the cover is one of
+  them, at its place. Desktop is unchanged (slideshow, text, gallery).
+- The notice in front of the intro video uses the poster as background, no longer the cover.
+
+### Updating to 4.3
+
+- No database changes so far.
+
 ## Release 4.2 – the hub: sections, events, radio
 
 ### Start page and sections

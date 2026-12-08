@@ -48,9 +48,10 @@ In the admin under **Exhibitions**:
 
 - New exhibition: ID (becomes part of the URL, e.g. `brasil-1` → `/exhibition/brasil-1`), title, theme,
   description, date, time, location, intro video (YouTube), posters, images and videos.
-- **Cover**: tick “Cover” at one of the images and videos – it represents the exhibition in the
-  Exhibitions list, as the large image on phones and as the preview when the link is shared. It is not
-  shown a second time; without a tick the first item is the cover. (Until release 4.1 the cover was a
+- **Cover**: tick “Cover” at one of the images and videos – it stands for the exhibition on the other
+  pages: in the Exhibitions list and as the preview when the link is shared. In the exhibition itself
+  it has no special role: it is shown like every other item, at its place in the order (phones start
+  with the text, then all items). Without a tick the first item is the cover. (Until release 4.1 the cover was a
   separate upload; the update moved each one into the gallery as its first, ticked item.)
 - Add, reorder (drag & drop) or remove photos/videos/posters at any time.
 - **Several photos at once**: in the field “Add several photos at once” choose “Create New”, drop all

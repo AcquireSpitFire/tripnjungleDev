@@ -239,7 +239,8 @@ function mapExhibition(doc) {
     .filter((item) => item.media);
   const gallery = items.map((item) => item.media);
   // The cover: the item ticked "Cover", otherwise the first one – the same rule as
-  // src/lib/cover.ts. It is one of the gallery items, never shown a second time.
+  // src/lib/cover.ts. It stands for the exhibition on the other pages (Exhibitions list); in the
+  // exhibition itself it is a normal gallery item at its place.
   const cover = (items.find((item) => item.cover) || items[0])?.media || null;
 
   return {
