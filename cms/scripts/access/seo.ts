@@ -25,7 +25,7 @@ export async function checkSeo(t: Context): Promise<void> {
 
   // Videos are no images
   const { imageUrl } = await import('../../src/lib/media-url')
-  const { centralEuropeanOffset } = await import('../../src/lib/seo')
+  const { centralEuropeanOffset } = await import('../../src/lib/dates')
 
   check(
     'a video gives no image address (og:image, JSON-LD, sitemap)',

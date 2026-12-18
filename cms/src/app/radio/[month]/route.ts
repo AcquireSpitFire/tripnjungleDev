@@ -2,9 +2,10 @@
 // with all other songs below it. 404 for an unknown or unpublished month and while the section
 // "radio" is switched off.
 import { getPayloadClient } from '@/lib/payload-client'
-import { isMonth } from '@/collections/SongPicks'
+import { isMonth } from '@/lib/song-months'
 import { notFoundPage, ogImageValues } from '@/lib/page'
-import { findPublishedPicks, getRadioSettings, monthLabel, radioPageValues } from '@/lib/radio'
+import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/lib/radio'
+import { monthLabel } from '@/lib/song-months'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionNotFound, sectionPageValues } from '@/lib/section-pages'
 import { SITE_NAME, serverUrl } from '@/lib/site-identity'

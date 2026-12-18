@@ -3,15 +3,11 @@
 // planned event never ends up in a page.
 import type { Payload } from 'payload'
 
+import { todayInVienna } from './dates'
 import type { Event } from '../payload-types'
 import { absolute, asMedia, imageUrl } from './media-url'
-import { centralEuropeanOffset } from './seo'
+import { centralEuropeanOffset } from './dates'
 import { SITE_NAME } from './site-identity'
-
-// The day as "YYYY-MM-DD" in Vienna (events are planned in local time)
-export function todayInVienna(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna' }).format(new Date())
-}
 
 // Published events that are still to come or still running (until "endDate"), earliest first
 export async function findUpcomingEvents(payload: Payload, limit = 100): Promise<Event[]> {

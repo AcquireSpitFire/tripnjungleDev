@@ -5,6 +5,7 @@ import type {
   Where,
 } from 'payload'
 
+import { isMonth, MONTH_RULE, REFERENCE_ROLES } from '../lib/song-months'
 import { canManageRadio } from '../access/roles'
 import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
@@ -26,21 +27,6 @@ const publishedOnly: Where = { status: { equals: 'published' } }
 
 // Media fields only accept media the account may read (see src/collections/Events.ts)
 const readableMediaOnly = () => true as const
-
-export const MONTH_RULE = 'Year and month, e.g. 2026-12.'
-
-export function isMonth(value: unknown): value is string {
-  return typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
-}
-
-export const REFERENCE_ROLES = [
-  { label: 'Original', value: 'original' },
-  { label: 'Sample', value: 'sample' },
-  { label: 'Remix', value: 'remix' },
-  { label: 'Other version', value: 'version' },
-  { label: 'Influence', value: 'influence' },
-  { label: 'Other', value: 'other' },
-] as const
 
 // At least one listen link and at most one per service: the first one is the player, the others
 // "Also on …". (A custom validate replaces Payload's own minRows check, so it is repeated here.)

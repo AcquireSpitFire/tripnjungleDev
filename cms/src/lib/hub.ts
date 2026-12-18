@@ -8,10 +8,13 @@
 // carry data-intro for public/js/intro.js, the only script of the page.
 import type { Payload } from 'payload'
 
+import { dayOf } from './dates'
 import type { Event, Exhibition, Media, SongPick } from '../payload-types'
-import { eventKindLabel, findUpcomingEvents, todayInVienna } from './events'
+import { todayInVienna } from './dates'
+import { eventKindLabel, findUpcomingEvents } from './events'
 import { imageHtml } from './image-html'
-import { findComingPicks, releaseDay } from './radio'
+import { findComingPicks } from './radio'
+import { releaseDay } from './song-months'
 import { escapeHtml } from './html'
 import { asMedia, isImage } from './media-url'
 import { findPublicExhibitions } from './public-exhibitions'
@@ -113,15 +116,6 @@ export const ANNOUNCE_DAYS = 7
 
 // A day range "YYYY-MM-DD" (both included)
 export type DayRange = { from: string; to: string }
-
-// "2026-12-24" in Vienna of a stored date
-export function dayOf(value: string): string {
-  const date = new Date(value)
-
-  return Number.isNaN(date.getTime())
-    ? ''
-    : new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna' }).format(date)
-}
 
 function addDays(day: string, days: number): string {
   const date = new Date(`${day}T12:00:00Z`)

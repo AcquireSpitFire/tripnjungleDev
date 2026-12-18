@@ -5,9 +5,7 @@
 // agreed to that service (public/js/consent.js).
 import type { Payload } from 'payload'
 
-import { REFERENCE_ROLES } from '../collections/SongPicks'
 import type { RadioSetting, SongPick } from '../payload-types'
-import { todayInVienna } from './events'
 import { imageHtml } from './image-html'
 import { PROVIDER_NAMES, parseMusicLink, type MusicLink } from './music-links'
 import { jsonLdScript, mediaOgImage, ogImageValues } from './page'
@@ -16,17 +14,8 @@ import { summarize } from './render-template'
 import { absolute, asMedia, imageUrl, isImage } from './media-url'
 import { htmlParagraphs } from './site-settings'
 import { SITE_NAME } from './site-identity'
+import { currentMonth, monthLabel, pickPath, REFERENCE_ROLES } from './song-months'
 import { formattedTextToHtml } from './text-format'
-
-// "2026-12" of today in Vienna
-export function currentMonth(): string {
-  return todayInVienna().slice(0, 7)
-}
-
-// A song of the month comes out on the 1st of its month ("2027-01" → "2027-01-01")
-export function releaseDay(month: string): string {
-  return `${month}-01`
-}
 
 // Published picks that are out already (month up to the current one), newest month first.
 // A pick published ahead of its month is only announced on the start page (src/lib/hub.ts).
@@ -75,20 +64,6 @@ export async function findCurrentPick(payload: Payload): Promise<SongPick | null
 
 export async function getRadioSettings(payload: Payload): Promise<RadioSetting> {
   return payload.findGlobal({ slug: 'radio-settings', depth: 0, overrideAccess: true })
-}
-
-// "2026-12" → "December 2026"
-export function monthLabel(month: string): string {
-  const [year, number] = month.split('-').map(Number)
-  const date = new Date(Date.UTC(year, (number || 1) - 1, 1))
-
-  return Number.isNaN(date.getTime())
-    ? month
-    : date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-}
-
-export function pickPath(pick: Pick<SongPick, 'month'>): string {
-  return `/radio/${pick.month}`
 }
 
 function listenLinks(pick: SongPick): MusicLink[] {

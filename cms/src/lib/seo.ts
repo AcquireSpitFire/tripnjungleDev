@@ -1,5 +1,6 @@
 // Structured data (JSON-LD) of the pages: artists, exhibitions as events
 import type { Exhibition } from '../payload-types'
+import { centralEuropeanOffset } from './dates'
 import { absolute, asMedia, imageUrl } from './media-url'
 import { SITE_NAME } from './site-identity'
 
@@ -29,19 +30,6 @@ export function hasUpcomingDate(exhibition: Exhibition): boolean {
   today.setHours(0, 0, 0, 0)
 
   return new Date(exhibition.date) >= today
-}
-
-// "+01:00" in winter, "+02:00" in summer
-export function centralEuropeanOffset(day: string, time: string): string {
-  const moment = new Date(`${day}T${time}:00Z`)
-  const name = Number.isNaN(moment.getTime())
-    ? ''
-    : new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Vienna', timeZoneName: 'longOffset' })
-        .formatToParts(moment)
-        .find((part) => part.type === 'timeZoneName')?.value || ''
-  const offset = name.replace('GMT', '')
-
-  return /^[+-]\d{2}:\d{2}$/.test(offset) ? offset : '+01:00'
 }
 
 // JSON-LD "Event" for an upcoming exhibition
