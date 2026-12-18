@@ -19,12 +19,8 @@ import sharp, { type Sharp } from 'sharp'
 import { assertTermsAccepted, mustAcceptTerms } from '../../contributor-terms'
 import { syncMediaLocks } from '../../media-lock'
 import { serverUrl } from '../../../shared/site-identity'
-import {
-  WATERMARK_SIZES,
-  removeWatermarkedFiles,
-  watermarkFileName,
-  type WatermarkSize,
-} from '../../../services/watermark'
+import { WATERMARK_SIZES, watermarkFileName, type WatermarkSize } from '../../../domain/watermark'
+import { removeWatermarkedFiles } from '../../../services/watermark'
 import { watermarkImageIds } from './access'
 
 // Width of the smallest generated size ("thumb"), longest side of the next one ("medium")

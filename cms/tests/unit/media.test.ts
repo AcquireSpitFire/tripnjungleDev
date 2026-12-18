@@ -11,6 +11,11 @@ import {
 } from '../../src/domain/media-sizes'
 import { absolute, imageUrl } from '../../src/domain/media-url'
 import { getYouTubeId } from '../../src/domain/youtube'
+import {
+  parseWatermarkFileName,
+  watermarkFileName,
+  watermarkSettings,
+} from '../../src/domain/watermark'
 import type { Media } from '../../src/payload-types'
 
 describe('getYouTubeId', () => {
@@ -125,5 +130,26 @@ describe('media sizes', () => {
       srcsetValue(srcsetCandidates(media, { unique: true })),
       '/t.webp 400w, /l.webp 2000w',
     )
+  })
+})
+
+describe('watermark file names', () => {
+  it('reads back what it writes, and nothing else', () => {
+    const name = watermarkFileName(42, 'abcdef012345', 'medium')
+
+    assert.equal(name, '42-abcdef012345-medium.webp')
+    assert.deepEqual(parseWatermarkFileName(name), { id: 42, key: 'abcdef012345', size: 'medium' })
+    assert.equal(parseWatermarkFileName('42-abcdef012345-original.webp'), null)
+    assert.equal(parseWatermarkFileName('../42-abcdef012345-medium.webp'), null)
+  })
+})
+
+describe('watermarkSettings', () => {
+  it('keeps the values in their range', () => {
+    assert.deepEqual(
+      watermarkSettings({ watermarkOpacity: 99, watermarkSize: 1, watermarkPosition: 'tiled' }),
+      { opacity: 60, size: 10, position: 'tiled' },
+    )
+    assert.deepEqual(watermarkSettings({}), { opacity: 18, size: 35, position: 'center' })
   })
 })

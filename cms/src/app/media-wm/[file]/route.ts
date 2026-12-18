@@ -4,12 +4,8 @@
 // Like the media files: only browser caching (whether it may be delivered depends on "locked").
 import fs from 'fs'
 
-import {
-  ensureWatermarked,
-  parseWatermarkFileName,
-  watermarkSettings,
-  watermarkSourceId,
-} from '@/services/watermark'
+import { parseWatermarkFileName, watermarkSettings, watermarkSourceId } from '@/domain/watermark'
+import { ensureWatermarked } from '@/services/watermark'
 import { getPayloadClient } from '@/backend/payload-client'
 import type { Media } from '@/payload-types'
 import { getSiteSettings } from '@/services/site-settings'
