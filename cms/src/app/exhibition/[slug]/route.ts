@@ -1,6 +1,6 @@
 // /exhibition/<id>: serves src/web/templates/exhibition.html with title, theme and description
 // (rendered on the server, so they are there without JavaScript), meta data, the preview image
-// and JSON-LD (src/web/pages/exhibition.ts). Slideshow, gallery and video are rendered by public/js/exhibition.js in the
+// and JSON-LD (src/web/pages/exhibition.ts). Slideshow, gallery and video are rendered by public/js/pages/exhibition.js in the
 // browser (from sessionStorage or the API).
 //
 // Only what visitors may see goes into the HTML: findPublicExhibitions loads the exhibition as an

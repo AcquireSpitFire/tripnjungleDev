@@ -3,8 +3,8 @@
 // Every card shows the cover, the title and the theme.
 // Click → straight to the exhibition.
 
-import { getExhibitionLink, isLocked, loadExhibitions } from "./data.js";
-import { setImageSources } from "./elements.js";
+import { getExhibitionLink, isLocked, loadExhibitions } from "../data.js";
+import { setImageSources } from "../elements.js";
 
 const cardList = document.getElementById("list");
 

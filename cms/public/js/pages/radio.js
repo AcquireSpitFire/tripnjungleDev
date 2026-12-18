@@ -8,7 +8,7 @@
 // The song of the month shows the consent notice (or the player) right away; reference songs
 // first only get a "Listen" button. The "Open on …" link always stays.
 
-import { CONSENT_PROVIDERS, createConsentNotice, hasConsent } from "./consent.js";
+import { CONSENT_PROVIDERS, createConsentNotice, hasConsent } from "../consent.js";
 
 // Only players of these services are ever loaded (the same hosts as in the Content Security Policy)
 const PLAYER_PREFIXES = [

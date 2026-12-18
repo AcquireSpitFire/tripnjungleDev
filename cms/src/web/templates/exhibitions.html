@@ -14,8 +14,8 @@
 
 	<main>
 		<!-- Two views of the exhibitions, plain links (also without JavaScript):
-		     /exhibitions               all public exhibitions as cards (public/js/exhibitions.js)
-		     /exhibitions?view=archive  past exhibitions with posters and details (public/js/events.js) -->
+		     /exhibitions               all public exhibitions as cards (public/js/pages/exhibitions.js)
+		     /exhibitions?view=archive  past exhibitions with posters and details (public/js/pages/events.js) -->
 		<nav class="view_tabs" aria-label="Exhibitions">
 			<a href="/exhibitions"{{{currentAll}}}>Exhibitions</a>
 			<a href="/exhibitions?view=archive"{{{currentArchive}}}>Archive</a>
@@ -27,8 +27,8 @@
 {{> footer}}
 
 {{> scripts}}
-	<script type="module" src="/js/intro.js"></script>
-	<script type="module" src="/js/exhibitions.js"></script>
-	<script type="module" src="/js/events.js"></script>
+	<script type="module" src="/js/pages/intro.js"></script>
+	<script type="module" src="/js/pages/exhibitions.js"></script>
+	<script type="module" src="/js/pages/events.js"></script>
 </body>
 </html>

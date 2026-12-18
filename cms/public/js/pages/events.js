@@ -23,8 +23,8 @@ import {
   isUpcoming,
   loadExhibitions,
   loadUpcomingEvents,
-} from "./data.js";
-import { createPosterElement, setImageSources } from "./elements.js";
+} from "../data.js";
+import { createPosterElement, setImageSources } from "../elements.js";
 
 const listElement = document.getElementById("list");
 const isArchive = document.body.dataset.page === "archive";

@@ -1,5 +1,5 @@
 // POST /shop/withdrawal { name, orderNumber, email, statement } → { ok, received } or { error }
-// The withdrawal function as JSON for public/js/withdrawal-form.js; the logic is in
+// The withdrawal function as JSON for public/js/pages/withdrawal-form.js; the logic is in
 // src/services/shop/withdrawal.ts (the same form also works without JavaScript: POST /withdrawal).
 import { getPayloadClient } from '@/backend/payload-client'
 import { errorJson, json } from '@/shared/http'

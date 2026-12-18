@@ -8,7 +8,7 @@ How Tripnjungle is built, for everyone who works on the code. Running and operat
 One Next.js app (`cms/`) contains everything: **Payload CMS** (admin at `/admin`, REST API at `/api`,
 SQLite database, uploads on disk) and the **public website**. The public pages are plain HTML templates
 (`src/web/templates/`) that route handlers (`src/app/**/route.ts`) fill with meta data on the server; small
-classic browser scripts (`public/js/`) then load the exhibitions from the Payload API and build
+browser modules (`public/js/`) then load the exhibitions from the Payload API and build
 slideshows, galleries and the shop. There is no React on the public pages. Payments go through Stripe
 Checkout, e-mails through SMTP. Production runs on Railway with one persistent volume for the database
 and the media.
@@ -21,7 +21,7 @@ flowchart LR
   P --> R["Route handler<br/>src/app/**/route.ts"]
   R --> T["renderTemplate<br/>src/web/templates + partials"]
   T --> H["HTML page<br/>title, meta, JSON-LD, nav"]
-  H --> JS["public/js/*.js<br/>ES modules"]
+  H --> JS["public/js/**/*.js<br/>ES modules"]
   JS -->|"fetch, no cookies"| API["/api/exhibitions<br/>Payload REST + access rules"]
   JS -->|"img"| F["/api/media/file/…<br/>or /media-wm/… (watermarked)"]
   JS -->|"forms"| S["/shop/* routes"]
@@ -78,7 +78,7 @@ erDiagram
 | Radio settings | `src/backend/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
 
 Music of other services is only stored as **links** (`src/domain/music-links.ts`): the page builds the
-player addresses itself from what it recognised, and `public/js/radio.js` loads a player only after the
+player addresses itself from what it recognised, and `public/js/pages/radio.js` loads a player only after the
 visitor agreed to that service (`public/js/consent.js`, one decision per service). The Content Security
 Policy allows exactly these player hosts.
 
@@ -180,10 +180,11 @@ modules have effects when they load; the others just provide functions:
 
 - `site.js` on every page (`src/web/templates/partials/scripts.html`): menu (`nav.js`) and the
   number of prints in the cart (`cart-store.js`).
-- one entry per page, in its template: `exhibition.js`, `photo.js`, `events.js`, `exhibitions.js`,
-  `radio.js`, `cart.js`, `intro.js`, `privacy.js`, `withdrawal-form.js` (the start page needs only
-  `intro.js` and `radio.js`: it is built on the server, `src/web/hub.ts`).
-- shared modules: `data.js` (API, page format, dates), `elements.js` (images, posters),
+- one entry per page in `public/js/pages/`, loaded by its template: `exhibition.js`, `photo.js`,
+  `events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `privacy.js`,
+  `withdrawal-form.js` (the start page needs only `intro.js` and `radio.js`: it is built on the
+  server, `src/web/hub.ts`).
+- shared modules in `public/js/`: `data.js` (API, page format, dates), `elements.js` (images, posters),
   `consent.js`, `cart-store.js`, `shop.js` (prints, cart buttons), `slideshow.js`, `viewer.js`.
 
 The pages link them as `/js/v-<deploy>/…`, so the relative imports always load the files of the same

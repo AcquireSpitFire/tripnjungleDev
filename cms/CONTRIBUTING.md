@@ -128,7 +128,7 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    `SECTION_KEYS_MATCH_SITE_SETTINGS`) and `npm run migrate:create -- <name>`: the key is a new
    option of the select in Site settings → Sections.
 2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if
-   needed, a page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
+   needed, a page module in `public/js/pages/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
    route that renders itself `export const GET = sectionRoute('<key>', async ({ payload, nav }) =>
    …)` (`src/web/section-pages.ts`), so the menu is there and a hidden section answers 404.
 3. **Content**: a collection if the section has its own content (access: visitors read only

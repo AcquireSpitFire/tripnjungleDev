@@ -1,6 +1,6 @@
 // /privacy: the buttons that withdraw the consent to a player (YouTube, Spotify, SoundCloud)
 
-import { CONSENT_PROVIDERS, setConsent } from "./consent.js";
+import { CONSENT_PROVIDERS, setConsent } from "../consent.js";
 
 // /privacy: "Forget my … consent" (data-reset-consent="spotify"; data-reset-youtube-consent is
 // the older form of the YouTube button)

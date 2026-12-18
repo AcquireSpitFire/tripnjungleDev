@@ -67,8 +67,8 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	</footer>
 
 	<script type="module" src="/js/v-VERSION/site.js"></script>
-	<script type="module" src="/js/v-VERSION/intro.js"></script>
-	<script type="module" src="/js/v-VERSION/radio.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/intro.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/radio.js"></script>
 </body>
 </html>
 

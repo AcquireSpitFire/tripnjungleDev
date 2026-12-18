@@ -9,7 +9,7 @@
 // "link" (access via the direct address). The data comes from sessionStorage (preloaded by
 // intro.js) or the API.
 
-import { createYouTubeNotice, hasYouTubeConsent } from "./consent.js";
+import { createYouTubeNotice, hasYouTubeConsent } from "../consent.js";
 import {
   PREVIEW,
   SITE_NAME,
@@ -18,11 +18,11 @@ import {
   getYouTubeId,
   isValidId,
   loadExhibition,
-} from "./data.js";
-import { createArtistCredit, createParagraph, setImageSources } from "./elements.js";
-import { setupExhibitionShop } from "./shop.js";
-import { createSlideshow } from "./slideshow.js";
-import { createViewer } from "./viewer.js";
+} from "../data.js";
+import { createArtistCredit, createParagraph, setImageSources } from "../elements.js";
+import { setupExhibitionShop } from "../shop.js";
+import { createSlideshow } from "../slideshow.js";
+import { createViewer } from "../viewer.js";
 
 const titleElement = document.getElementById("title");
 const themeElement = document.getElementById("theme");

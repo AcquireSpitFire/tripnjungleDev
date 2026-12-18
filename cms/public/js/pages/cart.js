@@ -10,9 +10,9 @@ import {
   setCartQuantity,
   shopRequest,
   writeCart,
-} from "./cart-store.js";
-import { STORAGE_KEYS } from "./data.js";
-import { createParagraph } from "./elements.js";
+} from "../cart-store.js";
+import { STORAGE_KEYS } from "../data.js";
+import { createParagraph } from "../elements.js";
 
 const cartStatus = document.getElementById("cart_status");
 const cartLines = document.getElementById("cart_lines");
