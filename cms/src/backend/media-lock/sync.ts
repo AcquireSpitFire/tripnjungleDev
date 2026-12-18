@@ -1,7 +1,7 @@
 // Keeps the "locked" flag of media in sync with the exhibitions that use them – and "forSale"
 // and "watermarkKey" (saleState in ./sale.ts, src/services/watermark.ts).
 //
-// A medium is public (locked: false) as soon as ANY exhibition makes it public:
+// A medium is public (locked: false) as soon as ANY source of ./sources.ts makes it public:
 //   - as a poster of an exhibition that is not in "planning"
 //   - as gallery item (the cover is one of them) of an exhibition whose content is open
 //     (public or locked with link, not in planning)
@@ -16,11 +16,10 @@
 // exhibition, always ends in the right state.
 import type { PayloadRequest } from 'payload'
 
-import { teaserImageIds } from '../../domain/sections'
 import { isSellableMedia } from '../../domain/shop/offers'
-import { contentIsOpen, getRelease, toId } from '../../domain/visibility'
-import { eventPosterIds, songPickImageIds, type Id } from './media-ids'
+import type { Id } from './media-ids'
 import { saleState } from './sale'
+import { MEDIA_LOCK_SOURCES } from './sources'
 
 export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>): Promise<void> {
   const ids = [...new Set([...mediaIds].map(String))]
@@ -39,84 +38,14 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
     overrideAccess: true,
     req,
   })
-
+  const site = await req.payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true, req })
   const open = new Set<string>()
 
-  for (const exhibition of exhibitions) {
-    if (getRelease(exhibition) !== 'planning') {
-      for (const poster of exhibition.posters || []) {
-        const id = toId(poster)
-
-        if (id !== null) {
-          open.add(String(id))
-        }
-      }
-    }
-
-    if (contentIsOpen(exhibition)) {
-      for (const ref of [...(exhibition.gallery || []).map((row) => row.file)]) {
-        const id = toId(ref)
-
-        if (id !== null) {
-          open.add(String(id))
-        }
-      }
-    }
-  }
-
-  const { docs: artists } = await req.payload.find({
-    collection: 'artists',
-    where: { portrait: { in: ids } },
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-    req,
-  })
-
-  for (const artist of artists) {
-    const id = toId(artist.portrait)
-
-    if (id !== null) {
+  // One after the other: they share the transaction of req
+  for (const source of MEDIA_LOCK_SOURCES) {
+    for (const id of await source.publicIds({ req, ids, exhibitions, site })) {
       open.add(String(id))
     }
-  }
-
-  // Posters of published events (src/backend/collections/Events.ts)
-  const { docs: events } = await req.payload.find({
-    collection: 'events',
-    where: { and: [{ posters: { in: ids } }, { status: { equals: 'published' } }] },
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-    req,
-  })
-
-  for (const event of events) {
-    for (const id of eventPosterIds(event)) {
-      open.add(String(id))
-    }
-  }
-
-  // Images of published songs of the month (src/backend/collections/SongPicks.ts)
-  const { docs: picks } = await req.payload.find({
-    collection: 'song-picks',
-    where: { and: [{ image: { in: ids } }, { status: { equals: 'published' } }] },
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-    req,
-  })
-
-  for (const pick of picks) {
-    for (const id of songPickImageIds(pick)) {
-      open.add(String(id))
-    }
-  }
-
-  const site = await req.payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true, req })
-
-  for (const id of teaserImageIds(site)) {
-    open.add(String(id))
   }
 
   const { docs: media } = await req.payload.find({
