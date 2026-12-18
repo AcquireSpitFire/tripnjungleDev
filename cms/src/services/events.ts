@@ -1,4 +1,4 @@
-// Upcoming events (src/collections/Events.ts) for the server: the JSON-LD of /events and, later,
+// Upcoming events (src/backend/collections/Events.ts) for the server: the JSON-LD of /events and, later,
 // the "Upcoming" block of the start page. Loaded the way an anonymous visitor sees them, so a
 // planned event never ends up in a page.
 import type { Payload } from 'payload'

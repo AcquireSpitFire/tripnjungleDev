@@ -1,5 +1,5 @@
 // The cover of an exhibition: the gallery item ticked "Cover", otherwise the first item
-// (src/collections/Exhibitions.ts). The same rule as coverOf in public/js/data.js.
+// (src/backend/collections/Exhibitions.ts). The same rule as coverOf in public/js/data.js.
 import type { Exhibition, Media } from '../payload-types'
 import { asMedia } from './media-url'
 

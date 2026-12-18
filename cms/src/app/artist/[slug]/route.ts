@@ -3,7 +3,7 @@
 //   "Mini page on Tripnjungle"        → portrait, short text, links, contact and
 //                                        the public exhibitions of the artist
 // Rendered completely on the server (no JS, no API call from the browser).
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { escapeHtml } from '@/shared/html'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/section-pages'

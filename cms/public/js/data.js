@@ -347,7 +347,7 @@ async function getExhibition(id) {
 
 // ---------- Events (parties, openings, premieres, releases, drops) ----------
 
-// Same names as in the admin (src/collections/Events.ts)
+// Same names as in the admin (src/backend/collections/Events.ts)
 const EVENT_KINDS = {
   party: "Party",
   opening: "Exhibition opening",

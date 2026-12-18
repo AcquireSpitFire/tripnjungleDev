@@ -91,7 +91,7 @@ export async function checkShopWatermark(t: Context): Promise<void> {
     managerView.url,
   )
 
-  const { Media: MediaCollection } = await import('../../src/collections/Media')
+  const { Media: MediaCollection } = await import('../../src/backend/collections/Media')
   const fileHandler = (MediaCollection.upload as AnyDoc).handlers[0]
   const handlerRequest = async (user: AnyDoc) => {
     const req = await createLocalReq({ user: user || undefined }, payload)

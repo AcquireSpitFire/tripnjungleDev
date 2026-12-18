@@ -2,7 +2,7 @@
 // from src/templates with absolute canonical/OG values and the menu (src/domain/sections.ts)
 import { type Payload } from 'payload'
 
-import { getPayloadClient } from './payload-client'
+import { getPayloadClient } from '../backend/payload-client'
 import { htmlResponse, renderTemplate } from './render-template'
 import { jsonLdScript, ogImageValues } from './page'
 import { navItemsHtml, sectionNotFound } from './section-pages'

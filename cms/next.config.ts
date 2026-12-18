@@ -44,7 +44,7 @@ const nextConfig: NextConfig = {
       },
       {
         // "sandbox": even if a file contained scripts, it could not run anything.
-        // Caching is set per response in src/collections/Media.ts (private: delivery depends
+        // Caching is set per response in src/backend/collections/Media.ts (private: delivery depends
         // on the login, so no shared cache may keep a copy).
         source: '/api/media/file/:path*',
         headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'" }],

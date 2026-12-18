@@ -3,7 +3,7 @@
 // e-mailed to the shop address (Reply-To = the visitor). Nothing is sent to the visitor's address,
 // so the form cannot be used to send e-mails to strangers. "website" is a hidden honeypot field:
 // bots fill it, people do not. Rate limited per IP address in src/proxy.ts.
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { findOffers, offerKey } from '@/services/shop/catalog'
 import { sendPriceRequestEmail } from '@/services/shop/emails'
 import { shopPost } from '@/lib/shop/route'

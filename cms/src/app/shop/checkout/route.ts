@@ -2,7 +2,7 @@
 // "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/services/shop/checkout.ts.
 // Rate limited per IP address in src/proxy.ts; at most 2 running checkouts with limited copies per
 // connection (src/services/shop/hold.ts).
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { clientAddress } from '@/lib/client-address'
 import { errorJson, json } from '@/shared/http'
 import { parseCartItems } from '@/services/shop/catalog'

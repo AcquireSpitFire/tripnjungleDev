@@ -2,7 +2,7 @@
 // The buyer came back from the Stripe page without paying (cancel_url → /cart?released=…): the
 // copies held for that checkout are free again at once. Only with the token from the cancel_url,
 // see src/services/shop/hold.ts.
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { errorJson, json } from '@/shared/http'
 import { parseReleaseValue, releaseCheckout } from '@/services/shop/hold'
 import { shopPost } from '@/lib/shop/route'

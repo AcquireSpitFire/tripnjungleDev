@@ -127,7 +127,7 @@ function homeCountry(site: Site): string {
   return site.jurisdiction === 'at' ? 'AT' : 'DE'
 }
 
-// Checklist for Site settings → Shop (src/components/ShopStatus.tsx): what the shop still needs.
+// Checklist for Site settings → Shop (src/backend/admin/ShopStatus.tsx): what the shop still needs.
 // "required" items keep the shop closed; "recommended" items only warn.
 export type ShopStatusItem = { label: string; ok: boolean; required: boolean; hint: string }
 

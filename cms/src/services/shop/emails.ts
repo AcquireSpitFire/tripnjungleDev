@@ -1,4 +1,4 @@
-// E-mails of the shop, sent through Payload's e-mail adapter (SMTP, src/payload.config.ts).
+// E-mails of the shop, sent through Payload's e-mail adapter (SMTP, src/backend/payload.config.ts).
 // Every value from an order or a visitor is escaped in the HTML part; the plain-text part carries
 // the same content. The order confirmation contains the whole contract: items, prices, address,
 // seller, terms and the instructions on withdrawal (durable medium, § 312f BGB / § 7 FAGG).
@@ -34,7 +34,7 @@ export type OrderMailItem = {
   lineTotal?: number | null
 }
 
-// The fields of an order the e-mails use (src/collections/Orders.ts)
+// The fields of an order the e-mails use (src/backend/collections/Orders.ts)
 export type OrderMailDoc = {
   id: number | string
   orderNumber?: string | null
@@ -264,7 +264,7 @@ export async function sendOrderNotification(payload: Payload, order: OrderMailDo
   })
 }
 
-// To the buyer, when the status is set to "Shipped" (src/collections/Orders.ts)
+// To the buyer, when the status is set to "Shipped" (src/backend/collections/Orders.ts)
 export async function sendShippedEmail(payload: Payload, order: OrderMailDoc): Promise<void> {
   if (!order.customerEmail) {
     return

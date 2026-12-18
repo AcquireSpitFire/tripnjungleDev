@@ -287,7 +287,7 @@ export async function checkLegal(t: Context): Promise<void> {
   )
 
   // Texts
-  const { currentContributorTerms } = await import('../../src/lib/contributor-terms')
+  const { currentContributorTerms } = await import('../../src/backend/contributor-terms')
   const { createLocalReq } = await import('payload')
   const terms = await currentContributorTerms(await createLocalReq({}, payload))
   const { termsText } = await import('../../src/services/shop/legal')

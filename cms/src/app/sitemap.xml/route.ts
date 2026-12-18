@@ -1,7 +1,7 @@
 // /sitemap.xml: home page, lists, legal pages, all public exhibitions with their photo pages (with
 // the photo as image entry – videos are no images), the artist pages that have content and the
 // songs of the month while the radio is shown.
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { escapeHtml } from '@/shared/html'
 import { absolute, asMedia, imageUrl } from '@/domain/media-url'
 import { findAllPublicExhibitions } from '@/services/public-exhibitions'

@@ -116,7 +116,7 @@ export function isSectionShown(settings: SectionSettings, key: SectionKey): bool
   return visibleSections(settings).some((section) => section.key === key)
 }
 
-// Media ids used as teaser images of shown sections – they are public (src/lib/media-lock.ts)
+// Media ids used as teaser images of shown sections – they are public (src/backend/media-lock.ts)
 export function teaserImageIds(settings: SectionSettings): (number | string)[] {
   return visibleSections(settings)
     .map((section) => section.teaserImageId)

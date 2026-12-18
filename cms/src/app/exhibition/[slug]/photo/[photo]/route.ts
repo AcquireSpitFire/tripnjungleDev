@@ -6,7 +6,7 @@
 // locked exhibitions show "not available yet" (the photo is not even sent).
 import { type Payload } from 'payload'
 
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { escapeHtml } from '@/shared/html'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/section-pages'

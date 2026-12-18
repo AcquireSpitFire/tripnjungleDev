@@ -242,7 +242,7 @@ export async function checkSecurity(t: Context): Promise<void> {
   check('visitors get at most 100 results (limit=0)', unlimited.limit === 100, unlimited.limit)
   check('visitors cannot turn pagination off', unpaginated.limit === 100, unpaginated.limit)
 
-  const { Media } = await import('../../src/collections/Media')
+  const { Media } = await import('../../src/backend/collections/Media')
   const mediaRead = Media.access?.read as (args: AnyDoc) => Promise<unknown>
 
   check(

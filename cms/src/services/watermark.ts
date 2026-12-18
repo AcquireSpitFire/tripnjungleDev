@@ -1,8 +1,8 @@
 // Watermark on photos that are for sale.
 //
 // A medium is "for sale" when some exhibition offers a print of it with a fixed price or on
-// request (src/lib/media-lock.ts sets "forSale" and "watermarkKey"). Visitors then only get
-// watermarked copies of its web sizes, everywhere it is shown: src/collections/Media.ts rewrites
+// request (src/backend/media-lock.ts sets "forSale" and "watermarkKey"). Visitors then only get
+// watermarked copies of its web sizes, everywhere it is shown: src/backend/collections/Media.ts rewrites
 // the URLs to /media-wm/<id>-<key>-<size>.webp and refuses the plain files to visitors.
 //
 // The watermark: the image of the exhibition (lowest exhibition id wins if a photo is sold in
@@ -68,7 +68,7 @@ type Id = number | string
 
 // Which watermark image a photo for sale gets: the image of the exhibition with the lowest id that
 // OFFERS a print of the photo and has an image of its own, otherwise the image of the Site settings;
-// null = the built-in lettering. The key (src/lib/media-lock.ts) and the file
+// null = the built-in lettering. The key (src/backend/media-lock.ts) and the file
 // (src/app/media-wm/[file]/route.ts) both use this, so they always agree.
 export function watermarkSourceId(
   mediumId: Id,

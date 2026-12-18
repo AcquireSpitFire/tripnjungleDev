@@ -10,7 +10,7 @@ import {
   watermarkSettings,
   watermarkSourceId,
 } from '@/services/watermark'
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import type { Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
@@ -35,7 +35,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     return notFound()
   }
 
-  // Which watermark: the same rule as the key in src/lib/media-lock.ts (watermarkSourceId)
+  // Which watermark: the same rule as the key in src/backend/media-lock.ts (watermarkSourceId)
   const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
   const { docs: exhibitions } = await payload.find({
     collection: 'exhibitions',

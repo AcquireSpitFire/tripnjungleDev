@@ -36,7 +36,7 @@ flowchart LR
   answers with a strict Content Security Policy (`htmlResponse`).
 - **Data in the browser**: `public/js/data.js` calls `/api/exhibitions` **without cookies**, so the site
   looks the same for a logged-in admin and a visitor. Only the preview (`?preview`) sends the login.
-- **Admin**: Payload's own React admin; its look on phones and desktops in `src/app/(payload)/custom.scss`, our additions are in `src/components/` (registered in
+- **Admin**: Payload's own React admin; its look on phones and desktops in `src/app/(payload)/custom.scss`, our additions are in `src/backend/admin/` (registered in
   `src/app/(payload)/admin/importMap.js`, generated with `npm run generate:importmap`).
 
 ## Data model
@@ -63,16 +63,16 @@ erDiagram
 
 | Collection / global | File | What it holds |
 | --- | --- | --- |
-| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, gallery rows (one ticked as **cover**, `src/domain/cover.ts`) with **prints** |
-| Events | `src/collections/Events.ts` | parties, openings, premieres, releases, drops: date, posters, link, status *planning / published* |
-| Songs of the month | `src/collections/SongPicks.ts` | radio: month, song, listen links (Spotify, SoundCloud, YouTube), image, text, reference songs, status |
-| Media | `src/collections/Media.ts` (+ `media/`) | uploads with three WebP sizes; `locked`, `forSale`, `watermarkKey` are set by the server |
-| Artists | `src/collections/Artists.ts` | profile pages `/artist/<id>` |
-| Accounts (users) | `src/collections/Users.ts` | roles, sections, contributor terms proof |
-| Orders | `src/collections/Orders.ts` | snapshot of a purchase; created only by the server |
-| Price requests | `src/collections/PriceRequests.ts` | "Request price" forms |
-| Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, sections (menu, start page tiles), legal notice, privacy, shop, contributor terms, QR labels |
-| Radio settings | `src/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
+| Exhibitions | `src/backend/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, gallery rows (one ticked as **cover**, `src/domain/cover.ts`) with **prints** |
+| Events | `src/backend/collections/Events.ts` | parties, openings, premieres, releases, drops: date, posters, link, status *planning / published* |
+| Songs of the month | `src/backend/collections/SongPicks.ts` | radio: month, song, listen links (Spotify, SoundCloud, YouTube), image, text, reference songs, status |
+| Media | `src/backend/collections/Media.ts` (+ `media/`) | uploads with three WebP sizes; `locked`, `forSale`, `watermarkKey` are set by the server |
+| Artists | `src/backend/collections/Artists.ts` | profile pages `/artist/<id>` |
+| Accounts (users) | `src/backend/collections/Users.ts` | roles, sections, contributor terms proof |
+| Orders | `src/backend/collections/Orders.ts` | snapshot of a purchase; created only by the server |
+| Price requests | `src/backend/collections/PriceRequests.ts` | "Request price" forms |
+| Site settings | `src/backend/globals/Site.ts` (+ `site/` one file per tab) | about, sections (menu, start page tiles), legal notice, privacy, shop, contributor terms, QR labels |
+| Radio settings | `src/backend/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
 
 Music of other services is only stored as **links** (`src/domain/music-links.ts`): the page builds the
 player addresses itself from what it recognised, and `public/js/radio.js` loads a player only after the
@@ -85,7 +85,7 @@ address), so later changes to an exhibition never change a sold order.
 
 ## Roles and access
 
-All access decisions start in `src/access/roles.ts`.
+All access decisions start in `src/backend/access/roles.ts`.
 
 | Role | May |
 | --- | --- |
@@ -95,7 +95,7 @@ All access decisions start in `src/access/roles.ts`.
 | editor | content of the exhibitions listing the account as editor (not publishing, not prints) |
 
 Field access (`access: { read, create, update }`) protects single fields; values only the server may
-write use `serverOnly` / `hiddenServerOnly` from `src/fields/server-only.ts`. Visitors (no login) are
+write use `serverOnly` / `hiddenServerOnly` from `src/backend/fields/server-only.ts`. Visitors (no login) are
 limited by the collection read access – e.g. Media: only `locked: false`, never the list `/api/media`.
 
 ## Visibility and the media lock
@@ -104,7 +104,7 @@ limited by the collection read access – e.g. Media: only `locked: false`, neve
 flowchart TD
   E["Exhibition saved"] --> D["deriveVisibility<br/>release + visibility → locked flag"]
   D --> S["syncMediaAfterChange"]
-  S --> L["src/lib/media-lock.ts<br/>syncMediaLocks"]
+  S --> L["src/backend/media-lock.ts<br/>syncMediaLocks"]
   L -->|"public poster, open content or portrait"| U["media.locked = false"]
   L -->|"used nowhere public"| K["media.locked = true"]
   L -->|"offered print"| W["media.forSale = true + watermarkKey"]
@@ -196,10 +196,10 @@ cms/
 | change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/lib/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/templates/index.html` |
 | change header/footer on all pages | `src/templates/partials/` |
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
-| add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
-| change who may do what | `src/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
+| add a field to exhibitions | `src/backend/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
+| change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/lib/shop/` |
-| change the legal texts' defaults | `src/services/shop/legal.ts`, `src/lib/contributor-terms.ts`, `src/templates/imprint.html`, `privacy.html` |
+| change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/templates/imprint.html`, `privacy.html` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/lib/seo.ts`, `src/lib/page.ts` |
 | change rate limits | `src/proxy.ts` |
 | change the slideshow or the fullscreen view | `public/js/slideshow.js`, `public/js/viewer.js` |

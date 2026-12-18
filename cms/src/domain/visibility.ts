@@ -1,4 +1,4 @@
-// Release and visibility of an exhibition (see src/collections/Exhibitions.ts).
+// Release and visibility of an exhibition (see src/backend/collections/Exhibitions.ts).
 import { isSlug } from '../shared/slug'
 
 export type Visibility = 'locked' | 'link' | 'public'

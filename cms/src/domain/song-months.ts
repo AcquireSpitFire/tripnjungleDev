@@ -1,4 +1,4 @@
-// Songs of the month (src/collections/SongPicks.ts): the month format, the address of a pick and
+// Songs of the month (src/backend/collections/SongPicks.ts): the month format, the address of a pick and
 // the roles of its reference songs. Pure, used by the admin and the pages.
 import type { SongPick } from '../payload-types'
 import { todayInVienna } from '../shared/dates'

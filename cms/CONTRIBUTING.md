@@ -39,10 +39,10 @@ database) use a production build: `npm run build`, then
 
 Security comes first. Before every change, go through this list:
 
-- **Access only through `src/access/roles.ts`.** Never check roles by hand in a hook or route. A new
+- **Access only through `src/backend/access/roles.ts`.** Never check roles by hand in a hook or route. A new
   collection or field gets `access` (collection and, where needed, field level).
 - **Server-only values** (lock flags, keys, proofs, order snapshots) use `serverOnly` /
-  `hiddenServerOnly` from `src/fields/server-only.ts` and are written with `overrideAccess: true` by the
+  `hiddenServerOnly` from `src/backend/fields/server-only.ts` and are written with `overrideAccess: true` by the
   server only.
 - **Pages load data as a visitor**: `findPublicExhibitions` (`src/services/public-exhibitions.ts`; never
   `overrideAccess: true` for page content). What is not public must not reach the HTML – not even an
@@ -53,7 +53,7 @@ Security comes first. Before every change, go through this list:
   body are checked there. Other POST routes check `isSameOrigin` themselves.
 - **Rate limits**: a new endpoint that sends e-mails, holds stock or checks secrets gets a limit in
   `src/proxy.ts`.
-- **Uploads**: only the MIME types in `src/collections/Media.ts`; never SVG.
+- **Uploads**: only the MIME types in `src/backend/collections/Media.ts`; never SVG.
 - **No secrets in the code or the repository**: everything secret comes from `.env` / Railway variables.
 - **Every rule gets a check** in `scripts/access/` (positive and negative: "may" and "may not").
 
@@ -80,7 +80,7 @@ column was renamed or newly created and cannot run without an interactive termin
 new, the data is lost. In that case write the migration by hand with `ALTER TABLE … RENAME …` and create
 the schema snapshot with
 `PAYLOAD_MIGRATING=true npx tsx --env-file=.env scripts/write-schema-snapshot.ts <yyyymmdd_hhmmss_name>`
-(example: `src/migrations/20261122_230000_english_field_names.ts`).
+(example: `src/backend/migrations/20261122_230000_english_field_names.ts`).
 
 **Delete rules:** `migrate:create` adds references to other collections (e.g. `created_by_id`) without
 their delete rule; add `ON DELETE SET NULL` (single reference) or `ON DELETE CASCADE` (`*_rels` tables) by
@@ -90,10 +90,10 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 
 - **English** everywhere: code, comments, admin labels, docs.
 - **Comments say why**, not what. Every file starts with a short comment on its job.
-- **Named functions** for hooks (`src/collections/*/hooks.ts`), one job each; list them in the order
+- **Named functions** for hooks (`src/backend/collections/*/hooks.ts`), one job each; list them in the order
   they run.
 - **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/shared/site-identity.ts`),
-  `getPayloadClient()` (`src/lib/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
+  `getPayloadClient()` (`src/backend/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
   (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page values and
   `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/domain/media-sizes.ts`), media
   addresses (`src/domain/media-url.ts`), visitor queries (`src/services/public-exhibitions.ts`).
@@ -119,7 +119,7 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    renders itself `sectionPageValues(payload, '<key>')` (→ `sectionNotFound()` when it is `null`) and
    `sectionValues(payload)` for its sub pages, so the menu is there and a hidden section answers 404.
 3. **Content**: a collection if the section has its own content (access: visitors read only published
-   documents). Media it shows publicly must be added to `syncMediaLocks` (`src/lib/media-lock.ts`).
+   documents). Media it shows publicly must be added to `syncMediaLocks` (`src/backend/media-lock.ts`).
 4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) in
    `src/app/sitemap.xml/route.ts`.
 5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media lock).

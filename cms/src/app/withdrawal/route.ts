@@ -5,7 +5,7 @@
 //   POST  the same form without JavaScript (an ordinary form post): the page again, with the
 //         result above the form (src/services/shop/withdrawal.ts). Only from our own pages (Origin),
 //         rate limited in src/proxy.ts.
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { isSameOrigin } from '@/shared/http'
 import { escapeHtml } from '@/shared/html'
 import { legalTextToHtml, withdrawalText } from '@/services/shop/legal'

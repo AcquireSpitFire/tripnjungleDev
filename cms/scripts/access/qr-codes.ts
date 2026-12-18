@@ -7,7 +7,7 @@ export async function checkQrCodes(t: Context): Promise<void> {
 
   console.log('QR codes')
 
-  const { exhibitionQrEndpoint } = await import('../../src/endpoints/exhibition-qr')
+  const { exhibitionQrEndpoint } = await import('../../src/backend/endpoints/exhibition-qr')
   const { PDFDocument } = await import('pdf-lib')
 
   const qr = async (user: AnyDoc, exhibitionId: number | string, query: string) => {

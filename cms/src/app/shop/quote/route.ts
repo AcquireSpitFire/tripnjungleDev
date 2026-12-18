@@ -1,7 +1,7 @@
 // POST /shop/quote { items: [{ exhibition, photo, print, quantity }], country }
 // Current details, copies left, shipping and totals for the cart page (public/js/cart.js).
 // Reserves nothing; the checkout calculates everything again.
-import { getPayloadClient } from '@/lib/payload-client'
+import { getPayloadClient } from '@/backend/payload-client'
 import { errorJson, json } from '@/shared/http'
 import { parseCartItems } from '@/services/shop/catalog'
 import { quoteCart } from '@/services/shop/checkout'
