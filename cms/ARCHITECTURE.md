@@ -146,11 +146,20 @@ sequenceDiagram
   the cart's items, copies left), `pricing.ts` (shipping zone, shipping cost, VAT, money),
   `quote.ts` (`priceQuote`: the whole quote of a cart from given offers and stock),
   `countries.ts`, `order-status.ts`.
-- Code with database, Stripe or mail (`src/services/shop/`): `catalog.ts` (loads the offers),
-  `checkout.ts` (quote, holds, Stripe), `stock.ts` (copies taken by holding orders, stock lock),
-  `hold.ts` (per-connection limit, release), `webhook.ts`, `emails.ts`, `legal.ts` (terms and
-  withdrawal texts), `withdrawal.ts`, `settings.ts` (Site settings → shop, status checklist);
+- Code with database, payment or mail (`src/services/shop/`): `catalog.ts` (loads the offers),
+  `checkout.ts` (quote, holds, opens the payment), `stock.ts` (copies taken by holding orders,
+  stock lock), `hold.ts` (per-connection limit, release), `webhook.ts` (one handler per kind of
+  payment event), `emails.ts` (sends the shop's e-mails), `legal.ts` (terms and withdrawal texts),
+  `withdrawal.ts`, `settings.ts` (Site settings → shop, status checklist);
   `src/web/shop-post.ts` (`shopPost`: origin + JSON checks of every form route).
+- Payment (`src/services/shop/payment/`): `provider.ts` is the port – what the shop needs from a
+  payment service (`PaymentProvider`: open and close a checkout, read a signed event as a
+  `PaymentEvent`, configuration checks). `stripe.ts` is the one adapter, `stripe-checkout.ts` the
+  parameters of the Stripe Checkout Session (unit tested). Only these files know Stripe; another
+  provider is one more adapter returned by `paymentProvider()`.
+- E-mails (`src/services/shop/mail/`): `messages.ts` builds each e-mail (recipient, subject, text)
+  from the order and the shop settings without Payload, `mailer.ts` adds the HTML layout and sends.
+  `tests/unit/emails.test.ts` pins every e-mail (golden master).
 - The browser only ever sends **which** print and how many; names, prices and stock come from the server.
 - The shop opens only when it is switched on **and** Stripe, e-mail and a shipping zone are configured.
 
@@ -220,6 +229,8 @@ uses the list stays as it is:
 | `COMING_UP_SOURCES` + `PRIORITY` | `src/services/coming-up.ts`, `src/domain/coming-up.ts` | kind of announcement on the start page, and how important it is |
 | `MUSIC_PROVIDERS` | `src/domain/music-links.ts` | music service (link recognition, player, CSP host, admin hint) |
 | `SECTIONS` | `src/domain/sections.ts` | section of the website (menu, tile, sitemap) |
+| `HANDLERS` | `src/services/shop/webhook.ts` | kind of payment event (paid, awaiting payment, failed, expired) |
+| `PaymentProvider` | `src/services/shop/payment/provider.ts` | payment service (Stripe today) |
 
 ## Folder map
 
@@ -234,7 +245,7 @@ cms/
                              image-html, text-html, shop-post (form routes), client-address
     services/                site-settings, public-exhibitions, events, radio, coming-up, watermark,
                              shop/ (catalog, checkout, hold, stock, webhook, emails, legal,
-                             withdrawal, settings, order-note)
+                             withdrawal, settings, order-note, payment/, mail/)
     domain/                  visibility, cover, sections, exhibitions, events, coming-up (start
                              page), media-sizes, media-url, watermark, music-links, youtube,
                              short-link, song-months, shop/ (offers, pricing, quote, countries,
@@ -270,7 +281,7 @@ cms/
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/backend/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
-| change the shop's prices, holds, e-mails | `src/domain/shop/` (rules: offers, prices, quote), `src/services/shop/` (holds, Stripe, e-mails) |
+| change the shop's prices, holds, e-mails | `src/domain/shop/` (rules: offers, prices, quote), `src/services/shop/` (holds, e-mails in `mail/`, payment in `payment/`) |
 | change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts`, `src/services/sitemap.ts` |
 | change rate limits | `src/proxy.ts` |
