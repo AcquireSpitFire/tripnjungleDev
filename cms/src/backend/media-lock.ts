@@ -19,7 +19,7 @@ import { ValidationError, type PayloadRequest } from 'payload'
 import { canManageExhibitions, getUserId } from './access/roles'
 import type { Exhibition, Media, Site } from '../payload-types'
 import { teaserImageIds } from '../domain/sections'
-import { isOffered, isSellableMedia } from '../services/shop/catalog'
+import { isOffered, isSellableMedia } from '../domain/shop/offers'
 import { contentIsOpen, getRelease, toId, type Ref } from '../domain/visibility'
 import { watermarkKey, watermarkSettings, watermarkSourceId } from '../services/watermark'
 

@@ -19,7 +19,7 @@ import sharp, { type OverlayOptions } from 'sharp'
 
 import type { Exhibition, Media, Site } from '../payload-types'
 import { IMAGE_SIZES, sizesOf, type ImageSize } from '../domain/media-sizes'
-import { isOffered } from './shop/catalog'
+import { isOffered } from '../domain/shop/offers'
 import { toId, type Ref } from '../domain/visibility'
 
 export const WATERMARK_SIZES = IMAGE_SIZES

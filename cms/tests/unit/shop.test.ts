@@ -2,7 +2,13 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { isOffered, offerKey, parseCartItems } from '../../src/services/shop/catalog'
+import {
+  copiesLeft,
+  isOffered,
+  offerKey,
+  offersOf,
+  parseCartItems,
+} from '../../src/domain/shop/offers'
 import { formatOrderNumber } from '../../src/services/shop/checkout'
 import { countryName, isCountryCode, isEuCountry } from '../../src/domain/shop/countries'
 import {
@@ -94,5 +100,64 @@ describe('money and shipping', () => {
 
   it('formats order numbers with the year', () => {
     assert.equal(formatOrderNumber(12, '2026-03-01T10:00:00Z'), 'TJ-2026-00012')
+  })
+})
+
+describe('offersOf', () => {
+  const photo = { id: 5, mimeType: 'image/png', alt: 'Alt', sizes: { thumb: { url: '/t.webp' } } }
+  const exhibition = {
+    id: 1,
+    slug: 'show',
+    title: 'Show',
+    visibility: 'public',
+    artists: [{ name: 'Ana' }, { name: 'Ben' }],
+    gallery: [
+      {
+        file: photo,
+        name: 'Wall',
+        prints: [
+          {
+            id: 'p1',
+            label: 'A3',
+            pricing: 'fixed',
+            price: 120,
+            copies: 2.7,
+            width: 30,
+            height: 40,
+          },
+          { id: 'p2', label: 'Large', pricing: 'request' },
+          { id: 'p3', label: 'Hidden', pricing: 'none' },
+        ],
+      },
+      { file: { id: 6, mimeType: 'video/mp4' }, prints: [{ id: 'p4', pricing: 'request' }] },
+    ],
+  } as never
+
+  it('lists the offered prints of photos with their details', () => {
+    const offers = offersOf(exhibition, 'https://a.at')
+
+    assert.deepEqual(
+      offers.map((offer) => [offer.key, offer.price, offer.copies, offer.size, offer.artistName]),
+      [
+        ['show/5/p1', 120, 2, '30 × 40 cm', 'Ana, Ben'],
+        ['show/5/p2', null, null, '', 'Ana, Ben'],
+      ],
+    )
+    assert.equal(offers[0].thumbUrl, 'https://a.at/t.webp')
+  })
+
+  it('offers nothing of a locked exhibition, except in the preview', () => {
+    const locked = { ...(exhibition as object), visibility: 'locked' } as never
+
+    assert.deepEqual(offersOf(locked, ''), [])
+    assert.equal(offersOf(locked, '', { preview: true }).length, 2)
+  })
+
+  it('counts the copies left', () => {
+    const taken = new Map([['p1', 2]])
+
+    assert.equal(copiesLeft({ copies: 3, printId: 'p1' }, taken), 1)
+    assert.equal(copiesLeft({ copies: 1, printId: 'p1' }, taken), 0)
+    assert.equal(copiesLeft({ copies: null, printId: 'p1' }, taken), null)
   })
 })

@@ -5,7 +5,6 @@
 import type { Payload, Where } from 'payload'
 
 import { HOLDING_STATUSES } from '../../domain/shop/order-status'
-import type { Offer } from './catalog'
 
 function holdingNow(): Where {
   return {
@@ -51,14 +50,6 @@ export async function countTaken(
   }
 
   return taken
-}
-
-// null = no limit
-export function copiesLeft(
-  offer: Pick<Offer, 'copies' | 'printId'>,
-  taken: Map<string, number>,
-): number | null {
-  return offer.copies === null ? null : Math.max(0, offer.copies - (taken.get(offer.printId) ?? 0))
 }
 
 // Checkouts run one after another: counting the stock and creating the order that holds the

@@ -5,7 +5,7 @@
 import { getPayloadClient } from '@/backend/payload-client'
 import { clientAddress } from '@/web/client-address'
 import { errorJson, json } from '@/shared/http'
-import { parseCartItems } from '@/services/shop/catalog'
+import { parseCartItems } from '@/domain/shop/offers'
 import { createCheckout } from '@/services/shop/checkout'
 import { isCountryCode } from '@/domain/shop/countries'
 import { holdKeyFor } from '@/services/shop/hold'

@@ -3,7 +3,7 @@
 // Reserves nothing; the checkout calculates everything again.
 import { getPayloadClient } from '@/backend/payload-client'
 import { errorJson, json } from '@/shared/http'
-import { parseCartItems } from '@/services/shop/catalog'
+import { parseCartItems } from '@/domain/shop/offers'
 import { quoteCart } from '@/services/shop/checkout'
 import { isCountryCode } from '@/domain/shop/countries'
 import { shopPost } from '@/web/shop-post'

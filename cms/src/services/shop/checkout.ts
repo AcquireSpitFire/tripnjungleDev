@@ -10,7 +10,8 @@ import type { Payload } from 'payload'
 
 import type { Order } from '../../payload-types'
 import { SITE_NAME } from '../../shared/site-identity'
-import { findOffers, offerKey, type CartItemInput, type Offer } from './catalog'
+import { offerKey, type CartItemInput, type Offer } from '../../domain/shop/offers'
+import { findOffers } from './catalog'
 import { countryName, isEuCountry } from '../../domain/shop/countries'
 import {
   CURRENCY,
@@ -24,7 +25,8 @@ import {
   type ShopSettings,
 } from './settings'
 import { MAX_OPEN_CHECKOUTS, releaseValue } from './hold'
-import { copiesLeft, countTaken, withStockLock } from './stock'
+import { copiesLeft } from '../../domain/shop/offers'
+import { countTaken, withStockLock } from './stock'
 
 // Stripe allows 30 minutes at least. The copies are held a little longer than the payment page
 // is open, so a payment in the last second never meets a copy that was sold again.
