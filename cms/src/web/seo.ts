@@ -33,24 +33,28 @@ export function hasUpcomingDate(exhibition: Exhibition): boolean {
   return new Date(exhibition.date) >= today
 }
 
+// "2026-12-24T22:00+01:00" with a time (offset of Central European time – Austria, Germany – on
+// that day), otherwise just the day
+function startOf(day: string | undefined, time: string | null | undefined): string | undefined {
+  if (!day) {
+    return undefined
+  }
+
+  const clock = time?.padStart(5, '0')
+
+  return clock ? `${day}T${clock}${centralEuropeanOffset(day, clock)}` : day
+}
+
 // JSON-LD "Event" for an upcoming exhibition
 export function eventJsonLd(exhibition: Exhibition, base: string) {
   const poster = asMedia(exhibition.posters?.[0])
   const image = absolute(base, imageUrl(poster))
-  const day = exhibition.date?.slice(0, 10)
-  const time = exhibition.time?.padStart(5, '0')
-  // With a time, the offset of Central European time (Austria, Germany) on that day
-  const startDate = day
-    ? time
-      ? `${day}T${time}${centralEuropeanOffset(day, time)}`
-      : day
-    : undefined
 
   return {
     '@type': 'ExhibitionEvent',
     name: exhibition.title,
     description: exhibition.description || undefined,
-    startDate,
+    startDate: startOf(exhibition.date?.slice(0, 10), exhibition.time),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: exhibition.location
@@ -60,17 +64,6 @@ export function eventJsonLd(exhibition: Exhibition, base: string) {
     url: `${base}/exhibition/${encodeURIComponent(exhibition.slug)}`,
     organizer: { '@type': 'Organization', name: SITE_NAME, url: base },
   }
-}
-
-// "2026-12-24T22:00+01:00" with a time, otherwise just the day
-function startOf(day: string | undefined, time: string | null | undefined): string | undefined {
-  if (!day) {
-    return undefined
-  }
-
-  const clock = time?.padStart(5, '0')
-
-  return clock ? `${day}T${clock}${centralEuropeanOffset(day, clock)}` : day
 }
 
 // JSON-LD of an event: parties as "MusicEvent", openings as "ExhibitionEvent", the rest "Event"
