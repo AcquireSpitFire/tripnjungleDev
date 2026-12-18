@@ -4,6 +4,41 @@ What changed in each release and what to do when updating a running site. Before
 **download a backup of `tripnjungle.db` and `media/`** from the volume (see README → Hosting). Railway
 runs the database migrations automatically when the new version starts (`npm start`).
 
+## Unreleased – code structure (Clean Code / SOLID)
+
+The code was reorganised so that it is easier to follow and to extend; **visitors and the admin see
+the same site**. Every step was checked against snapshots of all pages, JSON answers and e-mails;
+the browser phases (08, 09) also in a browser (the page after its scripts ran, and the computed
+styles at desktop and phone width).
+Each phase is one branch `claude/refactor-NN-<topic>`, merged with a merge commit, one commit per
+change – `git log --first-parent` shows the phases, the merged branch the steps.
+
+| Phase | What changed |
+| --- | --- |
+| 00 Safety net | unit tests (`tests/unit/`), page snapshots (`npm run test:pages`) |
+| 01 Shared helpers | one helper instead of copies (server address, JSON answers, slugs, text, media) |
+| 02 Layers | `src/` split into `shared/`, `domain/`, `services/`, `backend/`, `web/`, `app/`; a unit test keeps the import rules |
+| 03 Rules in `domain/` | prices and quotes of the shop, events, exhibitions, coming up, watermark as pure functions |
+| 04 Extension points | media lock, sitemap, “Coming up” and music services are lists of entries (ARCHITECTURE.md → Extension points) |
+| 05 Sections | a section's routes, sitemap and start page entries follow `SECTIONS` |
+| 06 View layer | ``html`…` `` escapes by itself; pages built in `src/web/pages/`, routes only wire |
+| 07 Shop | payment behind `PaymentProvider` (Stripe is one adapter), one handler per payment event, e-mails built apart from sending |
+| 08 Browser | ES modules with one entry module per page (`public/js/pages/`), values from the server (`config.js`), styles per area (`public/css/`) |
+| 09 Own API | the pages load from `/api/public/` in their own page format instead of Payload's REST documents |
+
+### What is different on a running site
+
+- CSS and JS are linked as `/css/v-<deploy>/…` and `/js/v-<deploy>/…` (was `?v=<deploy>`); the old
+  addresses without a version still work.
+- The pages load their data from `/api/public/exhibitions`, `/api/public/exhibitions/<slug>` and
+  `/api/public/events`. Payload's REST API (`/api/exhibitions`, `/api/events`) is unchanged for
+  anyone who uses it, but `robots.txt` now opens `/api/public/` for search engines instead.
+- An unknown exhibition is a 404 of the data API (before an empty list); the page shows the same.
+
+### Updating
+
+Nothing to do: no new settings, no database migration.
+
 ## Release 4.2 – the hub: sections, events, radio
 
 ### Start page and sections
