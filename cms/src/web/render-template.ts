@@ -1,11 +1,11 @@
 // Fill the HTML templates from src/web/templates with meta data.
-//   {{key}}    → HTML-escaped
+//   {{key}}    → HTML-escaped (SafeHtml from html`…` is already escaped and goes in as it is)
 //   {{{key}}}  → raw (only for HTML the server built itself, never for text from a visitor)
 //   {{> name}} → the shared piece src/web/templates/partials/<name>.html (head, footer, scripts)
 import fs from 'fs'
 import path from 'path'
 
-import { escapeHtml } from '../shared/html'
+import { escapeHtml, SafeHtml } from '../shared/html'
 import { PLAYER_HOSTS } from '../domain/music-links'
 import { SITE_NAME, serverUrl } from '../shared/site-identity'
 
@@ -34,7 +34,7 @@ function readTemplate(name: string): string {
 }
 
 // Values of the shared head (partials/head.html) a page does not have to set itself
-const DEFAULT_VALUES: Record<string, string> = {
+const DEFAULT_VALUES: TemplateValues = {
   siteName: SITE_NAME,
   ogType: 'website',
   twitterCard: 'summary_large_image',
@@ -45,7 +45,13 @@ const DEFAULT_VALUES: Record<string, string> = {
 // next.config.ts) and fetches the new ones right after a deploy because of the new URL.
 const assetVersion = (process.env.RAILWAY_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 12)
 
-export function renderTemplate(name: string, pageValues: Record<string, string>): string {
+function templateValue(value: string | SafeHtml | undefined): string {
+  return value instanceof SafeHtml ? value.toString() : escapeHtml(value ?? '')
+}
+
+export type TemplateValues = Record<string, string | SafeHtml>
+
+export function renderTemplate(name: string, pageValues: TemplateValues): string {
   const values = { ...DEFAULT_VALUES, ...pageValues }
 
   // One single pass: inserted values are never scanned again, so "{{key}}" typed into a
@@ -57,7 +63,7 @@ export function renderTemplate(name: string, pageValues: Record<string, string>)
     .replace(
       /\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g,
       (_, rawKey: string | undefined, key: string | undefined) =>
-        rawKey !== undefined ? (values[rawKey] ?? '') : escapeHtml(values[key ?? ''] ?? ''),
+        rawKey !== undefined ? String(values[rawKey] ?? '') : templateValue(values[key ?? '']),
     )
 }
 
