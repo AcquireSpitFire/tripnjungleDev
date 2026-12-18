@@ -194,6 +194,15 @@ The pages link them as `/js/v-<deploy>/…`, so the relative imports always load
 deploy. `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one
 only runs for its `<body data-page>`.
 
+## Styles
+
+`public/css/` holds one file per area (`base.css`, `home.css`, `slideshow.css`, `exhibition.css`,
+`intro.css`, `lists.css`, `phone.css`, `consent.css`, `legal.css`, `pages.css`, `shop.css`,
+`radio.css`). Every page links all of them in this order (`src/web/templates/partials/head.html`);
+a later file may override an earlier one, so a new file goes where its rules belong in that order
+and into the list at the top of `base.css`. `phone.css` holds what differs on narrow screens for
+the files before it.
+
 ## Layers
 
 `src/` is split into layers. Each one has one job and may only use the layers below it, so the
@@ -286,7 +295,7 @@ cms/
 
 | I want to … | Look at |
 | --- | --- |
-| change a page's text or layout | `src/web/templates/<page>.html`, `public/css/style.css` |
+| change a page's text or layout | `src/web/templates/<page>.html`, `public/css/<area>.css` (list in `public/css/base.css`) |
 | change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/domain/coming-up.ts` (`PRIORITY`, `chooseAnnouncements`), `src/services/coming-up.ts` (sources), `src/web/hub.ts` (HTML), `src/app/route.ts`, `src/web/templates/index.html` |
 | change header/footer on all pages | `src/web/templates/partials/` |
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |

@@ -28,7 +28,18 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/v-VERSION/style.css">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
 	<link rel="preload" as="image" href="http://localhost:3000/media-wm/5-7283878fe73e-medium.webp" fetchpriority="high" imagesrcset="http://localhost:3000/media-wm/5-7283878fe73e-thumb.webp 40w, http://localhost:3000/media-wm/5-7283878fe73e-medium.webp 40w, http://localhost:3000/media-wm/5-7283878fe73e-large.webp 40w" imagesizes="(max-width: 600px) 100vw, min(1200px, 90vw)">
 	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageGallery","name":"Open show","description":"A public exhibition with three photos.","url":"http://localhost:3000/exhibition/open-show","image":["http://localhost:3000/media-wm/5-7283878fe73e-large.webp","http://localhost:3000/api/media/file/test-6-40x30.webp","http://localhost:3000/api/media/file/test-7-40x30.webp"],"about":"Red & more","creator":[{"@type":"Person","name":"Ana","url":"http://localhost:3000/artist/ana"},{"@type":"Person","name":"Ben","url":"http://localhost:3000/artist/ben"}],"isPartOf":{"@type":"WebSite","name":"Tripnjungle","url":"http://localhost:3000"}}]}</script>
 </head>

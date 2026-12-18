@@ -28,7 +28,18 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/v-VERSION/style.css">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
 	
 	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"http://localhost:3000/#website","name":"Tripnjungle","url":"http://localhost:3000/","description":"Photos from trips & nights out.","inLanguage":"en"},{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"Tripnjungle","url":"http://localhost:3000/","logo":"http://localhost:3000/favicon.svg"}]}</script>
 </head>

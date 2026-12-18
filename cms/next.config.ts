@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       { source: '/index.html', destination: '/', permanent: true },
     ]
   },
-  // /css/v-<deploy>/style.css and /js/v-<deploy>/data.js are the files in public/css and public/js
+  // /css/v-<deploy>/base.css and /js/v-<deploy>/data.js are the files in public/css and public/js
   // (the version only makes the address new with every deploy, src/web/render-template.ts)
   async rewrites() {
     return [{ source: '/:path(css|js)/v-:version/:file*', destination: '/:path/:file*' }]

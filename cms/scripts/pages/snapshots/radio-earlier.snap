@@ -28,7 +28,18 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/v-VERSION/style.css">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
 	
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicRecording","name":"Earlier song","byArtist":{"@type":"MusicGroup","name":"Artist"},"url":"http://localhost:3000/radio/2019-12","sameAs":["https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC","https://soundcloud.com/artist/track"],"publisher":{"@type":"Organization","name":"Tripnjungle","url":"http://localhost:3000"}}</script>
 </head>
