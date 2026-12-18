@@ -24,10 +24,11 @@ export function contentIsOpen(doc: VisibilitySettings | null | undefined): boole
 }
 
 // The exhibition a request asks for by its ID (slug), if any:
-//   - REST: /api/exhibitions?where[slug][equals]=<slug> (public/js/data.js, loadExhibition)
-//   - Local API of the server pages: context { tjSlug: <slug> }
+//   - Local API: context { tjSlug: <slug> } (findPublicExhibitions: the server pages and
+//     /api/public/exhibitions/<slug>, which public/js/data.js loadExhibition calls)
+//   - Payload's REST API: /api/exhibitions?where[slug][equals]=<slug>
 // "Locked with link" exhibitions only show their content to such requests, never in lists
-// (otherwise /api/exhibitions would hand out every "secret" gallery).
+// (otherwise a list would hand out every "secret" gallery).
 type SlugRequest = {
   context?: Record<string, unknown>
   query?: Record<string, unknown>

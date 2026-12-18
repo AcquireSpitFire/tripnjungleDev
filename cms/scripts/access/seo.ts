@@ -16,7 +16,7 @@ export async function checkSeo(t: Context): Promise<void> {
 
   check(
     'robots.txt lets search engines load the exhibition data and the images',
-    robotsText.includes('Allow: /api/exhibitions') &&
+    robotsText.includes('Allow: /api/public/') &&
       robotsText.includes('Allow: /api/media/file/') &&
       robotsText.includes('Disallow: /api'),
     robotsText,

@@ -1,7 +1,7 @@
 // The generated web sizes of an uploaded image (src/backend/collections/Media.ts): which one to use and the
 // srcset of all of them. One place for the size names and the fallbacks, so the pages, the preview
-// images and the watermark never pick differently. The browser has the same list in
-// public/js/data.js (SIZE_ORDER).
+// images and the watermark never pick differently. The browser gets the sizes in this order from
+// /api/public/ (src/web/public-api.ts) and has the same list in public/js/data.js (SIZE_ORDER).
 import type { Media } from '../payload-types'
 
 // From small to large

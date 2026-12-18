@@ -326,7 +326,7 @@ quantity, address), so a print lab API can be added as a step after “paid” w
 - **Caching**: media files are only cached by the browser (`private`, one week), never by shared
   caches, because what may be delivered depends on the login. Pages are cached publicly and never
   contain anything account-specific.
-- **“Locked with link”**: lists (`/api/exhibitions`) show such exhibitions like locked ones (poster and
+- **“Locked with link”**: lists (`/api/public/exhibitions`, `/api/exhibitions`) show such exhibitions like locked ones (poster and
   details); the content only comes with a lookup of exactly that ID. The ID is part of those public
   lists, so the address is **not a secret**: use it only for previews that anybody may see.
 - **API limits**: visitors, artists and editors get at most 100 results per request; `depth` is at most 2.
