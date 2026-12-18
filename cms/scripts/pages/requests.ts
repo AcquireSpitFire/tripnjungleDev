@@ -85,6 +85,9 @@ function visitorApi(name: string, find: (t: Context) => Promise<unknown>): PageR
 }
 
 const exhibition = () => import('../../src/app/exhibition/[slug]/route')
+const publicExhibitions = () => import('../../src/app/api/public/exhibitions/route')
+const publicExhibition = () => import('../../src/app/api/public/exhibitions/[slug]/route')
+const publicEvents = () => import('../../src/app/api/public/events/route')
 const photo = () => import('../../src/app/exhibition/[slug]/photo/[photo]/route')
 const artist = () => import('../../src/app/artist/[slug]/route')
 const radioMonth = () => import('../../src/app/radio/[month]/route')
@@ -188,6 +191,19 @@ export const PAGE_REQUESTS: PageRequest[] = [
     { name: 'Buyer <b>', orderNumber: 'TJ-2026-99999', email: 'buyer@test.local' },
     () => import('../../src/app/withdrawal/route'),
   ),
+  // The data of the pages (src/app/api/public/, read by public/js/data.js)
+  page('api-public-exhibitions', '/api/public/exhibitions', publicExhibitions),
+  ...['open-show', 'link-show', 'locked-show', 'planning-show', 'NOPE!'].map((slug) =>
+    withParams(
+      'api-public-exhibition-' + slug.replace(/\W/g, '').toLowerCase(),
+      '/api/public/exhibitions/' + slug,
+      () => ({ slug }),
+      publicExhibition,
+    ),
+  ),
+  page('api-public-events', '/api/public/events', publicEvents),
+  page('api-public-events-from-2000', '/api/public/events?from=2000-01-01', publicEvents),
+  // What the Payload REST API gives an anonymous visitor (open to anyone, but no page uses it)
   visitorApi('api-exhibitions', (t) =>
     t.payload.find({
       collection: 'exhibitions',

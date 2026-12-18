@@ -1,0 +1,51 @@
+status: 200
+content-type: application/json; charset=utf-8
+cache-control: no-cache
+
+{
+  "exhibition": {
+    "id": "locked-show",
+    "title": "Locked show",
+    "theme": "",
+    "description": "",
+    "date": "TIMESTAMP",
+    "time": "",
+    "location": "",
+    "locked": true,
+    "visibility": "locked",
+    "release": "scheduled",
+    "video": "",
+    "posters": [
+      {
+        "id": "4",
+        "type": "image",
+        "src": "http://localhost:3000/api/media/file/test-4.png",
+        "alt": "Poster: Locked show",
+        "name": "",
+        "width": 40,
+        "height": 30,
+        "sizes": {
+          "thumb": {
+            "url": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "medium": {
+            "url": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "large": {
+            "url": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+            "width": 40,
+            "height": 30
+          }
+        },
+        "artist": null
+      }
+    ],
+    "cover": null,
+    "gallery": [],
+    "artists": []
+  }
+}

@@ -65,6 +65,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
+        // The data of the pages in page format (src/app/api/public/): open, but no search result
+        source: '/api/public/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         // Watermarked copies of photos for sale (src/app/media-wm/[file]/route.ts): same sandbox
         source: '/media-wm/:path*',
         headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'" }],
