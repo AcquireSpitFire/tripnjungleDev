@@ -3,7 +3,7 @@
 // twitterCard have defaults (src/web/render-template.ts).
 import type { Media } from '../payload-types'
 import { escapeHtml, jsonForScript } from '../shared/html'
-import { htmlResponse, renderTemplate } from './render-template'
+import { htmlResponse, renderTemplate, type TemplateValues } from './render-template'
 import { firstSize } from '../domain/media-sizes'
 import { absolute, isImage } from '../domain/media-url'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '../shared/site-identity'
@@ -69,7 +69,7 @@ export function jsonLdScript(data: unknown): string {
 // A "not found" answer in the template of the page that was asked for (so the menu and the look
 // stay): noindex, never cached, the default preview image. "values" sets title, heading,
 // canonical and whatever else the template shows.
-export function notFoundPage(template: string, values: Record<string, string>): Response {
+export function notFoundPage(template: string, values: TemplateValues): Response {
   return htmlResponse(
     renderTemplate(template, { ...ogImageValues(), robots: 'noindex', ...values }),
     {

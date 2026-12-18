@@ -7,61 +7,49 @@
 //   - one tile per shown section (Site settings → Sections: order, teaser text and image)
 // Everything is loaded the way an anonymous visitor sees it. Poster links with an intro video
 // carry data-intro for public/js/intro.js, the only script of the page.
-import type { Payload } from 'payload'
-
 import type { Media } from '../payload-types'
 import { SONG_KIND, type ComingUpItem } from '../domain/coming-up'
 import { isImage } from '../domain/media-url'
-import { visibleSections } from '../domain/sections'
-import type { SiteSettings } from '../services/site-settings'
-import { escapeHtml } from '../shared/html'
+import type { VisibleSection } from '../domain/sections'
+import { html, type SafeHtml } from '../shared/html'
 import { imageHtml } from './image-html'
 
 // How many items "Coming up" shows (the rest: /events)
 const MAX_COMING_UP = 6
 
-// Opening tag of a poster: a link (with data-intro for an intro video) or a plain block
-function posterOpen(item: ComingUpItem): { open: string; close: string } {
+// A poster's link (with data-intro for an intro video) or a plain block around its content
+function posterLink(item: ComingUpItem, content: SafeHtml): SafeHtml {
   if (!item.href) {
-    return { open: '<div class="poster_locked">', close: '</div>' }
+    return html`<div class="poster_locked">${content}</div>`
   }
 
-  const attributes = [
-    `href="${escapeHtml(item.href)}"`,
-    item.external ? 'rel="noopener"' : '',
-    item.introId ? `data-id="${escapeHtml(item.introId)}" data-intro="true"` : '',
-  ].filter(Boolean)
+  const rel = item.external && html` rel="noopener"`
+  const intro = item.introId && html` data-id="${item.introId}" data-intro="true"`
 
-  return { open: `<a ${attributes.join(' ')}>`, close: '</a>' }
+  return html`<a href="${item.href}"${rel}${intro}>${content}</a>`
 }
 
-function posterBlockHtml(item: ComingUpItem & { poster: Media }): string {
-  const { open, close } = posterOpen(item)
+function posterBlockHtml(item: ComingUpItem & { poster: Media }): SafeHtml {
+  const image = imageHtml(item.poster, {
+    size: 'large',
+    sizes: '(max-width: 600px) 100vw, min(100vw, 70vh)',
+    alt: item.poster.alt || `Poster: ${item.title}`,
+    priority: true,
+  })
 
-  return (
-    '<div id="front_poster" class="poster">' +
-    open +
-    imageHtml(item.poster, {
-      size: 'large',
-      sizes: '(max-width: 600px) 100vw, min(100vw, 70vh)',
-      alt: item.poster.alt || `Poster: ${item.title}`,
-      priority: true,
-    }) +
-    close +
-    '</div>'
-  )
+  return html`<div id="front_poster" class="poster">${posterLink(item, image)}</div>`
 }
 
 // The large poster at the top: the first item that has one
 export function frontPosterHtml(items: ComingUpItem[]): {
-  html: string
+  html: SafeHtml | null
   item: ComingUpItem | null
 } {
   const item = items.find((candidate) => candidate.poster) || null
 
   return item?.poster
     ? { html: posterBlockHtml(item as ComingUpItem & { poster: Media }), item }
-    : { html: '', item: null }
+    : { html: null, item: null }
 }
 
 // Where the radio block goes: "top" = first thing on the page (its image loads with priority),
@@ -77,20 +65,20 @@ export type RadioPlace = { top: boolean; quiet: boolean }
 // (left out of "Coming up").
 export function topOfPageHtml(
   items: ComingUpItem[],
-  radioBlock: ((place: RadioPlace) => string) | null,
-): { html: string; item: ComingUpItem | null } {
+  radioBlock: ((place: RadioPlace) => SafeHtml | null) | null,
+): { html: SafeHtml | null; item: ComingUpItem | null } {
   const fixed = items.filter((item) => item.date !== null && item.kind !== SONG_KIND)
 
   if (!fixed.length) {
-    const radio = radioBlock?.({ top: true, quiet: true }) || ''
+    const radio = radioBlock?.({ top: true, quiet: true }) || null
 
     return radio ? { html: radio, item: null } : frontPosterHtml(items)
   }
 
   const front = frontPosterHtml(fixed)
-  const radio = radioBlock?.({ top: !front.item, quiet: false }) || ''
+  const radio = radioBlock?.({ top: !front.item, quiet: false }) || null
 
-  return radio ? { html: front.html + radio, item: front.item } : frontPosterHtml(items)
+  return radio ? { html: html`${front.html}${radio}`, item: front.item } : frontPosterHtml(items)
 }
 
 // "Coming up" below the top: the other items (with or without poster), at most
@@ -99,15 +87,14 @@ export function comingUpHtml(
   items: ComingUpItem[],
   skip: ComingUpItem | null,
   eventsShown: boolean,
-): string {
+): SafeHtml | null {
   const shown = items.filter((item) => item !== skip).slice(0, MAX_COMING_UP)
 
   if (!shown.length) {
-    return ''
+    return null
   }
 
   const entries = shown.map((item) => {
-    const { open, close } = posterOpen(item)
     const caption = [item.kind, item.title, item.dateLabel].filter(Boolean).join(' · ')
     const image = item.poster
       ? imageHtml(item.poster, {
@@ -116,42 +103,21 @@ export function comingUpHtml(
           alt: item.poster.alt || `Poster: ${item.title}`,
           lazy: true,
         })
-      : `<span class="upcoming_placeholder">${escapeHtml(item.title)}</span>`
+      : html`<span class="upcoming_placeholder">${item.title}</span>`
 
-    return `${open}${image}<p class="upcoming_caption">${escapeHtml(caption)}</p>${close}`
+    return posterLink(item, html`${image}<p class="upcoming_caption">${caption}</p>`)
   })
+  const all = eventsShown && html`<p class="coming_up_all"><a href="/events">All events ›</a></p>`
 
-  return (
-    '<section class="coming_up" aria-labelledby="coming_up_title">' +
-    '<h2 class="section_title" id="coming_up_title">Coming up</h2>' +
-    `<div class="upcoming">${entries.join('')}</div>` +
-    (eventsShown ? '<p class="coming_up_all"><a href="/events">All events ›</a></p>' : '') +
-    '</section>'
-  )
+  return html`<section class="coming_up" aria-labelledby="coming_up_title"><h2 class="section_title" id="coming_up_title">Coming up</h2><div class="upcoming">${entries}</div>${all}</section>`
 }
 
 // One tile per shown section, in the order of Site settings → Sections – except sections without
-// a tile (About). The teaser images are loaded as a visitor: only public ones are shown (they are
-// public while their section is).
-export async function sectionTilesHtml(payload: Payload, settings: SiteSettings): Promise<string> {
-  const sections = visibleSections(settings).filter((section) => section.tile !== false)
-  const imageIds = sections
-    .map((section) => section.teaserImageId)
-    .filter((id): id is number | string => id !== null)
-  const { docs: images } = imageIds.length
-    ? await payload.find({
-        collection: 'media',
-        where: { id: { in: imageIds } },
-        depth: 0,
-        limit: imageIds.length,
-        overrideAccess: false,
-      })
-    : { docs: [] as Media[] }
-  const imageById = new Map(images.map((image) => [String(image.id), image]))
-
+// a tile (About). The teaser images come from findTeaserImages (src/services/sections.ts).
+export function sectionTilesHtml(sections: VisibleSection[], images: Map<string, Media>): SafeHtml {
   const tiles = sections.map((section) => {
     const image =
-      section.teaserImageId === null ? null : imageById.get(String(section.teaserImageId)) || null
+      section.teaserImageId === null ? null : images.get(String(section.teaserImageId)) || null
     const visual = isImage(image)
       ? imageHtml(image, {
           size: 'medium',
@@ -159,21 +125,11 @@ export async function sectionTilesHtml(payload: Payload, settings: SiteSettings)
           alt: '',
           lazy: true,
         })
-      : '<span class="tile_placeholder" aria-hidden="true"></span>'
+      : html`<span class="tile_placeholder" aria-hidden="true"></span>`
+    const text = section.teaserText && html`<p class="tile_text">${section.teaserText}</p>`
 
-    return (
-      `<a class="tile" href="${escapeHtml(section.path)}">` +
-      visual +
-      `<h3 class="tile_title">${escapeHtml(section.label)}</h3>` +
-      (section.teaserText ? `<p class="tile_text">${escapeHtml(section.teaserText)}</p>` : '') +
-      '</a>'
-    )
+    return html`<a class="tile" href="${section.path}">${visual}<h3 class="tile_title">${section.label}</h3>${text}</a>`
   })
 
-  return (
-    '<section class="sections" aria-labelledby="sections_title">' +
-    '<h2 class="section_title" id="sections_title">Explore</h2>' +
-    `<div class="tile_grid">${tiles.join('')}</div>` +
-    '</section>'
-  )
+  return html`<section class="sections" aria-labelledby="sections_title"><h2 class="section_title" id="sections_title">Explore</h2><div class="tile_grid">${tiles}</div></section>`
 }
