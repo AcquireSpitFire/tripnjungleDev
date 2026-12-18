@@ -4,7 +4,7 @@
 import type { Media } from '../payload-types'
 import { escapeHtml, jsonForScript } from './render-template'
 import { firstSize } from './media-sizes'
-import { absolute, isImage } from './seo'
+import { absolute, isImage } from './media-url'
 import { SITE_NAME, serverUrl } from './site-identity'
 
 // public/og-default.jpg

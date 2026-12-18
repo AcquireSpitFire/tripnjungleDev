@@ -3,7 +3,8 @@
 // songs of the month while the radio is shown.
 import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml } from '@/lib/render-template'
-import { absolute, asMedia, findAllPublicExhibitions, imageUrl } from '@/lib/seo'
+import { absolute, asMedia, imageUrl } from '@/lib/media-url'
+import { findAllPublicExhibitions } from '@/lib/public-exhibitions'
 import { findPublishedPicks, pickPath } from '@/lib/radio'
 import { isSectionShown, visibleSections } from '@/lib/sections'
 import { serverUrl } from '@/lib/site-identity'

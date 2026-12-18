@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 
 import { isPlaylistLink, parseMusicLink, validateMusicLink } from '../../src/lib/music-links'
 import { firstSize, sizeAndLarger, srcsetCandidates, srcsetValue } from '../../src/lib/media-sizes'
-import { absolute, imageUrl } from '../../src/lib/seo'
+import { absolute, imageUrl } from '../../src/lib/media-url'
 import { getYouTubeId } from '../../src/lib/youtube'
 import type { Media } from '../../src/payload-types'
 

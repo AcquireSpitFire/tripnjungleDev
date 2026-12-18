@@ -10,14 +10,9 @@ import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
-import {
-  absolute,
-  artistsJsonLd,
-  asMedia,
-  findPublicExhibitions,
-  imageUrl,
-  isImage,
-} from '@/lib/seo'
+import { absolute, asMedia, imageUrl, isImage } from '@/lib/media-url'
+import { findPublicExhibitions } from '@/lib/public-exhibitions'
+import { artistsJsonLd } from '@/lib/seo'
 import { offersOf } from '@/lib/shop/catalog'
 import { getShopSettings } from '@/lib/shop/settings'
 import { copiesLeft, countTaken } from '@/lib/shop/stock'

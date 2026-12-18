@@ -11,16 +11,9 @@ import { sectionValues } from '@/lib/sections'
 import { coverMedia } from '@/lib/cover'
 import { srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
-import {
-  artistsJsonLd,
-  asMedia,
-  eventJsonLd,
-  findPublicExhibitions,
-  hasUpcomingDate,
-  imageUrl,
-  absolute,
-  isImage,
-} from '@/lib/seo'
+import { asMedia, imageUrl, absolute, isImage } from '@/lib/media-url'
+import { findPublicExhibitions } from '@/lib/public-exhibitions'
+import { artistsJsonLd, eventJsonLd, hasUpcomingDate } from '@/lib/seo'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/lib/site-identity'
 import { isSlug } from '@/lib/slug'
 import type { Exhibition, Media } from '@/payload-types'

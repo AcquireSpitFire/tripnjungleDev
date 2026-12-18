@@ -4,7 +4,8 @@
 import type { Payload } from 'payload'
 
 import type { Event } from '../payload-types'
-import { absolute, asMedia, centralEuropeanOffset, imageUrl } from './seo'
+import { absolute, asMedia, imageUrl } from './media-url'
+import { centralEuropeanOffset } from './seo'
 import { SITE_NAME } from './site-identity'
 
 // The day as "YYYY-MM-DD" in Vienna (events are planned in local time)

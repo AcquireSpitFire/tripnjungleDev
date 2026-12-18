@@ -34,7 +34,7 @@ type SlugRequest = {
   searchParams?: URLSearchParams
 }
 
-// Context key with which findPublicExhibitions (src/lib/seo.ts) passes the slug it looks up
+// Context key with which findPublicExhibitions (src/lib/public-exhibitions.ts) passes the slug it looks up
 export const SLUG_CONTEXT_KEY = 'tjSlug'
 
 export function requestedSlug(req: SlugRequest | null | undefined): string | null {
