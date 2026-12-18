@@ -12,7 +12,8 @@ import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/web/p
 import { absolute, asMedia, imageUrl } from '@/domain/media-url'
 import { findPublicExhibitions } from '@/services/public-exhibitions'
 import { SITE_NAME, serverUrl } from '@/shared/site-identity'
-import { getSiteSettings, htmlMailLink, htmlParagraphs, mailtoHref } from '@/web/site-settings'
+import { getSiteSettings } from '@/services/site-settings'
+import { htmlMailLink, htmlParagraphs, mailtoHref } from '@/web/site-settings'
 import { isSlug } from '@/shared/slug'
 import type { Artist, Media } from '@/payload-types'
 

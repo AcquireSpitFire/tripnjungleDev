@@ -8,6 +8,7 @@ import type { Site } from '../../payload-types'
 import { operatorAddressLines } from '../../shared/text'
 import { isCountryCode, isEuCountry } from '../../domain/shop/countries'
 import type { ShippingZone, ShopSettings } from '../../domain/shop/pricing'
+import { getSiteSettings } from '../site-settings'
 
 function isStripeConfigured(): boolean {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET)
@@ -94,7 +95,7 @@ export function toShopSettings(site: Site): ShopSettings {
 }
 
 export async function getShopSettings(payload: Payload): Promise<ShopSettings> {
-  return toShopSettings(await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true }))
+  return toShopSettings(await getSiteSettings(payload))
 }
 
 // AT or DE, from the country of the legal notice

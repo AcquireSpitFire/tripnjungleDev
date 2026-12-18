@@ -1,15 +1,7 @@
-// Load the site-wide settings (global "site") and prepare them for the templates
-import type { Payload } from 'payload'
-
-import type { Site } from '../payload-types'
+// Fields of the site-wide settings (global "site", loaded by src/services/site-settings.ts) as HTML
+// for the templates
 import { escapeHtml } from '../shared/html'
 import { splitParagraphs } from '../shared/text'
-
-export type SiteSettings = Site
-
-export async function getSiteSettings(payload: Payload): Promise<SiteSettings> {
-  return payload.findGlobal({ slug: 'site', depth: 0 })
-}
 
 // Textarea → <p>…</p> per paragraph (blank line), line break inside → <br>
 export function htmlParagraphs(text: string | null | undefined): string {

@@ -8,7 +8,7 @@ import { jsonLdScript, ogImageValues } from './page'
 import { navItemsHtml, sectionNotFound } from './section-pages'
 import { isSectionShown, type SectionKey } from '../domain/sections'
 import { SITE_DESCRIPTION, serverUrl } from '../shared/site-identity'
-import { getSiteSettings, type SiteSettings } from './site-settings'
+import { getSiteSettings, type SiteSettings } from '../services/site-settings'
 
 type StaticPage = {
   template: string

@@ -21,7 +21,7 @@ import { asMedia, isImage } from '../domain/media-url'
 import { findPublicExhibitions } from '../services/public-exhibitions'
 import { hasUpcomingDate } from '../domain/exhibitions'
 import { isSectionShown, visibleSections } from '../domain/sections'
-import type { SiteSettings } from './site-settings'
+import type { SiteSettings } from '../services/site-settings'
 import { getYouTubeId } from '../domain/youtube'
 
 // How many items "Coming up" shows (the rest: /events)

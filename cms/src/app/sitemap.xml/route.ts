@@ -10,6 +10,7 @@ import { pickPath } from '@/domain/song-months'
 import { isSectionShown, visibleSections } from '@/domain/sections'
 import { serverUrl } from '@/shared/site-identity'
 import { toId } from '@/domain/visibility'
+import { getSiteSettings } from '@/services/site-settings'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,7 +21,7 @@ export async function GET() {
   const base = serverUrl()
   const exhibitions = await findAllPublicExhibitions(payload)
 
-  const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
+  const site = await getSiteSettings(payload)
 
   const entries: Entry[] = [
     { loc: base + '/', priority: '1.0' },
