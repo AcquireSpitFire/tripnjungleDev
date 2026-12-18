@@ -9,10 +9,10 @@
 // "link" (access via the direct address). The data comes from sessionStorage (preloaded by
 // intro.js) or the API.
 
+import { SITE_NAME } from "../config.js";
 import { createYouTubeNotice, hasYouTubeConsent } from "../consent.js";
 import {
   PREVIEW,
-  SITE_NAME,
   canView,
   getExhibitionLink,
   getYouTubeId,

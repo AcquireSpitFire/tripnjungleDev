@@ -4,9 +4,8 @@
 // quantity }. Names, prices and copies left always come from the server (/shop/offers,
 // /shop/quote), so nothing in the browser can change a price.
 
+import { MAX_QUANTITY } from "./config.js";
 import { STORAGE_KEYS } from "./data.js";
-
-export const CART_MAX_QUANTITY = 10;
 
 export function readCart() {
   try {
@@ -48,7 +47,7 @@ function sameItem(a, b) {
 export function addToCart(entry, limit) {
   const items = readCart();
   const existing = items.find((item) => sameItem(item, entry));
-  const max = Math.min(CART_MAX_QUANTITY, limit ?? CART_MAX_QUANTITY);
+  const max = Math.min(MAX_QUANTITY, limit ?? MAX_QUANTITY);
 
   if ((existing?.quantity ?? 0) >= max) {
     return false;

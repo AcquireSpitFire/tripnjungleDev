@@ -25,7 +25,7 @@
 // the account sees what it may see in the admin (also "planning" and locked content). Nothing is
 // cached in preview.
 
-export const SITE_NAME = "Tripnjungle";
+import { EVENT_KINDS } from "./config.js";
 
 // Everything this site keeps in the visitor's browser (see the privacy policy, section 4)
 export const STORAGE_KEYS = {
@@ -341,17 +341,6 @@ export async function getExhibition(id) {
 }
 
 // ---------- Events (parties, openings, premieres, releases, drops) ----------
-
-// Same names as in the admin (src/backend/collections/Events.ts)
-const EVENT_KINDS = {
-  party: "Party",
-  opening: "Exhibition opening",
-  premiere: "Video premiere",
-  release: "Release",
-  drop: "Merch drop",
-  playlist: "Playlist release",
-  other: "",
-};
 
 // An event from the API → page format. "isEvent" tells it apart from an exhibition in mixed lists;
 // date, time, location and posters have the same shape as for exhibitions.

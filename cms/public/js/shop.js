@@ -1,7 +1,8 @@
 // Prints of the photos: "Prints from …" in the exhibition, the list on the photo page, the price
 // request form. Photos without offered prints ("No price") get no shop elements at all.
 
-import { CART_MAX_QUANTITY, addToCart, formatPrice, shopRequest } from "./cart-store.js";
+import { addToCart, formatPrice, shopRequest } from "./cart-store.js";
+import { MAX_QUANTITY } from "./config.js";
 import { PREVIEW } from "./data.js";
 import { createParagraph, setImageSources } from "./elements.js";
 
@@ -92,7 +93,7 @@ function createAddButton(offer, feedback, closed) {
     feedback.textContent = added
       ? "Added to the cart. "
       : offer.left === null
-        ? "At most " + CART_MAX_QUANTITY + " copies per order. "
+        ? "At most " + MAX_QUANTITY + " copies per order. "
         : "All copies left are in your cart. ";
     feedback.appendChild(link);
     feedback.hidden = false;

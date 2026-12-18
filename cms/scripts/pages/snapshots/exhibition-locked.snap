@@ -101,6 +101,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		<p class="viewer_counter" aria-live="polite"></p>
 	</div>
 
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"eventKinds":{"party":"Party","opening":"Exhibition opening","premiere":"Video premiere","release":"Release","drop":"Merch drop","playlist":"Playlist release","other":""},"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
 	<script type="module" src="/js/v-VERSION/site.js"></script>
 	<script type="module" src="/js/v-VERSION/pages/intro.js"></script>
 	<script type="module" src="/js/v-VERSION/pages/exhibition.js"></script>

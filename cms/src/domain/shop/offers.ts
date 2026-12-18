@@ -40,7 +40,8 @@ export type Offer = {
 }
 
 const MAX_CART_LINES = 20
-const MAX_QUANTITY = 10
+// Copies of one print per order (also the limit of the cart in the browser, src/web/browser-config.ts)
+export const MAX_QUANTITY = 10
 
 // Is this print shown to visitors? "No price" is not, and neither is a fixed price without an
 // amount. Also decides whether the photo is "for sale" and gets the watermark (src/backend/media-lock/sale.ts).

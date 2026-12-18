@@ -26,6 +26,9 @@ type ProviderDefinition = {
   name: string
   // Host of the player – the Content Security Policy allows exactly these (src/web/render-template.ts)
   playerHost: string
+  // Path every player address of the service starts with; the browser loads no other address
+  // (PLAYER_PREFIXES → public/js/pages/radio.js)
+  playerPath: string
   // Pattern of its host for links to a playlist (only linked, never embedded)
   pageHost: string
   // How the admin field rule describes its links
@@ -60,6 +63,7 @@ const spotify: ProviderDefinition = {
   key: 'spotify',
   name: 'Spotify',
   playerHost: 'https://open.spotify.com',
+  playerPath: '/embed/',
   pageHost: 'open\\.spotify\\.com',
   hint: 'Spotify (open.spotify.com/track/…)',
   parse: (text) => {
@@ -83,6 +87,7 @@ const soundcloud: ProviderDefinition = {
   key: 'soundcloud',
   name: 'SoundCloud',
   playerHost: 'https://w.soundcloud.com',
+  playerPath: '/player/',
   pageHost: '(?:www\\.|m\\.)?soundcloud\\.com',
   hint: 'SoundCloud (soundcloud.com/artist/track)',
   note: 'SoundCloud short links (on.soundcloud.com) do not work – open them and copy the full address.',
@@ -111,6 +116,7 @@ const youtube: ProviderDefinition = {
   key: 'youtube',
   name: 'YouTube',
   playerHost: 'https://www.youtube-nocookie.com',
+  playerPath: '/embed/',
   pageHost: '(?:www\\.|m\\.|music\\.)?youtube\\.com',
   hint: 'YouTube (youtube.com/watch?v=… or youtu.be/…)',
   parse: (text) => {
@@ -146,6 +152,10 @@ export const PROVIDER_NAMES = Object.fromEntries(
 
 export const PLAYER_HOSTS: readonly string[] = MUSIC_PROVIDERS.map(
   (provider) => provider.playerHost,
+)
+
+export const PLAYER_PREFIXES: readonly string[] = MUSIC_PROVIDERS.map(
+  (provider) => provider.playerHost + provider.playerPath,
 )
 
 export function parseMusicLink(value: unknown): MusicLink | null {

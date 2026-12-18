@@ -112,7 +112,8 @@ and `20261125_183903_shop`).
   (`import { isLocked } from "./data.js"`, with the `.js` ending) and export only what other files
   use. Only entry modules (`site.js` and the page's module in its template) may do something when
   they load; a shared module only exports. They use semicolons and double quotes (Prettier keeps
-  that via an override).
+  that via an override). A value the server's rules already know (a limit, a label, a host) goes
+  into `src/web/browser-config.ts` and is read from `public/js/config.js`, not copied.
 - **Formatting**: Prettier (`npm run format`); line endings stay as they are (Windows working copies
   use CRLF, the repository LF).
 

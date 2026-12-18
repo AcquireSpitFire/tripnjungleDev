@@ -8,6 +8,7 @@ import path from 'path'
 
 import { escapeHtml, SafeHtml } from '../shared/html'
 import { PLAYER_HOSTS } from '../domain/music-links'
+import { browserConfigJson } from './browser-config'
 import { SITE_NAME, serverUrl } from '../shared/site-identity'
 
 // Relative to the working directory (cms/), because the bundled code lives
@@ -40,9 +41,10 @@ function readTemplate(name: string): string {
   return html
 }
 
-// Values of the shared head (partials/head.html) a page does not have to set itself
+// Values of the shared partials (head.html, scripts.html) a page does not have to set itself
 const DEFAULT_VALUES: TemplateValues = {
   siteName: SITE_NAME,
+  browserConfig: browserConfigJson(),
   ogType: 'website',
   twitterCard: 'summary_large_image',
 }

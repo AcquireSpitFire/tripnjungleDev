@@ -184,6 +184,9 @@ modules have effects when they load; the others just provide functions:
   `events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `privacy.js`,
   `withdrawal-form.js` (the start page needs only `intro.js` and `radio.js`: it is built on the
   server, `src/web/hub.ts`).
+- `config.js`: values from the rules of the server (site name, copies per order, event kinds,
+  player addresses), written into every page as JSON by `src/web/browser-config.ts` – the browser
+  keeps no copy of them.
 - shared modules in `public/js/`: `data.js` (API, page format, dates), `elements.js` (images, posters),
   `consent.js`, `cart-store.js`, `shop.js` (prints, cart buttons), `slideshow.js`, `viewer.js`.
 
@@ -235,7 +238,7 @@ uses the list stays as it is:
 | `MEDIA_LOCK_SOURCES` | `src/backend/media-lock/sources.ts` | place that makes a medium public (exhibitions, artists, events, songs, section teasers) |
 | `SITEMAP_SOURCES` | `src/services/sitemap.ts` | kind of page in `/sitemap.xml` |
 | `COMING_UP_SOURCES` + `PRIORITY` | `src/services/coming-up.ts`, `src/domain/coming-up.ts` | kind of announcement on the start page, and how important it is |
-| `MUSIC_PROVIDERS` | `src/domain/music-links.ts` | music service (link recognition, player, CSP host, admin hint) |
+| `MUSIC_PROVIDERS` | `src/domain/music-links.ts` | music service (link recognition, player, CSP host, the players the browser may load, admin hint) |
 | `SECTIONS` | `src/domain/sections.ts` | section of the website (menu, tile, sitemap) |
 | `HANDLERS` | `src/services/shop/webhook.ts` | kind of payment event (paid, awaiting payment, failed, expired) |
 | `PaymentProvider` | `src/services/shop/payment/provider.ts` | payment service (Stripe today) |

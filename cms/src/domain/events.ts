@@ -2,9 +2,9 @@
 // and where an event leads
 import type { Event } from '../payload-types'
 
-// Short name of the kind for the pages ("Party"; "Other" shows nothing) – the same as
-// EVENT_KINDS in public/js/data.js
-const KIND_LABELS: Record<Event['kind'], string> = {
+// Short name of the kind for the pages ("Party"; "Other" shows nothing); the browser gets the same
+// list (src/web/browser-config.ts)
+export const EVENT_KIND_LABELS: Record<Event['kind'], string> = {
   party: 'Party',
   opening: 'Exhibition opening',
   premiere: 'Video premiere',
@@ -15,7 +15,7 @@ const KIND_LABELS: Record<Event['kind'], string> = {
 }
 
 export function eventKindLabel(kind: Event['kind'] | null | undefined): string {
-  return kind ? KIND_LABELS[kind] || '' : ''
+  return kind ? EVENT_KIND_LABELS[kind] || '' : ''
 }
 
 // Where the event leads: its own link, otherwise its place on /events
