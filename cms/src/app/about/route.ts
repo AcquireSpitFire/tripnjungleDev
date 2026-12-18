@@ -2,7 +2,7 @@
 import { summarize } from '@/web/render-template'
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
-import { htmlMailLink, htmlParagraphs } from '@/web/site-settings'
+import { htmlMailLink, htmlParagraphs } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 

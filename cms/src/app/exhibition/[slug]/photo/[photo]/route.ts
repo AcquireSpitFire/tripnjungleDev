@@ -21,7 +21,7 @@ import { countTaken } from '@/services/shop/stock'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/shared/site-identity'
 import { isSlug } from '@/shared/slug'
 import { getSiteSettings } from '@/services/site-settings'
-import { mailtoHref } from '@/web/site-settings'
+import { mailtoHref } from '@/web/text-html'
 import type { Exhibition } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'

@@ -341,7 +341,7 @@ export async function checkSecurity(t: Context): Promise<void> {
       !withoutPlaceholder.includes('{{>'),
   )
 
-  const { mailtoHref } = await import('../../src/web/site-settings')
+  const { mailtoHref } = await import('../../src/web/text-html')
 
   check(
     'mail links cannot add hidden recipients',

@@ -1,5 +1,5 @@
-// Fields of the site-wide settings (global "site", loaded by src/services/site-settings.ts) as HTML
-// for the templates
+// Text of the settings and documents as HTML for the templates: paragraphs, lists, mail and web
+// links, dates. Every value is escaped here.
 import { escapeHtml } from '../shared/html'
 import { splitParagraphs } from '../shared/text'
 

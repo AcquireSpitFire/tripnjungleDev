@@ -13,7 +13,7 @@ import { absolute, asMedia, imageUrl } from '@/domain/media-url'
 import { findPublicExhibitions } from '@/services/public-exhibitions'
 import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 import { getSiteSettings } from '@/services/site-settings'
-import { htmlMailLink, htmlParagraphs, mailtoHref } from '@/web/site-settings'
+import { htmlMailLink, htmlParagraphs, mailtoHref } from '@/web/text-html'
 import { isSlug } from '@/shared/slug'
 import type { Artist, Media } from '@/payload-types'
 

@@ -2,13 +2,7 @@
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
 import { escapeHtml } from '@/shared/html'
-import {
-  htmlList,
-  htmlMailLink,
-  htmlOptional,
-  htmlParagraphs,
-  htmlRequired,
-} from '@/web/site-settings'
+import { htmlList, htmlMailLink, htmlOptional, htmlParagraphs, htmlRequired } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 

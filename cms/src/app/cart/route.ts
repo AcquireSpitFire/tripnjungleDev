@@ -5,7 +5,7 @@ import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
 import { shippingCountries } from '@/domain/shop/pricing'
 import { toShopSettings } from '@/services/shop/settings'
-import { htmlParagraphs } from '@/web/site-settings'
+import { htmlParagraphs } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 

@@ -2,7 +2,7 @@
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
 import { legalTextToHtml, termsText } from '@/services/shop/legal'
-import { formatLongDate } from '@/web/site-settings'
+import { formatLongDate } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 
