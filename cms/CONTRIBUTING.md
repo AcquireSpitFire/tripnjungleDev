@@ -1,7 +1,7 @@
 # Contributing
 
-How to work on Tripnjungle without breaking it. Start with [ARCHITECTURE.md](ARCHITECTURE.md) for the
-big picture; [README.md](README.md) explains running and operating the site.
+How to work on Tripnjungle without breaking it. Start with [ARCHITECTURE.md](ARCHITECTURE.md) for
+the big picture; [README.md](README.md) explains running and operating the site.
 
 ## Setup
 
@@ -14,8 +14,8 @@ npm install
 npm run dev              # http://localhost:3000, admin at /admin (the first account becomes admin)
 ```
 
-Only one `next dev` per folder can run at a time. For a second server (e.g. to test with a copy of the
-database) use a production build: `npm run build`, then
+Only one `next dev` per folder can run at a time. For a second server (e.g. to test with a copy of
+the database) use a production build: `npm run build`, then
 `DATABASE_URI=file:/path/to/copy.db npx next start -p 3006`.
 
 ## Everyday commands
@@ -39,22 +39,24 @@ database) use a production build: `npm run build`, then
 
 Security comes first. Before every change, go through this list:
 
-- **Access only through `src/backend/access/roles.ts`.** Never check roles by hand in a hook or route. A new
-  collection or field gets `access` (collection and, where needed, field level).
+- **Access only through `src/backend/access/roles.ts`.** Never check roles by hand in a hook or
+  route. A new collection or field gets `access` (collection and, where needed, field level).
 - **Server-only values** (lock flags, keys, proofs, order snapshots) use `serverOnly` /
-  `hiddenServerOnly` from `src/backend/fields/server-only.ts` and are written with `overrideAccess: true` by the
-  server only.
-- **Pages load data as a visitor**: `findPublicExhibitions` (`src/services/public-exhibitions.ts`; never
-  `overrideAccess: true` for page content). What is not public must not reach the HTML – not even an
-  image address.
-- **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server built
-  itself with `escapeHtml` for every inserted value – never for text from a visitor or the admin.
+  `hiddenServerOnly` from `src/backend/fields/server-only.ts` and are written with
+  `overrideAccess: true` by the server only.
+- **Pages load data as a visitor**: `findPublicExhibitions` (`src/services/public-exhibitions.ts`;
+  never `overrideAccess: true` for page content). What is not public must not reach the HTML – not
+  even an image address.
+- **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server
+  built itself with `escapeHtml` for every inserted value – never for text from a visitor or the
+  admin.
 - **Form routes** of the shop use `shopPost` (`src/web/shop-post.ts`): same origin and a small JSON
   body are checked there. Other POST routes check `isSameOrigin` themselves.
 - **Rate limits**: a new endpoint that sends e-mails, holds stock or checks secrets gets a limit in
   `src/proxy.ts`.
 - **Uploads**: only the MIME types in `src/backend/collections/Media.ts`; never SVG.
-- **No secrets in the code or the repository**: everything secret comes from `.env` / Railway variables.
+- **No secrets in the code or the repository**: everything secret comes from `.env` / Railway
+  variables.
 - **Every rule gets a check** in `scripts/access/` (positive and negative: "may" and "may not").
 
 ## Changing the schema
@@ -67,40 +69,48 @@ Security comes first. Before every change, go through this list:
 4. Commit the migration (`.ts` and `.json`) together with the change.
 
 **Known trap (drizzle-kit, SQLite):** adding a **relationship** (a column with a foreign key) to an
-**existing** table, or changing a column default, makes the local dev push rebuild the table and fail
-later with "index … already exists". Prefer text/number/checkbox fields or a new table. If it happened,
-`npm run db:repair-dev` fixes the local database (it makes a backup first and checks row counts and
-foreign keys). Production is not affected: it only runs migrations (`npm start`).
+**existing** table, or changing a column default, makes the local dev push rebuild the table and
+fail later with "index … already exists". Prefer text/number/checkbox fields or a new table. If it
+happened, `npm run db:repair-dev` fixes the local database (it makes a backup first and checks row
+counts and foreign keys). Production is not affected: it only runs migrations (`npm start`).
 
 When a migration drops a column, the next local `npm run dev` asks whether to accept it – answer
 **y** after reading what it drops.
 
-**Renames** (a field or array gets a new name): `migrate:create` asks in the terminal whether a table or
-column was renamed or newly created and cannot run without an interactive terminal; if it treats it as
-new, the data is lost. In that case write the migration by hand with `ALTER TABLE … RENAME …` and create
-the schema snapshot with
+**Renames** (a field or array gets a new name): `migrate:create` asks in the terminal whether a
+table or column was renamed or newly created and cannot run without an interactive terminal; if it
+treats it as new, the data is lost. In that case write the migration by hand with
+`ALTER TABLE … RENAME …` and create the schema snapshot with
 `PAYLOAD_MIGRATING=true npx tsx --env-file=.env scripts/write-schema-snapshot.ts <yyyymmdd_hhmmss_name>`
 (example: `src/backend/migrations/20261122_230000_english_field_names.ts`).
 
-**Delete rules:** `migrate:create` adds references to other collections (e.g. `created_by_id`) without
-their delete rule; add `ON DELETE SET NULL` (single reference) or `ON DELETE CASCADE` (`*_rels` tables) by
-hand as in the generated `.json` snapshot (see the migrations of release 2.0 and `20261125_183903_shop`).
+**Delete rules:** `migrate:create` adds references to other collections (e.g. `created_by_id`)
+without their delete rule; add `ON DELETE SET NULL` (single reference) or `ON DELETE CASCADE`
+(`*_rels` tables) by hand as in the generated `.json` snapshot (see the migrations of release 2.0
+and `20261125_183903_shop`).
 
 ## Code conventions
 
 - **English** everywhere: code, comments, admin labels, docs.
+- **Layers**: new code goes into the layer that matches what it needs (ARCHITECTURE.md → Layers):
+  pure rules into `src/domain/`, database or Stripe into `src/services/`, Payload config and hooks
+  into `src/backend/`, HTML and responses into `src/web/`; routes in `src/app/` only wire them
+  together. `npm test` fails on an import against the layer rules – move the shared piece down
+  instead of allowing the import.
 - **Comments say why**, not what. Every file starts with a short comment on its job.
-- **Named functions** for hooks (`src/backend/collections/*/hooks.ts`), one job each; list them in the order
-  they run.
+- **Named functions** for hooks (`src/backend/collections/*/hooks.ts`), one job each; list them in
+  the order they run.
 - **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/shared/site-identity.ts`),
   `getPayloadClient()` (`src/backend/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
-  (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page values and
-  `notFoundPage` (`src/web/page.ts`), image sizes and srcsets (`src/domain/media-sizes.ts`), media
-  addresses (`src/domain/media-url.ts`), visitor queries (`src/services/public-exhibitions.ts`).
+  (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page
+  values and `notFoundPage` (`src/web/page.ts`), image sizes and srcsets
+  (`src/domain/media-sizes.ts`), media addresses (`src/domain/media-url.ts`), visitor queries
+  (`src/services/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
-- **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every file
-  with `Needs:` / `Provides:`; keep the load order of `src/web/templates/partials/scripts.html`. They use
-  semicolons and double quotes (Prettier keeps that via an override).
+- **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every
+  file with `Needs:` / `Provides:`; keep the load order of
+  `src/web/templates/partials/scripts.html`. They use semicolons and double quotes (Prettier keeps
+  that via an override).
 - **Formatting**: Prettier (`npm run format`); line endings stay as they are (Windows working copies
   use CRLF, the repository LF).
 
@@ -114,15 +124,18 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    `priority`, `shownByDefault: false` so it stays hidden until it is ready). Run
    `npm run generate:types` and `npm run migrate:create -- <name>`: the key is a new option of the
    select in Site settings → Sections.
-2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if needed, a
-   page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a route that
-   renders itself `sectionPageValues(payload, '<key>')` (→ `sectionNotFound()` when it is `null`) and
-   `sectionValues(payload)` for its sub pages, so the menu is there and a hidden section answers 404.
-3. **Content**: a collection if the section has its own content (access: visitors read only published
-   documents). Media it shows publicly must be added to `syncMediaLocks` (`src/backend/media-lock.ts`).
+2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if
+   needed, a page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
+   route that renders itself `sectionPageValues(payload, '<key>')` (→ `sectionNotFound()` when it is
+   `null`) and `sectionValues(payload)` for its sub pages, so the menu is there and a hidden section
+   answers 404.
+3. **Content**: a collection if the section has its own content (access: visitors read only
+   published documents). Media it shows publicly must be added to `syncMediaLocks`
+   (`src/backend/media-lock.ts`).
 4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) in
    `src/app/sitemap.xml/route.ts`.
-5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media lock).
+5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media
+   lock).
 6. **Go live**: Site settings → Sections → add the section, tick “Shown”, add teaser text and image
    (a section with `tile: false` in `SECTIONS` gets no start page tile, e.g. About).
 
@@ -138,9 +151,10 @@ Three kinds, all run by `npm test`:
 
 ### Unit tests
 
-Plain [`node:test`](https://nodejs.org/api/test.html) files (`describe`, `it`, `node:assert/strict`),
-run through `tsx`. One file per area; import the code with relative paths. A function that needs no
-database belongs here, not in the access checks: it is checked in milliseconds.
+Plain [`node:test`](https://nodejs.org/api/test.html) files (`describe`, `it`,
+`node:assert/strict`), run through `tsx`. One file per area; import the code with relative paths. A
+function that needs no database belongs here, not in the access checks: it is checked in
+milliseconds.
 
 ### Page snapshots
 
@@ -172,11 +186,11 @@ no script errors in the console, slideshow, fullscreen view, cart, withdrawal fo
 
 ## Dependencies
 
-- **Ask before adding a package or an external service.** Every dependency is code that runs with full
-  rights.
-- `npm audit` currently reports 5 moderate findings in esbuild inside `drizzle-kit` (a development tool
-  of the SQLite adapter; no fix available). Do **not** run `npm audit fix --force`: it may install
-  breaking versions of other packages.
+- **Ask before adding a package or an external service.** Every dependency is code that runs with
+  full rights.
+- `npm audit` currently reports 5 moderate findings in esbuild inside `drizzle-kit` (a development
+  tool of the SQLite adapter; no fix available). Do **not** run `npm audit fix --force`: it may
+  install breaking versions of other packages.
 - Update Payload packages together (`payload`, `@payloadcms/*`) to the same version.
 
 ## Commits

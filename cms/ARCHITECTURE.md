@@ -36,7 +36,8 @@ flowchart LR
   answers with a strict Content Security Policy (`htmlResponse`).
 - **Data in the browser**: `public/js/data.js` calls `/api/exhibitions` **without cookies**, so the site
   looks the same for a logged-in admin and a visitor. Only the preview (`?preview`) sends the login.
-- **Admin**: Payload's own React admin; its look on phones and desktops in `src/app/(payload)/custom.scss`, our additions are in `src/backend/admin/` (registered in
+- **Admin**: Payload's own React admin; its look on phones and desktops in
+  `src/app/(payload)/custom.scss`, our additions are in `src/backend/admin/` (registered in
   `src/app/(payload)/admin/importMap.js`, generated with `npm run generate:importmap`).
 
 ## Data model
@@ -139,10 +140,11 @@ sequenceDiagram
   V->>S: back without paying → /cart?released=… → POST /shop/checkout/release
 ```
 
-- Code: `src/lib/shop/` – `catalog.ts` (offers from exhibitions), `checkout.ts` (quote, holds, Stripe),
-  `stock.ts` (copies left = copies − holding orders), `hold.ts` (per-connection limit, release),
-  `webhook.ts`, `emails.ts`, `legal.ts` (terms and withdrawal texts), `withdrawal.ts`, `settings.ts`
-  (Site settings → shop, status checklist), `route.ts` (`shopPost`: origin + JSON checks).
+- Code: `src/services/shop/` – `catalog.ts` (offers from exhibitions), `checkout.ts` (quote, holds,
+  Stripe), `stock.ts` (copies left = copies − holding orders), `hold.ts` (per-connection limit,
+  release), `webhook.ts`, `emails.ts`, `legal.ts` (terms and withdrawal texts), `withdrawal.ts`,
+  `settings.ts` (Site settings → shop, status checklist); `src/domain/shop/` (countries, order
+  states); `src/web/shop-post.ts` (`shopPost`: origin + JSON checks of every form route).
 - The browser only ever sends **which** print and how many; names, prices and stock come from the server.
 - The shop opens only when it is switched on **and** Stripe, e-mail and a shipping zone are configured.
 
@@ -166,26 +168,72 @@ server, `src/web/hub.ts`). Every file starts with **Needs / Provides**.
 `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
 for its `<body data-page>`, so their top-level names must not clash.
 
+## Layers
+
+`src/` is split into layers. Each one has one job and may only use the layers below it, so the
+rules of the site never depend on how a page looks, and the pages never reach into the admin:
+
+```mermaid
+flowchart TD
+  APP["app/<br/>Next.js routes: thin entry points"] --> WEB
+  APP --> BACKEND
+  WEB["web/<br/>pages for visitors: templates, HTML, SEO"] --> SERVICES
+  BACKEND["backend/<br/>the Payload CMS: config, collections, access, admin"] --> SERVICES
+  SERVICES["services/<br/>database, Stripe, e-mail, files"] --> DOMAIN
+  DOMAIN["domain/<br/>the rules, pure functions"] --> SHARED
+  SHARED["shared/<br/>helpers: escaping, text, slugs, dates, HTTP"]
+```
+
+| Layer | Holds | May import |
+| --- | --- | --- |
+| `shared/` | helpers without any knowledge of the site's content | – |
+| `domain/` | the rules: visibility, cover, sections, image sizes, music links, song months, countries | `shared` |
+| `services/` | reading and writing through Payload, Stripe, SMTP and the file system (gets `payload` passed in) | `shared`, `domain` |
+| `backend/` | everything Payload needs: `payload.config.ts`, collections, globals, access, fields, endpoints, admin components, migrations | `shared`, `domain`, `services` |
+| `web/` | what visitors get from the server: template engine and templates, page values, menu, start page, radio, SEO | `shared`, `domain`, `services`, and `backend/payload-client.ts` |
+| `app/` | route handlers (`route.ts`) that wire the layers together | everything |
+
+`src/payload-types.ts` (generated) is the data contract every layer may import types from.
+`tests/unit/architecture.test.ts` checks these rules on every `npm test`: an import the other way
+round fails the test. `shared/` and `domain/` must not import `payload`, `fs`, `sharp`, `stripe` …
+at runtime – they stay pure and are unit tested without a database.
+
+Where does new code go? Ask what it needs: only its arguments → `domain/` (or `shared/` if it knows
+nothing about the site); the database or another service → `services/`; Payload's configuration or
+hooks → `backend/`; HTML or a `Response` → `web/`.
+
 ## Folder map
 
 ```
 cms/
   src/
-    access/roles.ts          roles, sections, access helpers
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots
     app/(payload)/           Payload admin and REST API (generated)
-    collections/             Exhibitions, Media, Artists, Users, Orders, PriceRequests (+ hooks/access)
-    components/              admin React components (QR codes, shop status, contributor terms)
-    endpoints/               custom Payload endpoints (QR, shop status, contributor terms)
-    fields/                  shared field definitions
-    globals/Site.ts, site/   Site settings, one file per tab
-    lib/                     server logic (seo, page values, sections, hub, events, radio, music links, text format, http helpers, media lock, watermark, shop/)
-    migrations/              database migrations for production (generated)
-    templates/, partials/    the HTML pages
+    web/                     templates/ (+ partials/), render-template, page values, static pages,
+                             section-pages (menu), hub (start page), radio, seo, image-html,
+                             site-settings texts, shop-post (form routes), client-address
+    services/                public-exhibitions, events, watermark, shop/ (catalog, checkout, hold,
+                             stock, webhook, emails, legal, withdrawal, settings, order-note)
+    domain/                  visibility, cover, sections, media-sizes, media-url, music-links,
+                             youtube, short-link, song-months, shop/ (countries, order-status)
+    shared/                  html (escaping), text, text-format, slug, site-identity, http, dates
+    backend/
+      payload.config.ts      Payload configuration (@payload-config)
+      access/roles.ts        roles, sections, access helpers
+      collections/           Exhibitions, Events, SongPicks, Media, Artists, Users, Orders, PriceRequests (+ hooks/access)
+      globals/Site.ts, site/ Site settings, one file per tab; RadioSettings
+      fields/                shared field definitions
+      endpoints/             custom Payload endpoints (QR, shop status, contributor terms)
+      admin/                 admin React components (QR codes, shop status, contributor terms)
+      migrations/            database migrations for production (generated)
+      payload-client.ts      the Payload instance for routes and pages
+      media-lock.ts, audit.ts, contributor-terms.ts, query-limits.ts, qr.ts
+    assets/                  the default watermark
+    payload-types.ts         generated types of all collections and globals
     proxy.ts                 rate limits (Next.js proxy = middleware)
-    payload.config.ts        Payload configuration
   public/                    css/, js/, favicon, OG image
-  scripts/                   check-access.ts (+ access/), repair and maintenance scripts
+  scripts/                   check-access.ts (+ access/), check-pages.ts (+ pages/), maintenance scripts
+  tests/unit/                unit tests (node:test), including the layer rules
 ```
 
 ## Where do I change what?
@@ -198,7 +246,7 @@ cms/
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/backend/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
-| change the shop's prices, holds, e-mails | `src/lib/shop/` |
+| change the shop's prices, holds, e-mails | `src/services/shop/` |
 | change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts` |
 | change rate limits | `src/proxy.ts` |
