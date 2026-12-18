@@ -151,7 +151,7 @@ sequenceDiagram
 Photos with an offered print (`forSale`) are shown to visitors only as watermarked copies:
 `watermarkedUrlsForVisitors` (Media `afterRead`) rewrites every URL to `/media-wm/<id>-<key>-<size>.webp`;
 `src/app/media-wm/[file]/route.ts` makes the file on the first request with sharp
-(`src/lib/watermark.ts`) and the plain files answer 404 to visitors. The key changes with the watermark
+(`src/services/watermark.ts`) and the plain files answer 404 to visitors. The key changes with the watermark
 image and settings, so a change gives new file names. `watermarkSourceId` decides the image for the
 key and for the file – one rule in one place.
 
@@ -199,7 +199,7 @@ cms/
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/lib/shop/` |
-| change the legal texts' defaults | `src/lib/shop/legal.ts`, `src/lib/contributor-terms.ts`, `src/templates/imprint.html`, `privacy.html` |
+| change the legal texts' defaults | `src/services/shop/legal.ts`, `src/lib/contributor-terms.ts`, `src/templates/imprint.html`, `privacy.html` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/lib/seo.ts`, `src/lib/page.ts` |
 | change rate limits | `src/proxy.ts` |
 | change the slideshow or the fullscreen view | `public/js/slideshow.js`, `public/js/viewer.js` |

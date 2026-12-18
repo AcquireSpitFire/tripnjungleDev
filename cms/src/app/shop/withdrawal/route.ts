@@ -1,10 +1,10 @@
 // POST /shop/withdrawal { name, orderNumber, email, statement } → { ok, received } or { error }
 // The withdrawal function as JSON for public/js/withdrawal-form.js; the logic is in
-// src/lib/shop/withdrawal.ts (the same form also works without JavaScript: POST /withdrawal).
+// src/services/shop/withdrawal.ts (the same form also works without JavaScript: POST /withdrawal).
 import { getPayloadClient } from '@/lib/payload-client'
 import { errorJson, json } from '@/shared/http'
 import { shopPost } from '@/lib/shop/route'
-import { recordWithdrawal } from '@/lib/shop/withdrawal'
+import { recordWithdrawal } from '@/services/shop/withdrawal'
 
 export const dynamic = 'force-dynamic'
 

@@ -4,7 +4,7 @@
 import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml } from '@/shared/html'
 import { absolute, asMedia, imageUrl } from '@/domain/media-url'
-import { findAllPublicExhibitions } from '@/lib/public-exhibitions'
+import { findAllPublicExhibitions } from '@/services/public-exhibitions'
 import { findPublishedPicks } from '@/lib/radio'
 import { pickPath } from '@/domain/song-months'
 import { isSectionShown, visibleSections } from '@/domain/sections'

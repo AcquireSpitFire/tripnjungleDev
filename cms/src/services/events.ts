@@ -3,10 +3,9 @@
 // planned event never ends up in a page.
 import type { Payload } from 'payload'
 
-import { todayInVienna } from '../shared/dates'
 import type { Event } from '../payload-types'
 import { absolute, asMedia, imageUrl } from '../domain/media-url'
-import { centralEuropeanOffset } from '../shared/dates'
+import { centralEuropeanOffset, todayInVienna } from '../shared/dates'
 import { SITE_NAME } from '../shared/site-identity'
 
 // Published events that are still to come or still running (until "endDate"), earliest first

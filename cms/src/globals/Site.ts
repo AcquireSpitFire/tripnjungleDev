@@ -19,7 +19,7 @@ import { shopTab } from './site/shop'
 // and the admin panel; the pages themselves load them on the server.
 
 // A new watermark (image, opacity, size, position): every photo for sale gets a new key and so
-// new watermarked files (src/lib/watermark.ts)
+// new watermarked files (src/services/watermark.ts)
 const resyncWatermarkedMedia: GlobalAfterChangeHook = async ({ doc, previousDoc, req }) => {
   const watermarkOf = (site: typeof doc) =>
     JSON.stringify([

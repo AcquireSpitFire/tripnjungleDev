@@ -1,4 +1,4 @@
-// GET /media-wm/<id>-<key>-<size>.webp: watermarked copy of a photo for sale (src/lib/watermark.ts).
+// GET /media-wm/<id>-<key>-<size>.webp: watermarked copy of a photo for sale (src/services/watermark.ts).
 // Only for public media (locked: false) that are for sale and only with the current key; made on
 // the first request. The name changes with every new watermark, so the browser may keep it long.
 // Like the media files: only browser caching (whether it may be delivered depends on "locked").
@@ -9,7 +9,7 @@ import {
   parseWatermarkFileName,
   watermarkSettings,
   watermarkSourceId,
-} from '@/lib/watermark'
+} from '@/services/watermark'
 import { getPayloadClient } from '@/lib/payload-client'
 import type { Media } from '@/payload-types'
 

@@ -24,7 +24,7 @@ import {
   removeWatermarkedFiles,
   watermarkFileName,
   type WatermarkSize,
-} from '../../lib/watermark'
+} from '../../services/watermark'
 import { watermarkImageIds } from './access'
 
 // Width of the smallest generated size ("thumb"), longest side of the next one ("medium")
@@ -109,7 +109,7 @@ export const requireRightsConfirmation: CollectionBeforeChangeHook = async ({
   return data
 }
 
-// Photos for sale: visitors only get the watermarked copies (src/lib/watermark.ts). Every URL of
+// Photos for sale: visitors only get the watermarked copies (src/services/watermark.ts). Every URL of
 // the medium points to /media-wm/…, so the site, the SEO data and Stripe use them without knowing
 // about it. Logged-in accounts (admin, preview) keep the plain files.
 export const watermarkedUrlsForVisitors: CollectionAfterReadHook = ({ doc, req }) => {

@@ -7,12 +7,12 @@ import type {
 
 import { canManageShop, isAdmin } from '../access/roles'
 import { hiddenServerOnly, readOnlyText, serverOnly } from '../fields/server-only'
-import { sendShippedEmail } from '../lib/shop/emails'
-import { withNote } from '../lib/shop/order-note'
+import { sendShippedEmail } from '../services/shop/emails'
+import { withNote } from '../services/shop/order-note'
 import { ORDER_STATUS_OPTIONS } from '../domain/shop/order-status'
 
-// Orders of prints. Created only by the server (src/lib/shop/checkout.ts) when a
-// buyer goes to the Stripe payment page, completed by the Stripe webhook (src/lib/shop/webhook.ts).
+// Orders of prints. Created only by the server (src/services/shop/checkout.ts) when a
+// buyer goes to the Stripe payment page, completed by the Stripe webhook (src/services/shop/webhook.ts).
 // Managers of the section "Shop" see them and change the status (shipped, cancelled, refunded)
 // and the tracking details. Everything the buyer agreed to (items, prices, address) is a
 // snapshot that cannot be changed afterwards. The statuses: src/domain/shop/order-status.ts.
@@ -44,7 +44,7 @@ const addressFields: Field[] = [
 // Context flag of the server's own follow-up updates: they must not run the shipping hook again
 const SKIP_SHIPPING_HOOK = 'skipShippingHook'
 
-// The anonymous connection key is only needed while the checkout runs (src/lib/shop/hold.ts)
+// The anonymous connection key is only needed while the checkout runs (src/services/shop/hold.ts)
 const clearHoldKey: CollectionBeforeChangeHook = ({ data }) => {
   if (data.status && data.status !== 'pending') {
     data.holdKey = null
@@ -192,7 +192,7 @@ export const Orders: CollectionConfig = {
     },
     {
       // Anonymous key of the buyer's connection while a checkout with limited copies runs
-      // (src/lib/shop/hold.ts): at most 2 such checkouts per connection. Removed when it ends.
+      // (src/services/shop/hold.ts): at most 2 such checkouts per connection. Removed when it ends.
       name: 'holdKey',
       type: 'text',
       index: true,

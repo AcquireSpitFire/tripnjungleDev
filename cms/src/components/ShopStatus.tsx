@@ -4,7 +4,7 @@ import { useConfig, useDocumentInfo } from '@payloadcms/ui'
 import { useCallback, useEffect, useState } from 'react'
 
 // Site settings → Shop, at the top: is the shop open for visitors, and if not, what is missing.
-// Data from GET /api/globals/site/shop-status (src/globals/Site.ts, src/lib/shop/settings.ts).
+// Data from GET /api/globals/site/shop-status (src/globals/Site.ts, src/services/shop/settings.ts).
 // Shows the saved state; it reloads after every save.
 
 type Item = { label: string; ok: boolean; required: boolean; hint: string }

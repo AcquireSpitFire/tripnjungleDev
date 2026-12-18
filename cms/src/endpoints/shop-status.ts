@@ -4,7 +4,7 @@ import type { Endpoint } from 'payload'
 
 import { isAdmin } from '../access/roles'
 import { errorJson, json } from '../shared/http'
-import { shopStatus } from '../lib/shop/settings'
+import { shopStatus } from '../services/shop/settings'
 
 export const shopStatusEndpoint: Endpoint = {
   path: '/shop-status',

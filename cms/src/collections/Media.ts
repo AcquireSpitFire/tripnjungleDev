@@ -195,7 +195,7 @@ export const Media: CollectionConfig = {
     },
     {
       // A print of this photo is offered (fixed price or price on request) in some exhibition:
-      // visitors only get the watermarked versions (src/lib/watermark.ts). Set by the sync in
+      // visitors only get the watermarked versions (src/services/watermark.ts). Set by the sync in
       // src/lib/media-lock.ts, like "locked".
       name: 'forSale',
       label: 'For sale (shown with watermark)',

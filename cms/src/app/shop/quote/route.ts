@@ -3,11 +3,11 @@
 // Reserves nothing; the checkout calculates everything again.
 import { getPayloadClient } from '@/lib/payload-client'
 import { errorJson, json } from '@/shared/http'
-import { parseCartItems } from '@/lib/shop/catalog'
-import { quoteCart } from '@/lib/shop/checkout'
+import { parseCartItems } from '@/services/shop/catalog'
+import { quoteCart } from '@/services/shop/checkout'
 import { isCountryCode } from '@/domain/shop/countries'
 import { shopPost } from '@/lib/shop/route'
-import { getShopSettings } from '@/lib/shop/settings'
+import { getShopSettings } from '@/services/shop/settings'
 
 export const dynamic = 'force-dynamic'
 

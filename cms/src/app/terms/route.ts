@@ -1,7 +1,7 @@
-// "/terms": terms and conditions of the shop (Admin → Site settings → Shop, src/lib/shop/legal.ts)
+// "/terms": terms and conditions of the shop (Admin → Site settings → Shop, src/services/shop/legal.ts)
 import { renderStaticPage } from '@/lib/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
-import { legalTextToHtml, termsText } from '@/lib/shop/legal'
+import { legalTextToHtml, termsText } from '@/services/shop/legal'
 import { formatLongDate } from '@/lib/site-settings'
 
 export const dynamic = 'force-dynamic'

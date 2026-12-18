@@ -44,7 +44,7 @@ Security comes first. Before every change, go through this list:
 - **Server-only values** (lock flags, keys, proofs, order snapshots) use `serverOnly` /
   `hiddenServerOnly` from `src/fields/server-only.ts` and are written with `overrideAccess: true` by the
   server only.
-- **Pages load data as a visitor**: `findPublicExhibitions` (`src/lib/public-exhibitions.ts`; never
+- **Pages load data as a visitor**: `findPublicExhibitions` (`src/services/public-exhibitions.ts`; never
   `overrideAccess: true` for page content). What is not public must not reach the HTML – not even an
   image address.
 - **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server built
@@ -96,7 +96,7 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
   `getPayloadClient()` (`src/lib/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
   (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page values and
   `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/domain/media-sizes.ts`), media
-  addresses (`src/domain/media-url.ts`), visitor queries (`src/lib/public-exhibitions.ts`).
+  addresses (`src/domain/media-url.ts`), visitor queries (`src/services/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
 - **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every file
   with `Needs:` / `Provides:`; keep the load order of `src/templates/partials/scripts.html`. They use

@@ -1,9 +1,9 @@
 // POST /shop/webhook: events from Stripe (Dashboard → Developers → Webhooks → endpoint
 // https://<domain>/shop/webhook, events checkout.session.*). Only events with a valid signature
-// (STRIPE_WEBHOOK_SECRET) are processed, see src/lib/shop/webhook.ts.
+// (STRIPE_WEBHOOK_SECRET) are processed, see src/services/shop/webhook.ts.
 import { getPayloadClient } from '@/lib/payload-client'
-import { getStripe } from '@/lib/shop/settings'
-import { handleStripeEvent } from '@/lib/shop/webhook'
+import { getStripe } from '@/services/shop/settings'
+import { handleStripeEvent } from '@/services/shop/webhook'
 
 export const dynamic = 'force-dynamic'
 

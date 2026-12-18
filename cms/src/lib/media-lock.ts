@@ -1,5 +1,5 @@
 // Keeps the "locked" flag of media in sync with the exhibitions that use them – and "forSale"
-// and "watermarkKey" (see saleState below and src/lib/watermark.ts).
+// and "watermarkKey" (see saleState below and src/services/watermark.ts).
 //
 // A medium is public (locked: false) as soon as ANY exhibition makes it public:
 //   - as a poster of an exhibition that is not in "planning"
@@ -19,9 +19,9 @@ import { ValidationError, type PayloadRequest } from 'payload'
 import { canManageExhibitions, getUserId } from '../access/roles'
 import type { Exhibition, Media, Site } from '../payload-types'
 import { teaserImageIds } from '../domain/sections'
-import { isOffered, isSellableMedia } from './shop/catalog'
+import { isOffered, isSellableMedia } from '../services/shop/catalog'
 import { contentIsOpen, getRelease, toId, type Ref } from '../domain/visibility'
-import { watermarkKey, watermarkSettings, watermarkSourceId } from './watermark'
+import { watermarkKey, watermarkSettings, watermarkSourceId } from '../services/watermark'
 
 type ExhibitionMedia = {
   posters?: Ref[] | null
@@ -235,8 +235,8 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
   }
 }
 
-// Which media are for sale (some exhibition offers a print of them, src/lib/shop/catalog.ts) and
-// the watermark key of each one (the watermark image follows watermarkSourceId in src/lib/watermark.ts)
+// Which media are for sale (some exhibition offers a print of them, src/services/shop/catalog.ts) and
+// the watermark key of each one (the watermark image follows watermarkSourceId in src/services/watermark.ts)
 async function saleState(
   req: PayloadRequest,
   exhibitions: Pick<Exhibition, 'id' | 'gallery' | 'watermark'>[],

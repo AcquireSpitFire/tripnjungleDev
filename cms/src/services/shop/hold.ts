@@ -1,6 +1,6 @@
 // Who may hold how many copies, and how a buyer gives them back.
 //
-// Every checkout holds its copies for 35 minutes (src/lib/shop/checkout.ts). So that nobody can
+// Every checkout holds its copies for 35 minutes (src/services/shop/checkout.ts). So that nobody can
 // block a limited edition with endless unpaid checkouts, one connection may have at most
 // MAX_OPEN_CHECKOUTS running checkouts that hold limited copies. The connection is stored only as
 // an anonymous key ("holdKey" = HMAC of the address, src/lib/client-address.ts) and removed from

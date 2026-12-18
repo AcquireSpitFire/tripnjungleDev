@@ -51,7 +51,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</header>
 
-	<!-- From Admin → Site settings → Shop (empty = EU model instructions, src/lib/shop/legal.ts) -->
+	<!-- From Admin → Site settings → Shop (empty = EU model instructions, src/services/shop/legal.ts) -->
 	<main class="text_page legal_page">
 		<p class="legal_sub">Widerrufsbelehrung · Last updated 18 December 2026</p>
 

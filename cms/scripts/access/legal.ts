@@ -13,7 +13,7 @@ export async function checkLegal(t: Context): Promise<void> {
   const text = (load: Promise<Response>) => load.then((response) => response.text())
 
   // The shop only opens with e-mail sending
-  const { getShopSettings, shopStatus } = await import('../../src/lib/shop/settings')
+  const { getShopSettings, shopStatus } = await import('../../src/services/shop/settings')
   const smtp = process.env.SMTP_HOST
 
   delete process.env.SMTP_HOST
@@ -73,7 +73,7 @@ export async function checkLegal(t: Context): Promise<void> {
   )
 
   // Customs notice outside the EU
-  const { quoteCart } = await import('../../src/lib/shop/checkout')
+  const { quoteCart } = await import('../../src/services/shop/checkout')
   const cart = [{ exhibition: 'shop-one', photo: photoId, print: printId, quantity: 1 }]
   const swiss = await quoteCart(payload, settings, cart, 'CH')
   const austrian = await quoteCart(payload, settings, cart, 'AT')
@@ -98,7 +98,7 @@ export async function checkLegal(t: Context): Promise<void> {
     mails.push(message)
   }) as typeof payload.sendEmail
 
-  const { sendOrderConfirmation } = await import('../../src/lib/shop/emails')
+  const { sendOrderConfirmation } = await import('../../src/services/shop/emails')
 
   await sendOrderConfirmation(payload, { ...paidOrder, customerEmail: 'buyer@test.local' })
 
@@ -290,7 +290,7 @@ export async function checkLegal(t: Context): Promise<void> {
   const { currentContributorTerms } = await import('../../src/lib/contributor-terms')
   const { createLocalReq } = await import('payload')
   const terms = await currentContributorTerms(await createLocalReq({}, payload))
-  const { termsText } = await import('../../src/lib/shop/legal')
+  const { termsText } = await import('../../src/services/shop/legal')
 
   check(
     'contributor terms: responsibility for the account only if at fault, rights to adapt, DSA reasons',

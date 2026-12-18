@@ -3,7 +3,7 @@
 import { escapeHtml } from '@/shared/html'
 import { renderStaticPage } from '@/lib/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
-import { shippingCountries, toShopSettings } from '@/lib/shop/settings'
+import { shippingCountries, toShopSettings } from '@/services/shop/settings'
 import { htmlParagraphs } from '@/lib/site-settings'
 
 export const dynamic = 'force-dynamic'

@@ -1,16 +1,16 @@
 // POST /shop/checkout { items, country, accepted } → { url } of the Stripe payment page.
-// "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/lib/shop/checkout.ts.
+// "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/services/shop/checkout.ts.
 // Rate limited per IP address in src/proxy.ts; at most 2 running checkouts with limited copies per
-// connection (src/lib/shop/hold.ts).
+// connection (src/services/shop/hold.ts).
 import { getPayloadClient } from '@/lib/payload-client'
 import { clientAddress } from '@/lib/client-address'
 import { errorJson, json } from '@/shared/http'
-import { parseCartItems } from '@/lib/shop/catalog'
-import { createCheckout } from '@/lib/shop/checkout'
+import { parseCartItems } from '@/services/shop/catalog'
+import { createCheckout } from '@/services/shop/checkout'
 import { isCountryCode } from '@/domain/shop/countries'
-import { holdKeyFor } from '@/lib/shop/hold'
+import { holdKeyFor } from '@/services/shop/hold'
 import { shopPost } from '@/lib/shop/route'
-import { getShopSettings } from '@/lib/shop/settings'
+import { getShopSettings } from '@/services/shop/settings'
 import { serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'

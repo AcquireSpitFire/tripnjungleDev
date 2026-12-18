@@ -1,5 +1,5 @@
 // The statuses of an order (src/collections/Orders.ts) and what they mean for the stock
-// (src/lib/shop/stock.ts):
+// (src/services/shop/stock.ts):
 //   pending          checkout started, the copies are held until "expiresAt"
 //   awaitingPayment  paid with a delayed method (e.g. SEPA direct debit), copies held
 //   paid             paid – to be shipped

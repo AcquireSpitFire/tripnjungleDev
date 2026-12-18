@@ -6,8 +6,8 @@ import { exhibitionManagersOnlyField } from '../../access/roles'
 // Visitors read them with the photo (same read access as the gallery). Prints and prices are
 // set by exhibition managers only; artists and editors keep the rows as they are.
 // "No price" (default) shows nothing and adds no watermark. "Fixed price" and "Price on request"
-// make the photo "for sale": it is shown with the watermark (src/lib/watermark.ts).
-// The copies still left are not stored here but counted from the orders (src/lib/shop/stock.ts),
+// make the photo "for sale": it is shown with the watermark (src/services/watermark.ts).
+// The copies still left are not stored here but counted from the orders (src/services/shop/stock.ts),
 // so a purchase never writes into the exhibition.
 export const printsField: Field = {
   name: 'prints',

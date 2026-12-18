@@ -1,15 +1,15 @@
 // "/withdrawal": instructions on withdrawal, model form and the withdrawal function
-// (Admin → Site settings → Shop, src/lib/shop/legal.ts).
+// (Admin → Site settings → Shop, src/services/shop/legal.ts).
 //
 //   GET   the page; public/js/withdrawal-form.js sends the form as JSON (POST /shop/withdrawal)
 //   POST  the same form without JavaScript (an ordinary form post): the page again, with the
-//         result above the form (src/lib/shop/withdrawal.ts). Only from our own pages (Origin),
+//         result above the form (src/services/shop/withdrawal.ts). Only from our own pages (Origin),
 //         rate limited in src/proxy.ts.
 import { getPayloadClient } from '@/lib/payload-client'
 import { isSameOrigin } from '@/shared/http'
 import { escapeHtml } from '@/shared/html'
-import { legalTextToHtml, withdrawalText } from '@/lib/shop/legal'
-import { recordWithdrawal } from '@/lib/shop/withdrawal'
+import { legalTextToHtml, withdrawalText } from '@/services/shop/legal'
+import { recordWithdrawal } from '@/services/shop/withdrawal'
 import { SITE_NAME } from '@/shared/site-identity'
 import { formatLongDate } from '@/lib/site-settings'
 import { renderStaticPage } from '@/lib/static-page'

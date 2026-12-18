@@ -4,11 +4,11 @@
 // so the form cannot be used to send e-mails to strangers. "website" is a hidden honeypot field:
 // bots fill it, people do not. Rate limited per IP address in src/proxy.ts.
 import { getPayloadClient } from '@/lib/payload-client'
-import { findOffers, offerKey } from '@/lib/shop/catalog'
-import { sendPriceRequestEmail } from '@/lib/shop/emails'
+import { findOffers, offerKey } from '@/services/shop/catalog'
+import { sendPriceRequestEmail } from '@/services/shop/emails'
 import { shopPost } from '@/lib/shop/route'
 import { cleanText, errorJson, isEmail, json } from '@/shared/http'
-import { getShopSettings } from '@/lib/shop/settings'
+import { getShopSettings } from '@/services/shop/settings'
 import { isSlug } from '@/shared/slug'
 
 export const dynamic = 'force-dynamic'
