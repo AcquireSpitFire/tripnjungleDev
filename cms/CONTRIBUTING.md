@@ -120,10 +120,11 @@ The website is split into sections (Exhibitions, Events, About, …). The menu, 
 start page tiles come from one list, `SECTIONS` in `src/domain/sections.ts`, combined with **Site
 settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio”:
 
-1. **List entry**: add the key to `SectionKey` and an entry to `SECTIONS` (`path`, `label`,
-   `priority`, `shownByDefault: false` so it stays hidden until it is ready). Run
-   `npm run generate:types` and `npm run migrate:create -- <name>`: the key is a new option of the
-   select in Site settings → Sections.
+1. **List entry**: add an entry to the list in `src/domain/sections.ts` (`key`, `path`, `label`,
+   `priority`, `shownByDefault: false` so it stays hidden until it is ready); `SectionKey` follows
+   from it. Run `npm run generate:types` (until then `npx tsc` fails on
+   `SECTION_KEYS_MATCH_SITE_SETTINGS`) and `npm run migrate:create -- <name>`: the key is a new
+   option of the select in Site settings → Sections.
 2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if
    needed, a page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
    route that renders itself `export const GET = sectionRoute('<key>', async ({ payload, nav }) =>
@@ -132,8 +133,10 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    published documents). Media it shows publicly need a source in `MEDIA_LOCK_SOURCES`
    (`src/backend/media-lock/sources.ts`), and its hooks call `syncMediaLocks` with the media
    before and after a change.
-4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) as a
-   source in `SITEMAP_SOURCES` (`src/services/sitemap.ts`).
+4. **Sitemap and start page**: the main page is added automatically; add sub pages (e.g. one per
+   document) as a source in `SITEMAP_SOURCES` (`src/services/sitemap.ts`), and what the start
+   page should announce as a source in `COMING_UP_SOURCES` (`src/services/coming-up.ts`). With
+   `section: '<key>'` a source is only asked while the section is shown.
 5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media
    lock).
 6. **Go live**: Site settings → Sections → add the section, tick “Shown”, add teaser text and image
