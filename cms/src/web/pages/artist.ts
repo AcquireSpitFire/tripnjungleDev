@@ -100,7 +100,7 @@ export function artistJsonLd(
   portrait: Media | null,
   canonical: string,
   base: string,
-): string {
+): SafeHtml | null {
   const sameAs = artistLinks(artist).map(([, url]) => url)
   const image = absolute(base, imageUrl(portrait, 'large'))
 

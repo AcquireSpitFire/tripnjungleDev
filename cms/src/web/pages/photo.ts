@@ -58,7 +58,7 @@ export function photoJsonLd(input: {
   exhibitionUrl: string
   base: string
   prints: { offers: Offer[]; taken: Map<string, number> }
-}): string {
+}): SafeHtml | null {
   const { exhibition, photo, image, pageUrl, base } = input
   const credit = photo.artistNames || SITE_NAME
 

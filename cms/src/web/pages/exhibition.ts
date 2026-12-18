@@ -45,7 +45,7 @@ export function exhibitionOgImage(exhibition: Exhibition): OgImage | null {
 export function exhibitionJsonLd(
   exhibition: Exhibition,
   input: { description: string; canonical: string; base: string },
-): string {
+): SafeHtml | null {
   const { description, canonical, base } = input
   const graph: Record<string, unknown>[] = []
 
@@ -70,5 +70,5 @@ export function exhibitionJsonLd(
     graph.push(eventJsonLd(exhibition, base))
   }
 
-  return graph.length ? jsonLdScript({ '@context': 'https://schema.org', '@graph': graph }) : ''
+  return graph.length ? jsonLdScript({ '@context': 'https://schema.org', '@graph': graph }) : null
 }

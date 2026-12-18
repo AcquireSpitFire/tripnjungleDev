@@ -2,8 +2,9 @@
 // description, robots, canonical and its preview image (ogImageValues); siteName, ogType and
 // twitterCard have defaults (src/web/render-template.ts).
 import type { Media } from '../payload-types'
-import { escapeHtml, jsonForScript } from '../shared/html'
+import { html, jsonForScript, SafeHtml, trustedHtml } from '../shared/html'
 import { htmlResponse, renderTemplate, type TemplateValues } from './render-template'
+import type { NavValues } from './section-pages'
 import { firstSize } from '../domain/media-sizes'
 import { absolute, isImage } from '../domain/media-url'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '../shared/site-identity'
@@ -19,7 +20,7 @@ export type OgImage = {
 }
 
 // {{ogImage}} and the size/alt tags of the preview image; without an image the default one
-export function ogImageValues(image?: OgImage | null): { ogImage: string; ogImageMeta: string } {
+export function ogImageValues(image?: OgImage | null): { ogImage: string; ogImageMeta: SafeHtml } {
   const chosen: OgImage = image?.url
     ? image
     : {
@@ -28,16 +29,15 @@ export function ogImageValues(image?: OgImage | null): { ogImage: string; ogImag
         height: DEFAULT_OG_IMAGE.height,
         alt: SITE_NAME,
       }
+  const tags = [
+    chosen.width && html`<meta property="og:image:width" content="${Number(chosen.width)}">`,
+    chosen.height && html`<meta property="og:image:height" content="${Number(chosen.height)}">`,
+    chosen.alt && html`<meta property="og:image:alt" content="${chosen.alt}">`,
+  ].filter((tag) => tag instanceof SafeHtml)
 
   return {
     ogImage: chosen.url,
-    ogImageMeta: [
-      chosen.width ? `<meta property="og:image:width" content="${Number(chosen.width)}">` : '',
-      chosen.height ? `<meta property="og:image:height" content="${Number(chosen.height)}">` : '',
-      chosen.alt ? `<meta property="og:image:alt" content="${escapeHtml(chosen.alt)}">` : '',
-    ]
-      .filter(Boolean)
-      .join('\n\t'),
+    ogImageMeta: html`${tags.map((tag, index) => html`${index > 0 && '\n\t'}${tag}`)}`,
   }
 }
 
@@ -61,9 +61,12 @@ export function mediaOgImage(media: Media | null | undefined, alt: string): OgIm
     : null
 }
 
-// The JSON-LD block for {{{jsonLd}}}; empty without data
-export function jsonLdScript(data: unknown): string {
-  return data ? `<script type="application/ld+json">${jsonForScript(data)}</script>` : ''
+// The JSON-LD block for {{{jsonLd}}}; null without data. jsonForScript makes the JSON safe inside
+// the script block (it must not be HTML-escaped there).
+export function jsonLdScript(data: unknown): SafeHtml | null {
+  return data
+    ? html`<script type="application/ld+json">${trustedHtml(jsonForScript(data))}</script>`
+    : null
 }
 
 // A "not found" answer in the template of the page that was asked for (so the menu and the look
@@ -81,7 +84,7 @@ export function notFoundPage(template: string, values: TemplateValues): Response
 
 // The photo page for a photo that is not there (or not public): /exhibition/…/photo/… and the
 // short link /p/…
-export function missingPhotoPage(nav: { navItems: string }, canonical: string): Response {
+export function missingPhotoPage(nav: NavValues, canonical: string): Response {
   return notFoundPage('photo.html', {
     ...nav,
     ogType: 'article',
