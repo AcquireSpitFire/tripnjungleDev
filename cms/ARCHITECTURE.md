@@ -63,7 +63,7 @@ erDiagram
 
 | Collection / global | File | What it holds |
 | --- | --- | --- |
-| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, gallery rows (one ticked as **cover**, `src/lib/cover.ts`) with **prints** |
+| Exhibitions | `src/collections/Exhibitions.ts` (+ `exhibitions/`) | title, dates, release, visibility, posters, gallery rows (one ticked as **cover**, `src/domain/cover.ts`) with **prints** |
 | Events | `src/collections/Events.ts` | parties, openings, premieres, releases, drops: date, posters, link, status *planning / published* |
 | Songs of the month | `src/collections/SongPicks.ts` | radio: month, song, listen links (Spotify, SoundCloud, YouTube), image, text, reference songs, status |
 | Media | `src/collections/Media.ts` (+ `media/`) | uploads with three WebP sizes; `locked`, `forSale`, `watermarkKey` are set by the server |
@@ -74,7 +74,7 @@ erDiagram
 | Site settings | `src/globals/Site.ts` (+ `site/` one file per tab) | about, sections (menu, start page tiles), legal notice, privacy, shop, contributor terms, QR labels |
 | Radio settings | `src/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
 
-Music of other services is only stored as **links** (`src/lib/music-links.ts`): the page builds the
+Music of other services is only stored as **links** (`src/domain/music-links.ts`): the page builds the
 player addresses itself from what it recognised, and `public/js/radio.js` loads a player only after the
 visitor agreed to that service (`public/js/consent.js`, one decision per service). The Content Security
 Policy allows exactly these player hosts.
@@ -195,7 +195,7 @@ cms/
 | change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
 | change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/lib/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/templates/index.html` |
 | change header/footer on all pages | `src/templates/partials/` |
-| add a section or change the menu | `src/lib/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
+| add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/lib/shop/` |

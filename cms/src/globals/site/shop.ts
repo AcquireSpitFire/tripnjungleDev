@@ -1,7 +1,7 @@
 // Site settings → Shop: open/closed, VAT, shipping zones, watermark, terms and withdrawal texts (src/lib/shop/).
 import type { Tab } from 'payload'
 
-import { COUNTRY_OPTIONS } from '../../lib/shop/countries'
+import { COUNTRY_OPTIONS } from '../../domain/shop/countries'
 
 export const shopTab: Tab = {
   label: 'Shop',

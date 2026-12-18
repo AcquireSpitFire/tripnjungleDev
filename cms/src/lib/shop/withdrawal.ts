@@ -9,7 +9,7 @@ import type { Payload } from 'payload'
 
 import { cleanText, isEmail } from '../../shared/http'
 import { sendWithdrawalEmails } from './emails'
-import { HOLDING_STATUSES } from './order-status'
+import { HOLDING_STATUSES } from '../../domain/shop/order-status'
 
 export type WithdrawalResult =
   { ok: true; received: string; note?: string } | { ok: false; status: 400 | 404; error: string }

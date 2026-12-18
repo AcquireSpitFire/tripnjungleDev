@@ -10,7 +10,7 @@ import {
   getUserId,
 } from '../../access/roles'
 import { eventPosterIds, songPickImageIds } from '../../lib/media-lock'
-import { toId } from '../../lib/visibility'
+import { toId } from '../../domain/visibility'
 
 type Id = number | string
 

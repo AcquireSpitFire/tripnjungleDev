@@ -5,7 +5,7 @@ import type { Payload } from 'payload'
 
 import { todayInVienna } from '../shared/dates'
 import type { Event } from '../payload-types'
-import { absolute, asMedia, imageUrl } from './media-url'
+import { absolute, asMedia, imageUrl } from '../domain/media-url'
 import { centralEuropeanOffset } from '../shared/dates'
 import { SITE_NAME } from '../shared/site-identity'
 

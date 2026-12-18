@@ -3,7 +3,7 @@
 // tiles, all from the server (src/lib/hub.ts, src/lib/radio.ts)
 import { comingUpHtml, findComingUp, sectionTilesHtml, topOfPageHtml } from '@/lib/hub'
 import { findCurrentPick, getRadioSettings, radioBlockHtml } from '@/lib/radio'
-import { isSectionShown } from '@/lib/sections'
+import { isSectionShown } from '@/domain/sections'
 import { renderStaticPage } from '@/lib/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
 

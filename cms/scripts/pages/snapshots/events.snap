@@ -39,7 +39,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<h1 class="page_title">Events</h1>
 		</div>
 		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
-		     menu button and opens it. The links come from src/lib/sections.ts + Site settings → Sections. -->
+		     menu button and opens it. The links come from src/domain/sections.ts + Site settings → Sections. -->
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>
 				<li><a href="/">Home</a></li>

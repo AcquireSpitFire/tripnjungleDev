@@ -7,7 +7,7 @@ import {
   srcsetCandidates,
   srcsetValue,
   type ImageSize,
-} from './media-sizes'
+} from '../domain/media-sizes'
 import { escapeHtml } from '../shared/html'
 
 type ImageOptions = {

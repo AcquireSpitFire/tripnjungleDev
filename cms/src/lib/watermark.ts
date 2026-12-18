@@ -18,9 +18,9 @@ import path from 'path'
 import sharp, { type OverlayOptions } from 'sharp'
 
 import type { Exhibition, Media, Site } from '../payload-types'
-import { IMAGE_SIZES, sizesOf, type ImageSize } from './media-sizes'
+import { IMAGE_SIZES, sizesOf, type ImageSize } from '../domain/media-sizes'
 import { isOffered } from './shop/catalog'
-import { toId, type Ref } from './visibility'
+import { toId, type Ref } from '../domain/visibility'
 
 export const WATERMARK_SIZES = IMAGE_SIZES
 export type WatermarkSize = ImageSize

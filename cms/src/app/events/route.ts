@@ -1,7 +1,7 @@
 // /events: serves src/templates/events.html with JSON-LD of everything that is coming up – the
 // published events (src/collections/Events.ts) and the upcoming exhibitions, sorted by date.
 // The list itself is rendered by public/js/events.js.
-// Section "events" (src/lib/sections.ts): 404 while it is switched off.
+// Section "events" (src/domain/sections.ts): 404 while it is switched off.
 import { getPayloadClient } from '@/lib/payload-client'
 import { eventItemJsonLd, findUpcomingEvents } from '@/lib/events'
 import { htmlResponse, renderTemplate } from '@/lib/render-template'

@@ -9,13 +9,13 @@ import { canManageShop, isAdmin } from '../access/roles'
 import { hiddenServerOnly, readOnlyText, serverOnly } from '../fields/server-only'
 import { sendShippedEmail } from '../lib/shop/emails'
 import { withNote } from '../lib/shop/order-note'
-import { ORDER_STATUS_OPTIONS } from '../lib/shop/order-status'
+import { ORDER_STATUS_OPTIONS } from '../domain/shop/order-status'
 
 // Orders of prints. Created only by the server (src/lib/shop/checkout.ts) when a
 // buyer goes to the Stripe payment page, completed by the Stripe webhook (src/lib/shop/webhook.ts).
 // Managers of the section "Shop" see them and change the status (shipped, cancelled, refunded)
 // and the tracking details. Everything the buyer agreed to (items, prices, address) is a
-// snapshot that cannot be changed afterwards. The statuses: src/lib/shop/order-status.ts.
+// snapshot that cannot be changed afterwards. The statuses: src/domain/shop/order-status.ts.
 
 const money = (name: string, label: string): Field => ({
   name,

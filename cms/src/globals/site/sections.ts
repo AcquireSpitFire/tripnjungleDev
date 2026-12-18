@@ -1,9 +1,9 @@
 // Site settings → Sections: which sections are shown (menu, start page, sitemap), their order
 // and the teaser of each one for the start page. The sections themselves are defined in code
-// (src/lib/sections.ts).
+// (src/domain/sections.ts).
 import type { ArrayField, Tab } from 'payload'
 
-import { SECTIONS } from '../../lib/sections'
+import { SECTIONS } from '../../domain/sections'
 
 const alwaysShown = new Set<string>(
   SECTIONS.filter((section) => section.alwaysShown).map((section) => section.key),

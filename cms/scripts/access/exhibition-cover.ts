@@ -47,7 +47,7 @@ export async function checkExhibitionCover(t: Context): Promise<void> {
     ...as(admin),
   })
 
-  const { coverMedia } = await import('../../src/lib/cover')
+  const { coverMedia } = await import('../../src/domain/cover')
   const stored: AnyDoc = await payload.findByID({
     collection: 'exhibitions',
     id: exhibition.id,

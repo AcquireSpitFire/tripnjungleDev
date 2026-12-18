@@ -4,7 +4,7 @@ import { useConfig, useDocumentInfo, useFormFields } from '@payloadcms/ui'
 import type { UIFieldClientComponent } from 'payload'
 import { useState } from 'react'
 
-import { photoShortUrl } from '../lib/short-link'
+import { photoShortUrl } from '../domain/short-link'
 import { copyImageFromUrl, qrEndpoint, qrWarnings, refId } from './qr-helpers'
 
 // QR code of one photo, inside its row of "Images and videos":

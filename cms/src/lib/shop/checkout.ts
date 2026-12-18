@@ -11,7 +11,7 @@ import type { Payload } from 'payload'
 import type { Order } from '../../payload-types'
 import { SITE_NAME } from '../../shared/site-identity'
 import { findOffers, offerKey, type CartItemInput, type Offer } from './catalog'
-import { countryName, isEuCountry } from './countries'
+import { countryName, isEuCountry } from '../../domain/shop/countries'
 import {
   CURRENCY,
   containedVat,

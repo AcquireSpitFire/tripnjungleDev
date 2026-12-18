@@ -12,7 +12,7 @@ import type { Endpoint, PayloadRequest } from 'payload'
 import { errorJson } from '../shared/http'
 import { buildQrPdf, photoShortUrl, qrPng, type QrLabelFormat, type QrPdfSettings } from '../lib/qr'
 import { serverUrl } from '../shared/site-identity'
-import { toId } from '../lib/visibility'
+import { toId } from '../domain/visibility'
 
 const FORMATS: QrLabelFormat[] = ['a6', 'a5', 'square100']
 const MAX_LABELS = 300

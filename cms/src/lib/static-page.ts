@@ -1,12 +1,12 @@
 // Serve static pages (home, Exhibitions, About, Imprint, Privacy, …)
-// from src/templates with absolute canonical/OG values and the menu (src/lib/sections.ts)
+// from src/templates with absolute canonical/OG values and the menu (src/domain/sections.ts)
 import { type Payload } from 'payload'
 
 import { getPayloadClient } from './payload-client'
 import { htmlResponse, renderTemplate } from './render-template'
 import { jsonLdScript, ogImageValues } from './page'
 import { navItemsHtml, sectionNotFound } from './section-pages'
-import { isSectionShown, type SectionKey } from './sections'
+import { isSectionShown, type SectionKey } from '../domain/sections'
 import { SITE_DESCRIPTION, serverUrl } from '../shared/site-identity'
 import { getSiteSettings, type SiteSettings } from './site-settings'
 
@@ -27,7 +27,7 @@ type StaticPage = {
     settings: SiteSettings,
     payload: Payload,
   ) => Record<string, string> | Promise<Record<string, string>>
-  // The page belongs to this section (src/lib/sections.ts): 404 while it is switched off
+  // The page belongs to this section (src/domain/sections.ts): 404 while it is switched off
   section?: SectionKey
 }
 

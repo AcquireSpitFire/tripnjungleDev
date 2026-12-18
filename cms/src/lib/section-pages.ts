@@ -1,9 +1,14 @@
-// The sections (src/lib/sections.ts) on the pages: the menu of every page and the 404 of a
+// The sections (src/domain/sections.ts) on the pages: the menu of every page and the 404 of a
 // switched-off section.
 import type { Payload } from 'payload'
 
 import { escapeHtml } from '../shared/html'
-import { isSectionShown, visibleSections, type SectionKey, type SectionSettings } from './sections'
+import {
+  isSectionShown,
+  visibleSections,
+  type SectionKey,
+  type SectionSettings,
+} from '../domain/sections'
 
 // <li> entries of the main menu (src/templates/partials/nav.html → {{{navItems}}})
 export function navItemsHtml(settings: SectionSettings): string {

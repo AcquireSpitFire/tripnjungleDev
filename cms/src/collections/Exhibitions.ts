@@ -14,8 +14,8 @@ import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
 import { limitPublicQueries } from '../lib/query-limits'
 import { SLUG_RULE, isSlug } from '../shared/slug'
-import { contentIsOpen, getVisibility, requestedSlug } from '../lib/visibility'
-import { getYouTubeId } from '../lib/youtube'
+import { contentIsOpen, getVisibility, requestedSlug } from '../domain/visibility'
+import { getYouTubeId } from '../domain/youtube'
 import {
   appendBulkUploads,
   artistCreatesPlanned,
@@ -399,7 +399,7 @@ export const Exhibitions: CollectionConfig = {
       },
       fields: [
         {
-          // The cover of the exhibition (src/lib/cover.ts): not shown a second time, it is one of
+          // The cover of the exhibition (src/domain/cover.ts): not shown a second time, it is one of
           // the items. No default value on purpose: empty = not the cover, no column default.
           name: 'cover',
           label: 'Cover',

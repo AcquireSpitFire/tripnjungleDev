@@ -1,7 +1,7 @@
 // Shared bits of the admin QR components (client side, no QR/PDF libraries here:
 // images and PDFs come from GET /api/exhibitions/:id/qr).
-import { isTemporaryAddress } from '../lib/short-link'
-import { toId, type Ref } from '../lib/visibility'
+import { isTemporaryAddress } from '../domain/short-link'
+import { toId, type Ref } from '../domain/visibility'
 
 // The id of an upload/relationship value of the admin form, as text
 export function refId(ref: unknown): string | null {

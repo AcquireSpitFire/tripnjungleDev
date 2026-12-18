@@ -10,7 +10,7 @@ export async function checkRadio(t: Context): Promise<void> {
   console.log('Radio')
 
   // Music links: only the three services, addresses built from the recognised parts
-  const { parseMusicLink, isPlaylistLink } = await import('../../src/lib/music-links')
+  const { parseMusicLink, isPlaylistLink } = await import('../../src/domain/music-links')
   const spotify = parseMusicLink(
     'https://open.spotify.com/intl-de/track/4uLU6hMCjMI75M1A2tKUQC?si=x',
   )

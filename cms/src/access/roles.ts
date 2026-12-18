@@ -11,7 +11,7 @@
 //              (field "editors"); cannot publish, create or delete
 import type { FieldAccess, PayloadRequest, Where } from 'payload'
 
-import { toId } from '../lib/visibility'
+import { toId } from '../domain/visibility'
 
 export const ROLE_OPTIONS = [
   { label: 'Admin (everything)', value: 'admin' },

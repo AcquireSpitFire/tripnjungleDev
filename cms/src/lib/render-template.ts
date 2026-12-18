@@ -6,7 +6,7 @@ import fs from 'fs'
 import path from 'path'
 
 import { escapeHtml } from '../shared/html'
-import { PLAYER_HOSTS } from './music-links'
+import { PLAYER_HOSTS } from '../domain/music-links'
 import { SITE_NAME, serverUrl } from '../shared/site-identity'
 
 // Relative to the working directory (cms/), because the bundled code lives
@@ -88,7 +88,7 @@ function contentSecurityPolicy(): string {
     `img-src ${self} data:`,
     `media-src ${self}`,
     `connect-src ${self}`,
-    // Players only from the music/video services (src/lib/music-links.ts)
+    // Players only from the music/video services (src/domain/music-links.ts)
     `frame-src ${[...PLAYER_HOSTS, 'https://www.youtube.com'].join(' ')}`,
     "font-src 'self'",
     "manifest-src 'self'",

@@ -42,7 +42,7 @@ const QUIET_ZONE = 4 // modules of white border required by the QR standard
 
 const mm = (value: number) => (value * 72) / 25.4
 
-export { photoShortUrl } from './short-link'
+export { photoShortUrl } from '../domain/short-link'
 
 export async function qrPng(url: string, size = 1024): Promise<Buffer> {
   return QRCode.toBuffer(url, {

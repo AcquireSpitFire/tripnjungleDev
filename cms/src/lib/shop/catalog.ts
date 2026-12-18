@@ -5,11 +5,11 @@
 import type { Payload } from 'payload'
 
 import type { Artist, Exhibition, Media } from '../../payload-types'
-import { absolute, imageUrl } from '../media-url'
+import { absolute, imageUrl } from '../../domain/media-url'
 import { findPublicExhibitions } from '../public-exhibitions'
 import { serverUrl } from '../../shared/site-identity'
 import { isSlug } from '../../shared/slug'
-import { contentIsOpen, toId } from '../visibility'
+import { contentIsOpen, toId } from '../../domain/visibility'
 
 type PrintRow = NonNullable<
   NonNullable<NonNullable<Exhibition['gallery']>[number]['prints']>[number]

@@ -14,14 +14,14 @@ import { todayInVienna } from '../shared/dates'
 import { eventKindLabel, findUpcomingEvents } from './events'
 import { imageHtml } from './image-html'
 import { findComingPicks } from './radio'
-import { releaseDay } from './song-months'
+import { releaseDay } from '../domain/song-months'
 import { escapeHtml } from '../shared/html'
-import { asMedia, isImage } from './media-url'
+import { asMedia, isImage } from '../domain/media-url'
 import { findPublicExhibitions } from './public-exhibitions'
 import { hasUpcomingDate } from './seo'
-import { isSectionShown, visibleSections } from './sections'
+import { isSectionShown, visibleSections } from '../domain/sections'
 import type { SiteSettings } from './site-settings'
-import { getYouTubeId } from './youtube'
+import { getYouTubeId } from '../domain/youtube'
 
 // How many items "Coming up" shows (the rest: /events)
 const MAX_COMING_UP = 6

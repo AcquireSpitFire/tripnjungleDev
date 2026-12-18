@@ -1,7 +1,7 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-sqlite'
 
 // The cover of an exhibition becomes a ticked gallery item ("Cover") instead of a separate upload
-// (src/collections/Exhibitions.ts, src/lib/cover.ts):
+// (src/collections/Exhibitions.ts, src/domain/cover.ts):
 //   1. the cover is in the gallery already → that row is ticked
 //   2. it is not → it becomes the first gallery item, ticked
 //   3. the old column front_page_id is emptied (it stays, so the table is not rebuilt)

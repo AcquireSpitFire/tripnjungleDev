@@ -5,12 +5,12 @@ import type {
   Where,
 } from 'payload'
 
-import { isMonth, MONTH_RULE, REFERENCE_ROLES } from '../lib/song-months'
+import { isMonth, MONTH_RULE, REFERENCE_ROLES } from '../domain/song-months'
 import { canManageRadio } from '../access/roles'
 import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
 import { songPickImageIds, syncMediaLocks } from '../lib/media-lock'
-import { parseMusicLink, validateMusicLink } from '../lib/music-links'
+import { parseMusicLink, validateMusicLink } from '../domain/music-links'
 import { limitPublicQueries } from '../lib/query-limits'
 
 // Song of the month (radio, /radio and /radio/<month>): one song a month with links to listen to

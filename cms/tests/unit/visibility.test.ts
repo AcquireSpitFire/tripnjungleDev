@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { coverRow } from '../../src/lib/cover'
-import { isSectionShown, teaserImageIds, visibleSections } from '../../src/lib/sections'
+import { coverRow } from '../../src/domain/cover'
+import { isSectionShown, teaserImageIds, visibleSections } from '../../src/domain/sections'
 import {
   contentIsOpen,
   getRelease,
@@ -11,7 +11,7 @@ import {
   requestedSlug,
   SLUG_CONTEXT_KEY,
   toId,
-} from '../../src/lib/visibility'
+} from '../../src/domain/visibility'
 
 describe('visibility', () => {
   it('reads old entries from "locked"', () => {

@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 
 import { isOffered, offerKey, parseCartItems } from '../../src/lib/shop/catalog'
 import { formatOrderNumber } from '../../src/lib/shop/checkout'
-import { countryName, isCountryCode, isEuCountry } from '../../src/lib/shop/countries'
+import { countryName, isCountryCode, isEuCountry } from '../../src/domain/shop/countries'
 import {
   containedVat,
   roundMoney,

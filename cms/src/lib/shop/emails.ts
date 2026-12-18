@@ -7,7 +7,7 @@ import type { Payload } from 'payload'
 import { escapeHtml } from '../../shared/html'
 import { SITE_NAME, serverUrl } from '../../shared/site-identity'
 import { operatorAddressLines } from '../../shared/text'
-import { countryName } from './countries'
+import { countryName } from '../../domain/shop/countries'
 import { legalTextToHtml, legalTextToPlain, termsText, withdrawalText } from './legal'
 import { formatMoney, getShopSettings, type ShopSettings } from './settings'
 

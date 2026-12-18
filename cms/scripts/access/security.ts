@@ -215,7 +215,7 @@ export async function checkSecurity(t: Context): Promise<void> {
     direct.docs[0]?.gallery,
   )
 
-  const { requestedSlug } = await import('../../src/lib/visibility')
+  const { requestedSlug } = await import('../../src/domain/visibility')
 
   check(
     'the REST lookup ?where[slug][equals]= counts as direct',

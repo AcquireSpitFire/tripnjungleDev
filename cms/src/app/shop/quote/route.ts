@@ -5,7 +5,7 @@ import { getPayloadClient } from '@/lib/payload-client'
 import { errorJson, json } from '@/shared/http'
 import { parseCartItems } from '@/lib/shop/catalog'
 import { quoteCart } from '@/lib/shop/checkout'
-import { isCountryCode } from '@/lib/shop/countries'
+import { isCountryCode } from '@/domain/shop/countries'
 import { shopPost } from '@/lib/shop/route'
 import { getShopSettings } from '@/lib/shop/settings'
 

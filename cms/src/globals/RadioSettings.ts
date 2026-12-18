@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { canManageRadio } from '../access/roles'
-import { isPlaylistLink } from '../lib/music-links'
+import { isPlaylistLink } from '../domain/music-links'
 
 // Radio settings: the intro of /radio and the playlists of the collective (only linked, never
 // embedded). Its own global, not a tab of Site settings, so managers with the section "Radio"

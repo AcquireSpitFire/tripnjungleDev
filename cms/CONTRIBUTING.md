@@ -95,8 +95,8 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 - **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/shared/site-identity.ts`),
   `getPayloadClient()` (`src/lib/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
   (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page values and
-  `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/lib/media-sizes.ts`), media
-  addresses (`src/lib/media-url.ts`), visitor queries (`src/lib/public-exhibitions.ts`).
+  `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/domain/media-sizes.ts`), media
+  addresses (`src/domain/media-url.ts`), visitor queries (`src/lib/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
 - **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every file
   with `Needs:` / `Provides:`; keep the load order of `src/templates/partials/scripts.html`. They use
@@ -107,7 +107,7 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 ## Add a section
 
 The website is split into sections (Exhibitions, Events, About, …). The menu, the sitemap and the
-start page tiles come from one list, `SECTIONS` in `src/lib/sections.ts`, combined with **Site
+start page tiles come from one list, `SECTIONS` in `src/domain/sections.ts`, combined with **Site
 settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio”:
 
 1. **List entry**: add the key to `SectionKey` and an entry to `SECTIONS` (`path`, `label`,

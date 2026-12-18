@@ -23,7 +23,7 @@ import {
   isArtist,
 } from '../../access/roles'
 import { assertMediaMayBeAdded, mediaIdsOf, syncMediaLocks } from '../../lib/media-lock'
-import { getRelease, getVisibility, toId, type Ref } from '../../lib/visibility'
+import { getRelease, getVisibility, toId, type Ref } from '../../domain/visibility'
 
 type GalleryRow = {
   id?: string | null

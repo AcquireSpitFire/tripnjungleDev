@@ -7,7 +7,7 @@
 //     (public or locked with link, not in planning)
 // or as the portrait of an artist profile, as the poster of a published event, as the image of a
 // published song of the month, or as the teaser image of a shown section (Site settings →
-// Sections, src/lib/sections.ts).
+// Sections, src/domain/sections.ts).
 // Otherwise it is locked. Without login the API and the file route only
 // deliver media with locked: false (see src/collections/Media.ts).
 //
@@ -18,9 +18,9 @@ import { ValidationError, type PayloadRequest } from 'payload'
 
 import { canManageExhibitions, getUserId } from '../access/roles'
 import type { Exhibition, Media, Site } from '../payload-types'
-import { teaserImageIds } from './sections'
+import { teaserImageIds } from '../domain/sections'
 import { isOffered, isSellableMedia } from './shop/catalog'
-import { contentIsOpen, getRelease, toId, type Ref } from './visibility'
+import { contentIsOpen, getRelease, toId, type Ref } from '../domain/visibility'
 import { watermarkKey, watermarkSettings, watermarkSourceId } from './watermark'
 
 type ExhibitionMedia = {

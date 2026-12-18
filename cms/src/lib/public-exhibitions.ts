@@ -3,11 +3,11 @@
 import type { Payload, Where } from 'payload'
 
 import type { Exhibition } from '../payload-types'
-import { SLUG_CONTEXT_KEY } from './visibility'
+import { SLUG_CONTEXT_KEY } from '../domain/visibility'
 
 // Load exhibitions the way an anonymous visitor sees them.
 // A lookup by slug passes it on as context: "locked with link" exhibitions only show their
-// content when asked for directly (see requestedSlug in src/lib/visibility.ts).
+// content when asked for directly (see requestedSlug in src/domain/visibility.ts).
 export async function findPublicExhibitions(payload: Payload, where?: Where) {
   const slug = (where?.slug as { equals?: unknown } | undefined)?.equals
 
