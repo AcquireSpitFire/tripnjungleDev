@@ -28,7 +28,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/style.css?v=VERSION">
+	<link rel="stylesheet" href="/css/v-VERSION/style.css">
 	
 	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ImageGallery","name":"Future show","description":"Tripnjungle is Tom's web gallery: photo and video exhibitions from trips, nights out and everything in between.","url":"http://localhost:3000/exhibition/future-show","image":[],"isPartOf":{"@type":"WebSite","name":"Tripnjungle","url":"http://localhost:3000"}},{"@type":"ExhibitionEvent","name":"Future show","startDate":"2099-03-01T20:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Somewhere","address":"Somewhere"},"image":["http://localhost:3000/api/media/file/test-3-40x30.webp"],"url":"http://localhost:3000/exhibition/future-show","organizer":{"@type":"Organization","name":"Tripnjungle","url":"http://localhost:3000"}}]}</script>
 </head>
@@ -101,16 +101,16 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		<p class="viewer_counter" aria-live="polite"></p>
 	</div>
 
-	<script defer src="/js/data.js?v=VERSION"></script>
-	<script defer src="/js/elements.js?v=VERSION"></script>
-	<script defer src="/js/consent.js?v=VERSION"></script>
-	<script defer src="/js/nav.js?v=VERSION"></script>
-	<script defer src="/js/cart-store.js?v=VERSION"></script>
-	<script defer src="/js/shop.js?v=VERSION"></script>
-	<script defer src="/js/slideshow.js?v=VERSION"></script>
-	<script defer src="/js/viewer.js?v=VERSION"></script>
-	<script defer src="/js/intro.js?v=VERSION"></script>
-	<script defer src="/js/exhibition.js?v=VERSION"></script>
+	<script defer src="/js/v-VERSION/data.js"></script>
+	<script defer src="/js/v-VERSION/elements.js"></script>
+	<script defer src="/js/v-VERSION/consent.js"></script>
+	<script defer src="/js/v-VERSION/nav.js"></script>
+	<script defer src="/js/v-VERSION/cart-store.js"></script>
+	<script defer src="/js/v-VERSION/shop.js"></script>
+	<script defer src="/js/v-VERSION/slideshow.js"></script>
+	<script defer src="/js/v-VERSION/viewer.js"></script>
+	<script defer src="/js/v-VERSION/intro.js"></script>
+	<script defer src="/js/v-VERSION/exhibition.js"></script>
 </body>
 </html>
 

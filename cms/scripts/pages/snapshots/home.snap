@@ -28,7 +28,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/style.css?v=VERSION">
+	<link rel="stylesheet" href="/css/v-VERSION/style.css">
 	
 	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"http://localhost:3000/#website","name":"Tripnjungle","url":"http://localhost:3000/","description":"Photos from trips & nights out.","inLanguage":"en"},{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"Tripnjungle","url":"http://localhost:3000/","logo":"http://localhost:3000/favicon.svg"}]}</script>
 </head>
@@ -66,14 +66,14 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</footer>
 
-	<script defer src="/js/data.js?v=VERSION"></script>
-	<script defer src="/js/elements.js?v=VERSION"></script>
-	<script defer src="/js/consent.js?v=VERSION"></script>
-	<script defer src="/js/nav.js?v=VERSION"></script>
-	<script defer src="/js/cart-store.js?v=VERSION"></script>
-	<script defer src="/js/shop.js?v=VERSION"></script>
-	<script defer src="/js/intro.js?v=VERSION"></script>
-	<script defer src="/js/radio.js?v=VERSION"></script>
+	<script defer src="/js/v-VERSION/data.js"></script>
+	<script defer src="/js/v-VERSION/elements.js"></script>
+	<script defer src="/js/v-VERSION/consent.js"></script>
+	<script defer src="/js/v-VERSION/nav.js"></script>
+	<script defer src="/js/v-VERSION/cart-store.js"></script>
+	<script defer src="/js/v-VERSION/shop.js"></script>
+	<script defer src="/js/v-VERSION/intro.js"></script>
+	<script defer src="/js/v-VERSION/radio.js"></script>
 </body>
 </html>
 

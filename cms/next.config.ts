@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
       { source: '/index.html', destination: '/', permanent: true },
     ]
   },
+  // /css/v-<deploy>/style.css and /js/v-<deploy>/data.js are the files in public/css and public/js
+  // (the version only makes the address new with every deploy, src/web/render-template.ts)
+  async rewrites() {
+    return [{ source: '/:path(css|js)/v-:version/:file*', destination: '/:path/:file*' }]
+  },
   async headers() {
     return [
       {
@@ -65,19 +70,18 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'" }],
       },
       {
-        // The pages link CSS and JS with ?v=<deploy> (src/web/render-template.ts): a new deploy
-        // gives new addresses, so these files may be kept for a year
-        source: '/:path(css|js)/:file*',
-        has: [{ type: 'query', key: 'v' }],
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      {
         // Without the version (e.g. opened by hand): short, so a change shows up soon
         source: '/:path(css|js)/:file*',
-        missing: [{ type: 'query', key: 'v' }],
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
         ],
+      },
+      {
+        // The pages link CSS and JS as /js/v-<deploy>/… (src/web/render-template.ts): a new
+        // deploy gives new addresses, so these files may be kept for a year (this rule comes
+        // last, so it wins over the one above)
+        source: '/:path(css|js)/v-:version/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ]
   },

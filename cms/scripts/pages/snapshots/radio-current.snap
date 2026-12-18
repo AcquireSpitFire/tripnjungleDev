@@ -28,7 +28,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/style.css?v=VERSION">
+	<link rel="stylesheet" href="/css/v-VERSION/style.css">
 	
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicRecording","name":"Current song","byArtist":{"@type":"MusicGroup","name":"Artist"},"url":"http://localhost:3000/radio/2020-01","image":"http://localhost:3000/api/media/file/test-11-40x30.webp","sameAs":["https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC","https://soundcloud.com/artist/track"],"description":"Why we like it. A lot.","isBasedOn":[{"@type":"MusicRecording","name":"Older reference","byArtist":{"@type":"MusicGroup","name":"Someone"},"url":"https://www.youtube.com/watch?v=VERSIONQw4w9WgXcQ"}],"publisher":{"@type":"Organization","name":"Tripnjungle","url":"http://localhost:3000"}}</script>
 </head>
@@ -71,13 +71,13 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</footer>
 
-	<script defer src="/js/data.js?v=VERSION"></script>
-	<script defer src="/js/elements.js?v=VERSION"></script>
-	<script defer src="/js/consent.js?v=VERSION"></script>
-	<script defer src="/js/nav.js?v=VERSION"></script>
-	<script defer src="/js/cart-store.js?v=VERSION"></script>
-	<script defer src="/js/shop.js?v=VERSION"></script>
-	<script defer src="/js/radio.js?v=VERSION"></script>
+	<script defer src="/js/v-VERSION/data.js"></script>
+	<script defer src="/js/v-VERSION/elements.js"></script>
+	<script defer src="/js/v-VERSION/consent.js"></script>
+	<script defer src="/js/v-VERSION/nav.js"></script>
+	<script defer src="/js/v-VERSION/cart-store.js"></script>
+	<script defer src="/js/v-VERSION/shop.js"></script>
+	<script defer src="/js/v-VERSION/radio.js"></script>
 </body>
 </html>
 

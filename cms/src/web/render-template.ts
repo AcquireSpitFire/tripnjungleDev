@@ -47,9 +47,10 @@ const DEFAULT_VALUES: TemplateValues = {
   twitterCard: 'summary_large_image',
 }
 
-// Version for /css/ and /js/: changes with every deploy (Railway sets the
-// commit), otherwise with every server start. The browser caches the files (see
-// next.config.ts) and fetches the new ones right after a deploy because of the new URL.
+// Version for /css/ and /js/: changes with every deploy (Railway sets the commit), otherwise with
+// every server start. The pages link the files as /js/v-<version>/<file> (next.config.ts serves
+// them from public/js/ and lets the browser keep them): a deploy gives new addresses, and the
+// relative imports of the browser modules (import … from "./data.js") stay in the same version.
 const assetVersion = (process.env.RAILWAY_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 12)
 
 function templateValue(value: string | SafeHtml | null | undefined): string {
@@ -67,7 +68,7 @@ export function renderTemplate(name: string, pageValues: TemplateValues): string
   // repeated, a huge response that exhausts the server memory).
   // Partials and the asset version are part of the template itself, put in before any value.
   return readTemplate(name)
-    .replace(/((?:href|src)="\/(?:css|js)\/[^"?#]+)"/g, `$1?v=${assetVersion}"`)
+    .replace(/((?:href|src)=")\/(css|js)\/([^"?#]+)"/g, `$1/$2/v-${assetVersion}/$3"`)
     .replace(
       /\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g,
       (_, rawKey: string | undefined, key: string | undefined) =>
