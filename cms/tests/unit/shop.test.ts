@@ -19,7 +19,7 @@ import {
   toCents,
   zoneFor,
   type ShopSettings,
-} from '../../src/services/shop/settings'
+} from '../../src/domain/shop/pricing'
 
 const settings = {
   vatMode: 'included',

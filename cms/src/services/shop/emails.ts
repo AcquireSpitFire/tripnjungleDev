@@ -9,7 +9,8 @@ import { SITE_NAME, serverUrl } from '../../shared/site-identity'
 import { operatorAddressLines } from '../../shared/text'
 import { countryName } from '../../domain/shop/countries'
 import { legalTextToHtml, legalTextToPlain, termsText, withdrawalText } from './legal'
-import { formatMoney, getShopSettings, type ShopSettings } from './settings'
+import { formatMoney, type ShopSettings } from '../../domain/shop/pricing'
+import { getShopSettings } from './settings'
 
 type Address = {
   name?: string | null

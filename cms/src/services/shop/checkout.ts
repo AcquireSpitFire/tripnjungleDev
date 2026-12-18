@@ -16,14 +16,14 @@ import { countryName, isEuCountry } from '../../domain/shop/countries'
 import {
   CURRENCY,
   containedVat,
-  getStripe,
   roundMoney,
   shippingCost,
   shippingCountries,
   toCents,
   zoneFor,
   type ShopSettings,
-} from './settings'
+} from '../../domain/shop/pricing'
+import { getStripe } from './settings'
 import { MAX_OPEN_CHECKOUTS, releaseValue } from './hold'
 import { copiesLeft } from '../../domain/shop/offers'
 import { countTaken, withStockLock } from './stock'

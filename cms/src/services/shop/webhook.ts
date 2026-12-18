@@ -16,7 +16,7 @@ import type { Order } from '../../payload-types'
 import { formatOrderNumber } from './checkout'
 import { sendOrderConfirmation, sendOrderNotification, sendOrderReceived } from './emails'
 import { withNote } from './order-note'
-import { toCents } from './settings'
+import { toCents } from '../../domain/shop/pricing'
 
 type Session = Stripe.Checkout.Session
 
