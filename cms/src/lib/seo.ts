@@ -2,6 +2,7 @@
 import type { Payload, Where } from 'payload'
 
 import type { Exhibition, Media } from '../payload-types'
+import { firstSize, type ImageSize } from './media-sizes'
 import { SITE_NAME } from './site-identity'
 import { SLUG_CONTEXT_KEY } from './visibility'
 
@@ -18,24 +19,12 @@ export function isImage(media: Media | null | undefined): media is Media {
 // Best public image URL of a medium: the requested size, then the other generated sizes.
 // The original only as a last resort (GIFs, images without generated sizes): visitors cannot
 // load original photos (EXIF/GPS, see src/collections/Media.ts). Videos are no images: null.
-export function imageUrl(
-  media: Media | null,
-  size: 'large' | 'medium' | 'thumb' = 'large',
-): string | null {
+export function imageUrl(media: Media | null, size: ImageSize = 'large'): string | null {
   if (!isImage(media)) {
     return null
   }
 
-  const sizes = (media.sizes || {}) as Record<string, { url?: string | null } | undefined>
-
-  return (
-    sizes[size]?.url ||
-    sizes.large?.url ||
-    sizes.medium?.url ||
-    sizes.thumb?.url ||
-    media.url ||
-    null
-  )
+  return firstSize(media, [size, 'large', 'medium', 'thumb'])?.url || media.url || null
 }
 
 // JSON-LD "Person" entries for the credited artists (only populated profiles)

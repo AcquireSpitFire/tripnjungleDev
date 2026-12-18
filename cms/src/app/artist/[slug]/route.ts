@@ -8,6 +8,7 @@ import { getPayload } from 'payload'
 
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
+import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
 import { absolute, asMedia, findPublicExhibitions, imageUrl } from '@/lib/seo'
 import { SITE_NAME, serverUrl } from '@/lib/site-identity'
@@ -34,17 +35,11 @@ function portraitHtml(portrait: Media | null, name: string): string {
     return ''
   }
 
-  type Size = { url?: string | null; width?: number | null; height?: number | null }
-
-  const sizes = (portrait.sizes || {}) as Record<string, Size | undefined>
-  const srcset = ['thumb', 'medium', 'large']
-    .map((size) => sizes[size])
-    .filter((entry): entry is Size => Boolean(entry?.url && entry.width))
-    .map((entry) => `${escapeHtml(entry.url)} ${entry.width}w`)
-    .join(', ')
+  const srcset = escapeHtml(srcsetValue(srcsetCandidates(portrait)))
   // Dimensions of the generated size: rotated correctly (the original may rely on EXIF)
-  const width = sizes.medium?.width || portrait.width
-  const height = sizes.medium?.height || portrait.height
+  const medium = sizesOf(portrait).medium
+  const width = medium?.width || portrait.width
+  const height = medium?.height || portrait.height
 
   return (
     `<img class="artist_portrait" src="${escapeHtml(src)}"` +

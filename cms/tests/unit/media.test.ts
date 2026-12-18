@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { isPlaylistLink, parseMusicLink, validateMusicLink } from '../../src/lib/music-links'
+import { firstSize, sizeAndLarger, srcsetCandidates, srcsetValue } from '../../src/lib/media-sizes'
 import { absolute, imageUrl } from '../../src/lib/seo'
 import { getYouTubeId } from '../../src/lib/youtube'
 import type { Media } from '../../src/payload-types'
@@ -92,5 +93,32 @@ describe('imageUrl', () => {
     assert.equal(absolute('https://a.at', '/x'), 'https://a.at/x')
     assert.equal(absolute('https://a.at', 'https://b.at/x'), 'https://b.at/x')
     assert.equal(absolute('https://a.at', null), null)
+  })
+})
+
+describe('media sizes', () => {
+  const media = {
+    sizes: {
+      thumb: { url: '/t.webp', width: 400 },
+      medium: { url: '/t.webp', width: 400 },
+      large: { url: '/l.webp', width: 2000 },
+    },
+  } as unknown as Media
+
+  it('picks the first size with a file in the given order', () => {
+    assert.equal(firstSize(media, ['medium', 'large'])?.url, '/t.webp')
+    assert.equal(firstSize({ sizes: {} } as Media, ['large']), null)
+  })
+
+  it('never picks a smaller size than asked for', () => {
+    assert.deepEqual(sizeAndLarger('medium'), ['medium', 'large'])
+  })
+
+  it('lists the srcset candidates, each file once on request', () => {
+    assert.equal(srcsetValue(srcsetCandidates(media)), '/t.webp 400w, /t.webp 400w, /l.webp 2000w')
+    assert.equal(
+      srcsetValue(srcsetCandidates(media, { unique: true })),
+      '/t.webp 400w, /l.webp 2000w',
+    )
   })
 })

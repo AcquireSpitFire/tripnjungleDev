@@ -18,11 +18,12 @@ import path from 'path'
 import sharp, { type OverlayOptions } from 'sharp'
 
 import type { Exhibition, Media, Site } from '../payload-types'
+import { IMAGE_SIZES, sizesOf, type ImageSize } from './media-sizes'
 import { isOffered } from './shop/catalog'
 import { toId, type Ref } from './visibility'
 
-export const WATERMARK_SIZES = ['thumb', 'medium', 'large'] as const
-export type WatermarkSize = (typeof WATERMARK_SIZES)[number]
+export const WATERMARK_SIZES = IMAGE_SIZES
+export type WatermarkSize = ImageSize
 
 export type WatermarkSettings = {
   opacity: number
@@ -129,7 +130,7 @@ export function parseWatermarkFileName(
 // The file to start from: the requested web size, otherwise the nearest other size, otherwise the
 // original (very small images have no sizes; sharp drops its EXIF data when writing).
 function sourceFile(medium: Media, size: WatermarkSize): string | null {
-  const sizes = (medium.sizes || {}) as Record<string, { filename?: string | null } | undefined>
+  const sizes = sizesOf(medium)
   const order: WatermarkSize[] =
     size === 'thumb'
       ? ['thumb', 'medium', 'large']

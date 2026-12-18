@@ -11,6 +11,7 @@ import { getPayload } from 'payload'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { coverMedia } from '@/lib/cover'
+import { srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
 import {
   artistsJsonLd,
@@ -39,20 +40,13 @@ function preloadFirstImage(exhibition: Exhibition): string {
     return ''
   }
 
-  const sizes = (first.sizes || {}) as Record<
-    string,
-    { url?: string | null; width?: number | null } | undefined
-  >
-  const candidates = ['thumb', 'medium', 'large']
-    .map((name) => sizes[name])
-    .filter((size): size is { url: string; width: number } => Boolean(size?.url && size.width))
   const href = imageUrl(first, 'medium')
 
   if (!href) {
     return ''
   }
 
-  const srcset = candidates.map((size) => `${size.url} ${size.width}w`).join(', ')
+  const srcset = srcsetValue(srcsetCandidates(first))
 
   return (
     `<link rel="preload" as="image" href="${escapeHtml(href)}" fetchpriority="high"` +

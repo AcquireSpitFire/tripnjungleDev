@@ -3,6 +3,7 @@
 // twitterCard have defaults (src/lib/render-template.ts).
 import type { Media } from '../payload-types'
 import { escapeHtml, jsonForScript } from './render-template'
+import { firstSize } from './media-sizes'
 import { absolute, isImage } from './seo'
 import { SITE_NAME, serverUrl } from './site-identity'
 
@@ -46,17 +47,7 @@ export function mediaOgImage(media: Media | null | undefined, alt: string): OgIm
     return null
   }
 
-  const sizes = (media.sizes || {}) as Record<
-    string,
-    { url?: string | null; width?: number | null; height?: number | null } | undefined
-  >
-  const size = sizes.medium?.url
-    ? sizes.medium
-    : sizes.large?.url
-      ? sizes.large
-      : sizes.thumb?.url
-        ? sizes.thumb
-        : null
+  const size = firstSize(media, ['medium', 'large', 'thumb'])
   const url = absolute(serverUrl(), size?.url || media.url || null)
 
   return url
