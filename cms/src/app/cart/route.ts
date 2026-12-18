@@ -1,6 +1,6 @@
 // "/cart": the cart (public/js/cart.js). The page itself contains no personal data – the items
 // live in the visitor's browser – so it is cached like the other pages.
-import { escapeHtml } from '@/shared/html'
+import { html } from '@/shared/html'
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
 import { shippingCountries } from '@/domain/shop/pricing'
@@ -27,9 +27,9 @@ export async function GET() {
         sellerName: site.operatorName?.trim() || SITE_NAME,
         shopNote: htmlParagraphs(settings.shopNote),
         manufacturer: settings.manufacturer.replace(/\n/g, ', '),
-        safetyInformation: settings.safetyInformation
-          ? `<p><strong>Safety information:</strong> ${escapeHtml(settings.safetyInformation)}</p>`
-          : '',
+        safetyInformation:
+          settings.safetyInformation &&
+          html`<p><strong>Safety information:</strong> ${settings.safetyInformation}</p>`,
       }
     },
   })
