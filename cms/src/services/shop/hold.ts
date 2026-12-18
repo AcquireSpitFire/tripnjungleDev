@@ -3,7 +3,7 @@
 // Every checkout holds its copies for 35 minutes (src/services/shop/checkout.ts). So that nobody can
 // block a limited edition with endless unpaid checkouts, one connection may have at most
 // MAX_OPEN_CHECKOUTS running checkouts that hold limited copies. The connection is stored only as
-// an anonymous key ("holdKey" = HMAC of the address, src/lib/client-address.ts) and removed from
+// an anonymous key ("holdKey" = HMAC of the address, src/web/client-address.ts) and removed from
 // the order as soon as the checkout ends (Orders → clearHoldKey).
 //
 // Going back from the Stripe page ("cancel_url") passes a release token: /cart then calls

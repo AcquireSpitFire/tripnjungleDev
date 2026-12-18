@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { escapeHtml, jsonForScript } from '../../src/shared/html'
-import { renderTemplate, summarize } from '../../src/lib/render-template'
+import { renderTemplate, summarize } from '../../src/web/render-template'
 import { formattedTextToHtml, formattedTextToPlain } from '../../src/shared/text-format'
 import { normalizeNewlines, operatorAddressLines, splitParagraphs } from '../../src/shared/text'
 import { isSlug } from '../../src/shared/slug'

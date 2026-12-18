@@ -11,8 +11,8 @@ import { escapeHtml } from '@/shared/html'
 import { legalTextToHtml, withdrawalText } from '@/services/shop/legal'
 import { recordWithdrawal } from '@/services/shop/withdrawal'
 import { SITE_NAME } from '@/shared/site-identity'
-import { formatLongDate } from '@/lib/site-settings'
-import { renderStaticPage } from '@/lib/static-page'
+import { formatLongDate } from '@/web/site-settings'
+import { renderStaticPage } from '@/web/static-page'
 
 export const dynamic = 'force-dynamic'
 

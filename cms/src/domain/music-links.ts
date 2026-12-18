@@ -22,7 +22,7 @@ export const PROVIDER_NAMES: Record<MusicProvider, string> = {
   youtube: 'YouTube',
 }
 
-// Hosts of the players – the Content Security Policy allows exactly these (src/lib/render-template.ts)
+// Hosts of the players – the Content Security Policy allows exactly these (src/web/render-template.ts)
 export const PLAYER_HOSTS = [
   'https://open.spotify.com',
   'https://w.soundcloud.com',

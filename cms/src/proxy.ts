@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { clientAddress } from './lib/client-address'
+import { clientAddress } from './web/client-address'
 
 // Rate limits for the login and password endpoints and the shop forms.
 //

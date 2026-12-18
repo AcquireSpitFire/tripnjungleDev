@@ -2,7 +2,7 @@ import type { Field } from 'payload'
 
 import { exhibitionManagersOnlyField } from '../../access/roles'
 
-// Prints of a photo that visitors can buy (src/lib/shop/), a field of every gallery item.
+// Prints of a photo that visitors can buy (src/services/shop/), a field of every gallery item.
 // Visitors read them with the photo (same read access as the gallery). Prints and prices are
 // set by exhibition managers only; artists and editors keep the rows as they are.
 // "No price" (default) shows nothing and adds no watermark. "Fixed price" and "Price on request"

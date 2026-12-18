@@ -49,7 +49,7 @@ Security comes first. Before every change, go through this list:
   image address.
 - **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server built
   itself with `escapeHtml` for every inserted value – never for text from a visitor or the admin.
-- **Form routes** of the shop use `shopPost` (`src/lib/shop/route.ts`): same origin and a small JSON
+- **Form routes** of the shop use `shopPost` (`src/web/shop-post.ts`): same origin and a small JSON
   body are checked there. Other POST routes check `isSameOrigin` themselves.
 - **Rate limits**: a new endpoint that sends e-mails, holds stock or checks secrets gets a limit in
   `src/proxy.ts`.
@@ -95,11 +95,11 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 - **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/shared/site-identity.ts`),
   `getPayloadClient()` (`src/backend/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
   (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page values and
-  `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/domain/media-sizes.ts`), media
+  `notFoundPage` (`src/web/page.ts`), image sizes and srcsets (`src/domain/media-sizes.ts`), media
   addresses (`src/domain/media-url.ts`), visitor queries (`src/services/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
 - **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every file
-  with `Needs:` / `Provides:`; keep the load order of `src/templates/partials/scripts.html`. They use
+  with `Needs:` / `Provides:`; keep the load order of `src/web/templates/partials/scripts.html`. They use
   semicolons and double quotes (Prettier keeps that via an override).
 - **Formatting**: Prettier (`npm run format`); line endings stay as they are (Windows working copies
   use CRLF, the repository LF).
@@ -114,7 +114,7 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    `priority`, `shownByDefault: false` so it stays hidden until it is ready). Run
    `npm run generate:types` and `npm run migrate:create -- <name>`: the key is a new option of the
    select in Site settings → Sections.
-2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/templates/` and, if needed, a
+2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if needed, a
    page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a route that
    renders itself `sectionPageValues(payload, '<key>')` (→ `sectionNotFound()` when it is `null`) and
    `sectionValues(payload)` for its sub pages, so the menu is there and a hidden section answers 404.

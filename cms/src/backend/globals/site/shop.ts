@@ -1,4 +1,5 @@
-// Site settings → Shop: open/closed, VAT, shipping zones, watermark, terms and withdrawal texts (src/lib/shop/).
+// Site settings → Shop: open/closed, VAT, shipping zones, watermark, terms and withdrawal texts
+// (src/services/shop/).
 import type { Tab } from 'payload'
 
 import { COUNTRY_OPTIONS } from '../../../domain/shop/countries'

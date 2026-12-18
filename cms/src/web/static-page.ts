@@ -1,5 +1,5 @@
 // Serve static pages (home, Exhibitions, About, Imprint, Privacy, …)
-// from src/templates with absolute canonical/OG values and the menu (src/domain/sections.ts)
+// from src/web/templates with absolute canonical/OG values and the menu (src/domain/sections.ts)
 import { type Payload } from 'payload'
 
 import { getPayloadClient } from '../backend/payload-client'

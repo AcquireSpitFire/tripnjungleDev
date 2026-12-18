@@ -1,4 +1,4 @@
-// The radio pages (/radio and /radio/<month>, src/templates/radio.html), built on the server:
+// The radio pages (/radio and /radio/<month>, src/web/templates/radio.html), built on the server:
 // the song of the month with its text and reference songs, the earlier songs, the playlists.
 // Everything is loaded the way an anonymous visitor sees it. The players are only placeholders
 // here (link "Open on …" + data attributes); public/js/radio.js loads a player after the visitor
@@ -18,7 +18,7 @@ import { currentMonth, monthLabel, pickPath, REFERENCE_ROLES } from '../domain/s
 import { formattedTextToHtml } from '../shared/text-format'
 
 // Published picks that are out already (month up to the current one), newest month first.
-// A pick published ahead of its month is only announced on the start page (src/lib/hub.ts).
+// A pick published ahead of its month is only announced on the start page (src/web/hub.ts).
 // 100 months are more than eight years of songs.
 export async function findPublishedPicks(payload: Payload): Promise<SongPick[]> {
   const result = await payload.find({
@@ -167,7 +167,7 @@ export function pickHtml(pick: SongPick, options: { current: boolean }): string 
   )
 }
 
-// The song of the month as a block for the start page (src/lib/hub.ts): label, image, song,
+// The song of the month as a block for the start page (src/web/hub.ts): label, image, song,
 // artist, its player (placeholder, public/js/radio.js) and the way to the radio. "top" = it is the
 // first thing on the page, so its image loads with high priority.
 export function radioFeatureHtml(pick: SongPick, top: boolean): string {
@@ -197,7 +197,7 @@ export function radioFeatureHtml(pick: SongPick, top: boolean): string {
   )
 }
 
-// The radio on the start page (src/lib/hub.ts → topOfPageHtml): the song of the month that is out,
+// The radio on the start page (src/web/hub.ts → topOfPageHtml): the song of the month that is out,
 // and – when no exhibition or event with a fixed date is coming – the playlists with their preview
 // players. '' if there is nothing to show at that place.
 export function radioBlockHtml(

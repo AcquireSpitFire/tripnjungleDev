@@ -1,4 +1,4 @@
-// The start page as hub (src/app/route.ts → src/templates/index.html), built on the server so it is
+// The start page as hub (src/app/route.ts → src/web/templates/index.html), built on the server so it is
 // in the HTML right away (search engines, no jumping while loading):
 //   - the poster of what comes next (exhibition, event, playlist release or song of the month),
 //     large, at the top

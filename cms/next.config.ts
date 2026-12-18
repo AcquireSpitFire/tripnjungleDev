@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // The pages live as templates in src/templates and are served with meta data by
+  // The pages live as templates in src/web/templates and are served with meta data by
   // route handlers (src/app/**/route.ts); public/ only contains CSS, JS and images.
   async redirects() {
     return [
@@ -65,7 +65,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'" }],
       },
       {
-        // The pages link CSS and JS with ?v=<deploy> (src/lib/render-template.ts): a new deploy
+        // The pages link CSS and JS with ?v=<deploy> (src/web/render-template.ts): a new deploy
         // gives new addresses, so these files may be kept for a year
         source: '/:path(css|js)/:file*',
         has: [{ type: 'query', key: 'v' }],

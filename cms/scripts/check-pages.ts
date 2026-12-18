@@ -32,7 +32,7 @@ function normalize(text: string): string {
 
         return rowIds.get(id)!
       })
-      // The asset version (commit or server start, src/lib/render-template.ts)
+      // The asset version (commit or server start, src/web/render-template.ts)
       .replace(/\?v=[a-z0-9]+/g, '?v=VERSION')
       // createdAt / updatedAt (sitemap lastmod, JSON answers)
       .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/g, 'TIMESTAMP')

@@ -6,7 +6,7 @@ import { errorJson, json } from '@/shared/http'
 import { parseCartItems } from '@/services/shop/catalog'
 import { quoteCart } from '@/services/shop/checkout'
 import { isCountryCode } from '@/domain/shop/countries'
-import { shopPost } from '@/lib/shop/route'
+import { shopPost } from '@/web/shop-post'
 import { getShopSettings } from '@/services/shop/settings'
 
 export const dynamic = 'force-dynamic'

@@ -5,7 +5,7 @@
 import { getPayloadClient } from '@/backend/payload-client'
 import { errorJson, json } from '@/shared/http'
 import { parseReleaseValue, releaseCheckout } from '@/services/shop/hold'
-import { shopPost } from '@/lib/shop/route'
+import { shopPost } from '@/web/shop-post'
 
 export const dynamic = 'force-dynamic'
 

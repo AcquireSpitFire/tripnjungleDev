@@ -10,7 +10,7 @@ import {
   type SectionSettings,
 } from '../domain/sections'
 
-// <li> entries of the main menu (src/templates/partials/nav.html → {{{navItems}}})
+// <li> entries of the main menu (src/web/templates/partials/nav.html → {{{navItems}}})
 export function navItemsHtml(settings: SectionSettings): string {
   const links = [{ path: '/', label: 'Home' }, ...visibleSections(settings)]
 

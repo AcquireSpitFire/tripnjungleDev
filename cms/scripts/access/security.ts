@@ -311,7 +311,7 @@ export async function checkSecurity(t: Context): Promise<void> {
   check('a long enough password works with the same reset token', reset)
 
   // Template engine, mail links
-  const { renderTemplate } = await import('../../src/lib/render-template')
+  const { renderTemplate } = await import('../../src/web/render-template')
   const count = (html: string) => html.split('SECRET-VALUE').length - 1
   const withPlaceholder = renderTemplate('about.html', {
     title: '{{description}}',
@@ -341,7 +341,7 @@ export async function checkSecurity(t: Context): Promise<void> {
       !withoutPlaceholder.includes('{{>'),
   )
 
-  const { mailtoHref } = await import('../../src/lib/site-settings')
+  const { mailtoHref } = await import('../../src/web/site-settings')
 
   check(
     'mail links cannot add hidden recipients',
@@ -507,7 +507,7 @@ export async function checkSecurity(t: Context): Promise<void> {
     blockedAt(await repeat(11, () => post('/shop/check%6Fut', '203.0.113.10'))) === 10,
   )
 
-  const { addressGroup } = await import('../../src/lib/client-address')
+  const { addressGroup } = await import('../../src/web/client-address')
 
   check(
     'IPv6 addresses of one /64 network share a counter',

@@ -1,4 +1,4 @@
-// /exhibition/<id>: serves src/templates/exhibition.html with title, theme and description
+// /exhibition/<id>: serves src/web/templates/exhibition.html with title, theme and description
 // (rendered on the server, so they are there without JavaScript), meta data, the preview image
 // and JSON-LD. Slideshow, gallery and video are rendered by public/js/exhibition.js in the
 // browser (from sessionStorage or the API).
@@ -7,14 +7,14 @@
 // anonymous visitor, so a locked one has no cover and no gallery here (and no image addresses).
 import { getPayloadClient } from '@/backend/payload-client'
 import { escapeHtml } from '@/shared/html'
-import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionValues } from '@/lib/section-pages'
+import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
+import { sectionValues } from '@/web/section-pages'
 import { coverMedia } from '@/domain/cover'
 import { srcsetCandidates, srcsetValue } from '@/domain/media-sizes'
-import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
+import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/web/page'
 import { asMedia, imageUrl, absolute, isImage } from '@/domain/media-url'
 import { findPublicExhibitions } from '@/services/public-exhibitions'
-import { artistsJsonLd, eventJsonLd, hasUpcomingDate } from '@/lib/seo'
+import { artistsJsonLd, eventJsonLd, hasUpcomingDate } from '@/web/seo'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/shared/site-identity'
 import { isSlug } from '@/shared/slug'
 import type { Exhibition, Media } from '@/payload-types'

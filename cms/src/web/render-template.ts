@@ -1,7 +1,7 @@
-// Fill the HTML templates from src/templates with meta data.
+// Fill the HTML templates from src/web/templates with meta data.
 //   {{key}}    → HTML-escaped
 //   {{{key}}}  → raw (only for HTML the server built itself, never for text from a visitor)
-//   {{> name}} → the shared piece src/templates/partials/<name>.html (head, footer, scripts)
+//   {{> name}} → the shared piece src/web/templates/partials/<name>.html (head, footer, scripts)
 import fs from 'fs'
 import path from 'path'
 
@@ -11,7 +11,7 @@ import { SITE_NAME, serverUrl } from '../shared/site-identity'
 
 // Relative to the working directory (cms/), because the bundled code lives
 // somewhere else in the build than the source file
-const templatesDir = path.join(process.cwd(), 'src', 'templates')
+const templatesDir = path.join(process.cwd(), 'src', 'web', 'templates')
 const cache = new Map<string, string>()
 
 // The template with its partials put in (partials do not contain partials themselves)

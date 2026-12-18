@@ -6,7 +6,7 @@
 //           loadExhibition, loadExhibitions, getExhibition, EVENT_KINDS, loadUpcomingEvents
 //
 // Classic script (no modules): every page loads the same base scripts in this order
-// (src/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
+// (src/web/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
 // shop.js – each one may use what the earlier ones provide.
 //
 // The data comes from the Payload API (/api/exhibitions), served by the same app. Here it is

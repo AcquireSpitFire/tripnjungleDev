@@ -5,7 +5,7 @@
 // Add a section: see CONTRIBUTING.md → "Add a section".
 //
 // Server only. Visitors never see a switched-off section: it is not in the menu or the sitemap,
-// and its pages answer 404 (sectionNotFound in src/lib/section-pages.ts).
+// and its pages answer 404 (sectionNotFound in src/web/section-pages.ts).
 import type { Media, Site } from '../payload-types'
 import { toId } from './visibility'
 

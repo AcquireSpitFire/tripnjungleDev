@@ -113,7 +113,7 @@ export async function checkLegal(t: Context): Promise<void> {
 
   // Withdrawal function: linked on the start page and the shop pages (footer-shop partial), and the
   // form also works without JavaScript
-  const { renderTemplate } = await import('../../src/lib/render-template')
+  const { renderTemplate } = await import('../../src/web/render-template')
   const linksWithdrawal = (template: string) =>
     renderTemplate(template, { title: 'x' }).includes('>Withdraw from contract here</a>')
 

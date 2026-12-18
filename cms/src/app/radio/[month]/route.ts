@@ -3,11 +3,11 @@
 // "radio" is switched off.
 import { getPayloadClient } from '@/backend/payload-client'
 import { isMonth } from '@/domain/song-months'
-import { notFoundPage, ogImageValues } from '@/lib/page'
-import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/lib/radio'
+import { notFoundPage, ogImageValues } from '@/web/page'
+import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/web/radio'
 import { monthLabel } from '@/domain/song-months'
-import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionNotFound, sectionPageValues } from '@/lib/section-pages'
+import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
+import { sectionNotFound, sectionPageValues } from '@/web/section-pages'
 import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'

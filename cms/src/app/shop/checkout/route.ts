@@ -3,13 +3,13 @@
 // Rate limited per IP address in src/proxy.ts; at most 2 running checkouts with limited copies per
 // connection (src/services/shop/hold.ts).
 import { getPayloadClient } from '@/backend/payload-client'
-import { clientAddress } from '@/lib/client-address'
+import { clientAddress } from '@/web/client-address'
 import { errorJson, json } from '@/shared/http'
 import { parseCartItems } from '@/services/shop/catalog'
 import { createCheckout } from '@/services/shop/checkout'
 import { isCountryCode } from '@/domain/shop/countries'
 import { holdKeyFor } from '@/services/shop/hold'
-import { shopPost } from '@/lib/shop/route'
+import { shopPost } from '@/web/shop-post'
 import { getShopSettings } from '@/services/shop/settings'
 import { serverUrl } from '@/shared/site-identity'
 

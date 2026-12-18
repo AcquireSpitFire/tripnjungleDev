@@ -1,5 +1,5 @@
 // "/privacy": privacy policy from Admin → Site settings → Privacy
-import { renderStaticPage } from '@/lib/static-page'
+import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
 import { escapeHtml } from '@/shared/html'
 import {
@@ -8,7 +8,7 @@ import {
   htmlParagraphs,
   htmlRequired,
   htmlUrlLink,
-} from '@/lib/site-settings'
+} from '@/web/site-settings'
 
 export const dynamic = 'force-dynamic'
 

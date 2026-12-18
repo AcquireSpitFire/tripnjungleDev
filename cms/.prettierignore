@@ -3,4 +3,4 @@ src/payload-types.ts
 src/backend/migrations/
 src/app/(payload)/
 # HTML templates with {{placeholders}}: formatted by hand (tabs)
-src/templates/
+src/web/templates/

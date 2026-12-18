@@ -51,7 +51,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</header>
 
-	<!-- Built on the server (src/lib/radio.ts). The players are placeholders with an
+	<!-- Built on the server (src/web/radio.ts). The players are placeholders with an
 	     "Open on …" link; public/js/radio.js loads a player after the visitor agreed. -->
 	<main class="radio_page">
 		<p class="back_link"><a href="/radio">‹ All songs of the month</a></p>

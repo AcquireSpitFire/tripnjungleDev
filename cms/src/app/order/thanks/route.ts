@@ -5,7 +5,7 @@
 import { getPayloadClient } from '@/backend/payload-client'
 import { escapeHtml } from '@/shared/html'
 import { SITE_NAME } from '@/shared/site-identity'
-import { renderStaticPage } from '@/lib/static-page'
+import { renderStaticPage } from '@/web/static-page'
 
 export const dynamic = 'force-dynamic'
 

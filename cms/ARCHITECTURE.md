@@ -7,7 +7,7 @@ How Tripnjungle is built, for everyone who works on the code. Running and operat
 
 One Next.js app (`cms/`) contains everything: **Payload CMS** (admin at `/admin`, REST API at `/api`,
 SQLite database, uploads on disk) and the **public website**. The public pages are plain HTML templates
-(`src/templates/`) that route handlers (`src/app/**/route.ts`) fill with meta data on the server; small
+(`src/web/templates/`) that route handlers (`src/app/**/route.ts`) fill with meta data on the server; small
 classic browser scripts (`public/js/`) then load the exhibitions from the Payload API and build
 slideshows, galleries and the shop. There is no React on the public pages. Payments go through Stripe
 Checkout, e-mails through SMTP. Production runs on Railway with one persistent volume for the database
@@ -19,7 +19,7 @@ and the media.
 flowchart LR
   B["Browser"] --> P["src/proxy.ts<br/>rate limits"]
   P --> R["Route handler<br/>src/app/**/route.ts"]
-  R --> T["renderTemplate<br/>src/templates + partials"]
+  R --> T["renderTemplate<br/>src/web/templates + partials"]
   T --> H["HTML page<br/>title, meta, JSON-LD, nav"]
   H --> JS["public/js/*.js<br/>classic scripts"]
   JS -->|"fetch, no cookies"| API["/api/exhibitions<br/>Payload REST + access rules"]
@@ -158,11 +158,11 @@ key and for the file – one rule in one place.
 ## Browser scripts
 
 Classic scripts sharing globals, loaded with `defer` in this order on every page
-(`src/templates/partials/scripts.html`): `data.js` → `elements.js` → `consent.js` → `nav.js` →
+(`src/web/templates/partials/scripts.html`): `data.js` → `elements.js` → `consent.js` → `nav.js` →
 `cart-store.js` → `shop.js`, then the page script (`exhibition.js`, `photo.js`,
 `events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
 `slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built on the
-server, `src/lib/hub.ts`). Every file starts with **Needs / Provides**.
+server, `src/web/hub.ts`). Every file starts with **Needs / Provides**.
 `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
 for its `<body data-page>`, so their top-level names must not clash.
 
@@ -192,14 +192,14 @@ cms/
 
 | I want to … | Look at |
 | --- | --- |
-| change a page's text or layout | `src/templates/<page>.html`, `public/css/style.css` |
-| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/lib/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/templates/index.html` |
-| change header/footer on all pages | `src/templates/partials/` |
+| change a page's text or layout | `src/web/templates/<page>.html`, `public/css/style.css` |
+| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/web/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/web/templates/index.html` |
+| change header/footer on all pages | `src/web/templates/partials/` |
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/backend/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/lib/shop/` |
-| change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/templates/imprint.html`, `privacy.html` |
-| change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/lib/seo.ts`, `src/lib/page.ts` |
+| change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
+| change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts` |
 | change rate limits | `src/proxy.ts` |
 | change the slideshow or the fullscreen view | `public/js/slideshow.js`, `public/js/viewer.js` |

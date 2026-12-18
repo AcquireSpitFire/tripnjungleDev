@@ -3,7 +3,7 @@
 // src/services/shop/withdrawal.ts (the same form also works without JavaScript: POST /withdrawal).
 import { getPayloadClient } from '@/backend/payload-client'
 import { errorJson, json } from '@/shared/http'
-import { shopPost } from '@/lib/shop/route'
+import { shopPost } from '@/web/shop-post'
 import { recordWithdrawal } from '@/services/shop/withdrawal'
 
 export const dynamic = 'force-dynamic'

@@ -1,6 +1,6 @@
-// Shared values of the HTML pages (src/templates/partials/head.html). Every page sets title,
+// Shared values of the HTML pages (src/web/templates/partials/head.html). Every page sets title,
 // description, robots, canonical and its preview image (ogImageValues); siteName, ogType and
-// twitterCard have defaults (src/lib/render-template.ts).
+// twitterCard have defaults (src/web/render-template.ts).
 import type { Media } from '../payload-types'
 import { escapeHtml, jsonForScript } from '../shared/html'
 import { htmlResponse, renderTemplate } from './render-template'

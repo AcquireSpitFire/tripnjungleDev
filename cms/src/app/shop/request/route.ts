@@ -6,7 +6,7 @@
 import { getPayloadClient } from '@/backend/payload-client'
 import { findOffers, offerKey } from '@/services/shop/catalog'
 import { sendPriceRequestEmail } from '@/services/shop/emails'
-import { shopPost } from '@/lib/shop/route'
+import { shopPost } from '@/web/shop-post'
 import { cleanText, errorJson, isEmail, json } from '@/shared/http'
 import { getShopSettings } from '@/services/shop/settings'
 import { isSlug } from '@/shared/slug'
