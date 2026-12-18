@@ -7,7 +7,8 @@ import {
   isArtist,
 } from '../access/roles'
 import { requireAcceptedTerms } from '../contributor-terms'
-import { assertMediaMayBeAdded, syncMediaLocks } from '../media-lock'
+import { syncMediaLocks } from '../media-lock/sync'
+import { assertMediaMayBeAdded } from '../media-lock/upload-guard'
 import { limitPublicQueries } from '../query-limits'
 import { SLUG_RULE, isSlug } from '../../shared/slug'
 import { toId } from '../../domain/visibility'

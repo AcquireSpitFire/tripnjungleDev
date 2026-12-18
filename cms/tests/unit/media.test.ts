@@ -2,7 +2,13 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { isPlaylistLink, parseMusicLink, validateMusicLink } from '../../src/domain/music-links'
+import {
+  isPlaylistLink,
+  MUSIC_LINK_RULE,
+  PLAYER_HOSTS,
+  parseMusicLink,
+  validateMusicLink,
+} from '../../src/domain/music-links'
 import {
   firstSize,
   sizeAndLarger,
@@ -151,5 +157,25 @@ describe('watermarkSettings', () => {
       { opacity: 60, size: 10, position: 'tiled' },
     )
     assert.deepEqual(watermarkSettings({}), { opacity: 18, size: 35, position: 'center' })
+  })
+})
+
+describe('music providers', () => {
+  it('give the players for the Content Security Policy and the rule for the admin', () => {
+    assert.deepEqual(PLAYER_HOSTS, [
+      'https://open.spotify.com',
+      'https://w.soundcloud.com',
+      'https://www.youtube-nocookie.com',
+    ])
+    assert.equal(
+      MUSIC_LINK_RULE,
+      'A link to a song on Spotify (open.spotify.com/track/…), SoundCloud (soundcloud.com/artist/track) or YouTube (youtube.com/watch?v=… or youtu.be/…). SoundCloud short links (on.soundcloud.com) do not work – open them and copy the full address.',
+    )
+  })
+
+  it('accept playlist links only on the exact hosts', () => {
+    assert.equal(isPlaylistLink('https://m.soundcloud.com/a/sets/b'), true)
+    assert.equal(isPlaylistLink('https://openXspotify.com/playlist/x'), false)
+    assert.equal(isPlaylistLink('https://evil.example/youtube.com/x'), false)
   })
 })

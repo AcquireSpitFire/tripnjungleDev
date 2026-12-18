@@ -3,7 +3,7 @@ import type { GlobalAfterChangeHook, GlobalConfig } from 'payload'
 import { isAdmin } from '../access/roles'
 import type { Site as SiteDoc } from '../../payload-types'
 import { shopStatusEndpoint } from '../endpoints/shop-status'
-import { syncMediaLocks } from '../media-lock'
+import { syncMediaLocks } from '../media-lock/sync'
 import { toId } from '../../domain/visibility'
 import { aboutTab } from './site/about'
 import { contributorTermsTab } from './site/contributor-terms'
@@ -50,7 +50,7 @@ const resyncWatermarkedMedia: GlobalAfterChangeHook = async ({ doc, previousDoc,
 }
 
 // Teaser images of the sections are public while their section is shown: every image that was
-// or is a teaser gets its lock recomputed (src/backend/media-lock.ts)
+// or is a teaser gets its lock recomputed (src/backend/media-lock/sync.ts)
 const resyncTeaserImages: GlobalAfterChangeHook = async ({ doc, previousDoc, req }) => {
   const rowsOf = (site: Pick<SiteDoc, 'sections'> | null | undefined) =>
     (site?.sections || []).map((row) => ({

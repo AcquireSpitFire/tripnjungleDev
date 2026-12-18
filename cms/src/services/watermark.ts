@@ -1,7 +1,7 @@
 // Watermark on photos that are for sale.
 //
 // A medium is "for sale" when some exhibition offers a print of it with a fixed price or on
-// request (src/backend/media-lock.ts sets "forSale" and "watermarkKey"). Visitors then only get
+// request (src/backend/media-lock/sync.ts sets "forSale" and "watermarkKey"). Visitors then only get
 // watermarked copies of its web sizes, everywhere it is shown: src/backend/collections/Media.ts rewrites
 // the URLs to /media-wm/<id>-<key>-<size>.webp and refuses the plain files to visitors.
 //

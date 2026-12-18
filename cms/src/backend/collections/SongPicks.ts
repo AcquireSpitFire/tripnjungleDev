@@ -9,7 +9,8 @@ import { isMonth, MONTH_RULE, REFERENCE_ROLES } from '../../domain/song-months'
 import { canManageRadio } from '../access/roles'
 import { auditFields, auditHook } from '../audit'
 import { requireAcceptedTerms } from '../contributor-terms'
-import { songPickImageIds, syncMediaLocks } from '../media-lock'
+import { songPickImageIds } from '../media-lock/media-ids'
+import { syncMediaLocks } from '../media-lock/sync'
 import { parseMusicLink, validateMusicLink } from '../../domain/music-links'
 import { limitPublicQueries } from '../query-limits'
 
@@ -18,7 +19,7 @@ import { limitPublicQueries } from '../query-limits'
 // it is made of or relates to (original, samples, other versions …).
 //
 //   status   planning  – only visible in the admin; the image stays locked
-//            published – on the radio pages; the image becomes public (src/backend/media-lock.ts)
+//            published – on the radio pages; the image becomes public (src/backend/media-lock/sync.ts)
 //
 // Only admins and managers with the section "Radio" create and change picks
 // (src/backend/access/roles.ts). Visitors read published picks only.

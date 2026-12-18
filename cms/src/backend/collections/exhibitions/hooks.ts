@@ -22,7 +22,9 @@ import {
   getArtistProfileId,
   isArtist,
 } from '../../access/roles'
-import { assertMediaMayBeAdded, mediaIdsOf, syncMediaLocks } from '../../media-lock'
+import { mediaIdsOf } from '../../media-lock/media-ids'
+import { syncMediaLocks } from '../../media-lock/sync'
+import { assertMediaMayBeAdded } from '../../media-lock/upload-guard'
 import { getRelease, getVisibility, toId, type Ref } from '../../../domain/visibility'
 
 type GalleryRow = {

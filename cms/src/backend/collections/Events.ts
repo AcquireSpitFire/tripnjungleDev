@@ -8,7 +8,8 @@ import type {
 import { canManageEvents } from '../access/roles'
 import { auditFields, auditHook } from '../audit'
 import { requireAcceptedTerms } from '../contributor-terms'
-import { eventPosterIds, syncMediaLocks } from '../media-lock'
+import { eventPosterIds } from '../media-lock/media-ids'
+import { syncMediaLocks } from '../media-lock/sync'
 import { limitPublicQueries } from '../query-limits'
 import { SLUG_RULE, isSlug } from '../../shared/slug'
 
@@ -17,7 +18,7 @@ import { SLUG_RULE, isSlug } from '../../shared/slug'
 // page) together with the upcoming exhibitions, sorted by date.
 //
 //   status   planning  – only visible in the admin; posters stay locked
-//            published – visible to everybody, posters become public (src/backend/media-lock.ts)
+//            published – visible to everybody, posters become public (src/backend/media-lock/sync.ts)
 //
 // Only admins and managers with the section "Events" create and change events
 // (src/backend/access/roles.ts). Visitors read published events only.

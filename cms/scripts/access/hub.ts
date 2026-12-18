@@ -152,16 +152,17 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // Announcements with a lower priority: the rule with fixed dates
-  const { chooseAnnouncements } = await import('../../src/domain/coming-up')
+  const { chooseAnnouncements, PRIORITY } = await import('../../src/domain/coming-up')
   const announce = (today: string, busy: { from: string; to: string }[], withPlaylist = true) => {
-    const result = chooseAnnouncements({
-      today,
-      busy,
-      playlists: withPlaylist ? [{ day: '2027-02-01' }] : [],
-      songs: [{ day: '2027-02-01' }],
-    })
+    const day = { from: '2027-02-01', to: '2027-02-01' }
+    const shown = chooseAnnouncements(today, [
+      ...busy.map((days) => ({ priority: PRIORITY.always, days, value: 'busy' })),
+      ...(withPlaylist ? [{ priority: PRIORITY.playlist, days: day, value: 'playlist' }] : []),
+      { priority: PRIORITY.song, days: day, value: 'song' },
+    ])
+    const count = (value: string) => shown.filter((shownValue) => shownValue === value).length
 
-    return `${result.playlists.length}/${result.songs.length}`
+    return `${count('playlist')}/${count('song')}`
   }
 
   check(
