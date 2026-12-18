@@ -5,7 +5,7 @@ import type { Payload } from 'payload'
 
 import type { Exhibition } from '../payload-types'
 import { absolute, asMedia, imageUrl } from '../domain/media-url'
-import { isSectionShown, visibleSections } from '../domain/sections'
+import { isSectionShown, visibleSections, type SectionKey } from '../domain/sections'
 import { pickPath } from '../domain/song-months'
 import { toId } from '../domain/visibility'
 import { findAllPublicExhibitions } from './public-exhibitions'
@@ -30,6 +30,8 @@ export type SitemapContext = {
 
 export type SitemapSource = {
   name: string
+  // Only asked while this section is shown (src/domain/sections.ts)
+  section?: SectionKey
   entries: (context: SitemapContext) => SitemapEntry[] | Promise<SitemapEntry[]>
 }
 
@@ -118,18 +120,17 @@ const artists: SitemapSource = {
   },
 }
 
-// Songs of the month, each on its own page – while the radio is shown
+// Songs of the month, each on its own page
 const songPicks: SitemapSource = {
   name: 'songs of the month',
-  entries: async ({ payload, base, site }) =>
-    isSectionShown(site, 'radio')
-      ? (await findPublishedPicks(payload)).map((pick) => ({
-          loc: base + pickPath(pick),
-          lastmod: pick.updatedAt?.slice(0, 10),
-          priority: '0.5',
-          image: absolute(base, imageUrl(asMedia(pick.image), 'large')),
-        }))
-      : [],
+  section: 'radio',
+  entries: async ({ payload, base }) =>
+    (await findPublishedPicks(payload)).map((pick) => ({
+      loc: base + pickPath(pick),
+      lastmod: pick.updatedAt?.slice(0, 10),
+      priority: '0.5',
+      image: absolute(base, imageUrl(asMedia(pick.image), 'large')),
+    })),
 }
 
 export const SITEMAP_SOURCES: readonly SitemapSource[] = [
@@ -147,7 +148,9 @@ export async function findSitemapEntries(payload: Payload, base: string): Promis
   const entries: SitemapEntry[] = []
 
   for (const source of SITEMAP_SOURCES) {
-    entries.push(...(await source.entries(context)))
+    if (!source.section || isSectionShown(site, source.section)) {
+      entries.push(...(await source.entries(context)))
+    }
   }
 
   return entries

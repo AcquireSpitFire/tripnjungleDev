@@ -9,10 +9,8 @@
 import type { Media, Site } from '../payload-types'
 import { toId } from './visibility'
 
-export type SectionKey = 'exhibitions' | 'events' | 'radio' | 'about'
-
-export type SectionDefinition = {
-  key: SectionKey
+type SectionDefinitionOf<Key extends string> = {
+  key: Key
   // Main page of the section (menu link, start page tile)
   path: string
   // Name in the menu and on the tile
@@ -29,7 +27,7 @@ export type SectionDefinition = {
   tile?: boolean
 }
 
-export const SECTIONS: readonly SectionDefinition[] = [
+const SECTION_LIST = [
   {
     key: 'exhibitions',
     path: '/exhibitions',
@@ -51,7 +49,23 @@ export const SECTIONS: readonly SectionDefinition[] = [
     priority: '0.3',
     tile: false,
   },
-]
+] as const satisfies readonly SectionDefinitionOf<string>[]
+
+// The keys come from the list above – one place to add a section
+export type SectionKey = (typeof SECTION_LIST)[number]['key']
+
+export type SectionDefinition = SectionDefinitionOf<SectionKey>
+
+export const SECTIONS: readonly SectionDefinition[] = SECTION_LIST
+
+// The select of Site settings → Sections (src/backend/globals/site/sections.ts) offers exactly these
+// keys; after adding one, "npm run generate:types" makes this line compile again
+type SiteSectionKey = NonNullable<Site['sections']>[number]['section']
+export const SECTION_KEYS_MATCH_SITE_SETTINGS: [SectionKey] extends [SiteSectionKey]
+  ? [SiteSectionKey] extends [SectionKey]
+    ? true
+    : never
+  : never = true
 
 export type SectionSettingsRow = NonNullable<Site['sections']>[number]
 
