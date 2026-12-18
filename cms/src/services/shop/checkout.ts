@@ -10,11 +10,12 @@ import type { Payload } from 'payload'
 
 import type { Order } from '../../payload-types'
 import { cartItemKey, type CartItemInput, type Offer } from '../../domain/shop/offers'
-import { CURRENCY, toCents, type ShopSettings } from '../../domain/shop/pricing'
+import type { ShopSettings } from '../../domain/shop/pricing'
 import { formatOrderNumber, priceQuote, type Quote } from '../../domain/shop/quote'
 import { SITE_NAME } from '../../shared/site-identity'
 import { findOffers } from './catalog'
 import { MAX_OPEN_CHECKOUTS, releaseValue } from './hold'
+import { checkoutSessionParams } from './payment/stripe-checkout'
 import { getStripe } from './settings'
 import { countTaken, withStockLock } from './stock'
 
@@ -160,68 +161,17 @@ export async function createCheckout(
   // The Stripe session is created outside the lock: the copies are already held by the order
   try {
     const session = await getStripe().checkout.sessions.create(
-      {
-        mode: 'payment',
-        client_reference_id: String(order.id),
-        metadata: { orderId: String(order.id), orderNumber },
-        payment_intent_data: {
-          metadata: { orderId: String(order.id), orderNumber },
-          description: `${orderNumber} – ${SITE_NAME} prints`,
-        },
-        line_items: quote.lines.map((line) => ({
-          quantity: line.quantity,
-          price_data: {
-            currency: CURRENCY,
-            unit_amount: toCents(line.price ?? 0),
-            product_data: {
-              name: `${line.photoName} – ${line.label}`.slice(0, 250),
-              description:
-                [
-                  line.size,
-                  line.material,
-                  line.artistName ? 'by ' + line.artistName : '',
-                  line.details,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')
-                  .slice(0, 500) || undefined,
-              // Stripe shows the image on its page; it must be reachable publicly over https
-              images: line.thumbUrl.startsWith('https://') ? [line.thumbUrl] : undefined,
-            },
-          },
-        })),
-        // Only the country the shipping cost was calculated for
-        shipping_address_collection: { allowed_countries: [country] },
-        shipping_options: [
-          {
-            shipping_rate_data: {
-              type: 'fixed_amount',
-              display_name:
-                `Shipping ${quote.countryName}${quote.deliveryTime ? ' (' + quote.deliveryTime + ')' : ''}`.slice(
-                  0,
-                  100,
-                ),
-              fixed_amount: { amount: toCents(quote.shipping ?? 0), currency: CURRENCY },
-            },
-          },
-        ],
-        billing_address_collection: 'required',
-        locale: 'auto',
-        submit_type: 'pay',
-        expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60 + 30,
-        custom_text: {
-          submit: {
-            message:
-              `By clicking “Pay” you place a binding order with ${seller} under our terms (${base}/terms). No refunds apart from the statutory right of withdrawal: ${base}/withdrawal. ${quote.vatNote}.${quote.customsNote ? ' ' + quote.customsNote : ''}`.slice(
-                0,
-                1200,
-              ),
-          },
-        },
-        success_url: `${base}/order/thanks?session_id={CHECKOUT_SESSION_ID}`,
+      checkoutSessionParams({
+        orderId: order.id,
+        orderNumber,
+        quote,
+        country,
+        seller,
+        base,
         // Back to the cart; the release value lets it give the held copies back at once
-        cancel_url: `${base}/cart?released=${releaseValue(payload.secret, order.id)}`,
-      },
+        cancelUrl: `${base}/cart?released=${releaseValue(payload.secret, order.id)}`,
+        expiresAt: Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60 + 30,
+      }),
       // A retry of the same request never creates a second session for the order
       { idempotencyKey: `checkout-order-${order.id}` },
     )
