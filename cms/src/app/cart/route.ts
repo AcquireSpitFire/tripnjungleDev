@@ -1,4 +1,4 @@
-// "/cart": the cart (public/js/cart.js). The page itself contains no personal data – the items
+// "/cart": the cart (public/js/pages/cart.js). The page itself contains no personal data – the items
 // live in the visitor's browser – so it is cached like the other pages.
 import { html } from '@/shared/html'
 import { renderStaticPage } from '@/web/static-page'

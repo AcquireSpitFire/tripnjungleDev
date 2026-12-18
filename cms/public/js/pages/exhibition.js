@@ -8,9 +8,21 @@
 // watch again. Locked exhibitions (locked: true) only show a notice, except with visibility
 // "link" (access via the direct address). The data comes from sessionStorage (preloaded by
 // intro.js) or the API.
-//
-// Needs:    data.js, elements.js, consent.js, shop.js (setupExhibitionShop), slideshow.js, viewer.js
-// Provides: –
+
+import { SITE_NAME } from "../config.js";
+import { createYouTubeNotice, hasYouTubeConsent } from "../consent.js";
+import {
+  PREVIEW,
+  canView,
+  getExhibitionLink,
+  getYouTubeId,
+  isValidId,
+  loadExhibition,
+} from "../data.js";
+import { createArtistCredit, createParagraph, setImageSources } from "../elements.js";
+import { setupExhibitionShop } from "../shop.js";
+import { createSlideshow } from "../slideshow.js";
+import { createViewer } from "../viewer.js";
 
 const titleElement = document.getElementById("title");
 const themeElement = document.getElementById("theme");

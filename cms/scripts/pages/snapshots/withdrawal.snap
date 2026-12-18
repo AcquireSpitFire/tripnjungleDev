@@ -28,7 +28,18 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<meta name="theme-color" content="#000000">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="manifest" href="/manifest.webmanifest">
-	<link rel="stylesheet" href="/css/style.css?v=VERSION">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
 	
 	
 </head>
@@ -95,13 +106,9 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</footer>
 
-	<script defer src="/js/data.js?v=VERSION"></script>
-	<script defer src="/js/elements.js?v=VERSION"></script>
-	<script defer src="/js/consent.js?v=VERSION"></script>
-	<script defer src="/js/nav.js?v=VERSION"></script>
-	<script defer src="/js/cart-store.js?v=VERSION"></script>
-	<script defer src="/js/shop.js?v=VERSION"></script>
-	<script defer src="/js/withdrawal-form.js?v=VERSION"></script>
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"eventKinds":{"party":"Party","opening":"Exhibition opening","premiere":"Video premiere","release":"Release","drop":"Merch drop","playlist":"Playlist release","other":""},"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/withdrawal-form.js"></script>
 </body>
 </html>
 

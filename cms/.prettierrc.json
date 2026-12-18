@@ -7,7 +7,7 @@
   "embeddedLanguageFormatting": "off",
   "overrides": [
     {
-      "files": "public/js/*.js",
+      "files": "public/js/**/*.js",
       "options": {
         "singleQuote": false,
         "semi": true

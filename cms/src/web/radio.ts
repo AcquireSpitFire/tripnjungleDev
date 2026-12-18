@@ -1,7 +1,7 @@
 // The radio pages (/radio and /radio/<month>, src/web/templates/radio.html), built on the server:
 // the song of the month with its text and reference songs, the earlier songs, the playlists.
 // Everything is loaded the way an anonymous visitor sees it. The players are only placeholders
-// here (link "Open on …" + data attributes); public/js/radio.js loads a player after the visitor
+// here (link "Open on …" + data attributes); public/js/pages/radio.js loads a player after the visitor
 // agreed to that service (public/js/consent.js).
 import type { RadioSetting, SongPick } from '../payload-types'
 import { imageHtml } from './image-html'
@@ -106,7 +106,7 @@ export function pickHtml(pick: SongPick, options: { current: boolean }): SafeHtm
 }
 
 // The song of the month as a block for the start page (src/web/hub.ts): label, image, song,
-// artist, its player (placeholder, public/js/radio.js) and the way to the radio. "top" = it is the
+// artist, its player (placeholder, public/js/pages/radio.js) and the way to the radio. "top" = it is the
 // first thing on the page, so its image loads with high priority.
 export function radioFeatureHtml(pick: SongPick, top: boolean): SafeHtml {
   const link = listenLinks(pick)[0]

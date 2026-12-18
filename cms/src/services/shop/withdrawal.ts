@@ -3,7 +3,7 @@
 // acknowledgement of receipt by e-mail. The acknowledgement only goes to the address stored with
 // the order, so the form cannot send e-mails to anybody else.
 //
-// Used by POST /shop/withdrawal (JSON, public/js/withdrawal-form.js) and by POST /withdrawal (the
+// Used by POST /shop/withdrawal (JSON, public/js/pages/withdrawal-form.js) and by POST /withdrawal (the
 // same form without JavaScript). Both are rate limited in src/proxy.ts.
 import type { Payload } from 'payload'
 

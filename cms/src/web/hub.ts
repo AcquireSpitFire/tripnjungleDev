@@ -6,7 +6,7 @@
 //   - "Coming up": the other upcoming exhibitions and events, by date (a swipeable strip on phones)
 //   - one tile per shown section (Site settings → Sections: order, teaser text and image)
 // Everything is loaded the way an anonymous visitor sees it. Poster links with an intro video
-// carry data-intro for public/js/intro.js, the only script of the page.
+// carry data-intro for public/js/pages/intro.js, the only script of the page.
 import type { Media } from '../payload-types'
 import { SONG_KIND, type ComingUpItem } from '../domain/coming-up'
 import { isImage } from '../domain/media-url'

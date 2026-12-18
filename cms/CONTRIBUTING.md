@@ -108,10 +108,12 @@ and `20261125_183903_shop`).
   (`src/domain/media-sizes.ts`), media addresses (`src/domain/media-url.ts`), visitor queries
   (`src/services/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
-- **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every
-  file with `Needs:` / `Provides:`; keep the load order of
-  `src/web/templates/partials/scripts.html`. They use semicolons and double quotes (Prettier keeps
-  that via an override).
+- **Browser scripts** are ES modules without a build step: import what a file uses
+  (`import { isLocked } from "./data.js"`, with the `.js` ending) and export only what other files
+  use. Only entry modules (`site.js` and the page's module in its template) may do something when
+  they load; a shared module only exports. They use semicolons and double quotes (Prettier keeps
+  that via an override). A value the server's rules already know (a limit, a label, a host) goes
+  into `src/web/browser-config.ts` and is read from `public/js/config.js`, not copied.
 - **Formatting**: Prettier (`npm run format`); line endings stay as they are (Windows working copies
   use CRLF, the repository LF).
 
@@ -127,7 +129,7 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    `SECTION_KEYS_MATCH_SITE_SETTINGS`) and `npm run migrate:create -- <name>`: the key is a new
    option of the select in Site settings → Sections.
 2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if
-   needed, a page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
+   needed, a page module in `public/js/pages/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
    route that renders itself `export const GET = sectionRoute('<key>', async ({ payload, nav }) =>
    …)` (`src/web/section-pages.ts`), so the menu is there and a hidden section answers 404.
 3. **Content**: a collection if the section has its own content (access: visitors read only

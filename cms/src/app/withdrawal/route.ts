@@ -1,7 +1,7 @@
 // "/withdrawal": instructions on withdrawal, model form and the withdrawal function
 // (Admin → Site settings → Shop, src/services/shop/legal.ts).
 //
-//   GET   the page; public/js/withdrawal-form.js sends the form as JSON (POST /shop/withdrawal)
+//   GET   the page; public/js/pages/withdrawal-form.js sends the form as JSON (POST /shop/withdrawal)
 //   POST  the same form without JavaScript (an ordinary form post): the page again, with the
 //         result above the form (src/services/shop/withdrawal.ts). Only from our own pages (Origin),
 //         rate limited in src/proxy.ts.

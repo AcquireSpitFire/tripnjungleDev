@@ -13,7 +13,7 @@
 {{> nav}}
 	</header>
 
-	<!-- Single photo (target of the QR codes); rendered by public/js/photo.js -->
+	<!-- Single photo (target of the QR codes); rendered by public/js/pages/photo.js -->
 	<main class="photo_page">
 		<figure id="photo" class="photo_figure" hidden></figure>
 		<p id="photo_note" class="photo_note" hidden></p>
@@ -39,7 +39,6 @@
 	</div>
 
 {{> scripts}}
-	<script defer src="/js/viewer.js"></script>
-	<script defer src="/js/photo.js"></script>
+	<script type="module" src="/js/pages/photo.js"></script>
 </body>
 </html>

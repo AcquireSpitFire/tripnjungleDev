@@ -1,0 +1,89 @@
+/* Slideshow: arrow | image | arrow, dots below */
+
+.slideshow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.slide_content {
+  min-width: 0;
+  touch-action: pan-y;   /* vertical scrolls the page, horizontal swipes the slideshow */
+}
+
+/* Link below the image (home page) or name of the image (exhibition) */
+.slide_link,
+.slide_caption {
+  display: block;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.slide_caption {
+  min-height: 1.6em;         /* one line tall, even without a name */
+}
+
+/* Arrows */
+
+.nav {
+  position: relative;
+  align-self: stretch;       /* click area over the full image height */
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav:hover,
+.nav:focus-visible {
+  color: var(--text);
+}
+
+/* Invisible extension of the click area: from the edge of the medium to
+   the page edge, without shifting the layout */
+.nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.prev::before {
+  left: -100vw;                     /* far past the left page edge */
+  right: calc(-1 * var(--gap));     /* up to the edge of the medium */
+}
+
+.next::before {
+  left: calc(-1 * var(--gap));      /* from the edge of the medium */
+  right: -100vw;                    /* far past the right page edge */
+}
+
+/* Dots */
+
+#dots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Pause / play of the slideshow (WCAG 2.2.2) */
+.dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #333;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--text);
+}

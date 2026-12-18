@@ -34,7 +34,7 @@ export type ComingUpItem = {
   // Where poster and caption lead; null = not clickable (locked exhibition, event without link)
   href: string | null
   external: boolean
-  // Exhibition id for the intro video (public/js/intro.js), if it has one
+  // Exhibition id for the intro video (public/js/pages/intro.js), if it has one
   introId: string | null
 }
 

@@ -1,8 +1,8 @@
 // Withdrawal function on /withdrawal (Art. 11a Directive 2011/83/EU): sends the form to
 // /shop/withdrawal and shows the time of receipt.
-//
-// Needs:    elements.js (createParagraph), cart-store.js (shopRequest)
-// Provides: –
+
+import { shopRequest } from "../cart-store.js";
+import { createParagraph } from "../elements.js";
 
 function setupWithdrawalForm() {
   const form = document.getElementById("withdrawal_form");

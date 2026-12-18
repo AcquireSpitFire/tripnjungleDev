@@ -12,7 +12,7 @@
 {{> nav}}
 	</header>
 
-	<!-- Rendered by public/js/cart.js: the items come from the browser (localStorage),
+	<!-- Rendered by public/js/pages/cart.js: the items come from the browser (localStorage),
 	     names, prices, copies left and shipping always from the server (/shop/quote) -->
 	<main class="text_page cart_page">
 		<p id="cart_status" class="cart_status" role="status" aria-live="polite">Loading your cart …</p>
@@ -67,6 +67,6 @@
 {{> footer-shop}}
 
 {{> scripts}}
-	<script defer src="/js/cart.js"></script>
+	<script type="module" src="/js/pages/cart.js"></script>
 </body>
 </html>

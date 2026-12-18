@@ -1,7 +1,7 @@
 // /exhibition/<exhibition id>/photo/<media id>: page of a single photo – the target of the QR
 // codes (via /p/<media id>). Serves src/web/templates/photo.html with title, description, preview
 // image and JSON-LD (the photo as ImageObject, its prints as Product while the shop is open;
-// src/web/pages/photo.ts); public/js/photo.js renders the photo.
+// src/web/pages/photo.ts); public/js/pages/photo.js renders the photo.
 // Visibility as for the exhibition: public and "locked with link" show the photo,
 // locked exhibitions show "not available yet" (the photo is not even sent).
 import { getPayloadClient } from '@/backend/payload-client'

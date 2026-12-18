@@ -7,16 +7,11 @@
 //
 // The song of the month shows the consent notice (or the player) right away; reference songs
 // first only get a "Listen" button. The "Open on …" link always stays.
-//
-// Needs:    consent.js (hasConsent, createConsentNotice, CONSENT_PROVIDERS)
-// Provides: –
 
-// Only players of these services are ever loaded (the same hosts as in the Content Security Policy)
-const PLAYER_PREFIXES = [
-  "https://open.spotify.com/embed/",
-  "https://w.soundcloud.com/player/",
-  "https://www.youtube-nocookie.com/embed/",
-];
+// Only players of the music services are ever loaded (PLAYER_PREFIXES: src/domain/music-links.ts,
+// the same hosts as in the Content Security Policy)
+import { PLAYER_PREFIXES } from "../config.js";
+import { CONSENT_PROVIDERS, createConsentNotice, hasConsent } from "../consent.js";
 
 // Phones: the SoundCloud player as its cover with the play button only ("visual" mode) – name and
 // waveform of the normal player do not fit next to each other on a narrow screen

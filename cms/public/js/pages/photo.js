@@ -5,9 +5,11 @@
 // photo and to the whole exhibition. Arrow keys switch photos, a click opens
 // the fullscreen view. Same visibility as the exhibition page: public and
 // "locked with link" show the photo, otherwise "not available yet".
-//
-// Needs:    data.js, elements.js, shop.js (setupPhotoShop), viewer.js
-// Provides: –
+
+import { PREVIEW, canView, getExhibitionLink, isValidId, loadExhibition } from "../data.js";
+import { createArtistCredit, setImageSources } from "../elements.js";
+import { setupPhotoShop } from "../shop.js";
+import { createViewer } from "../viewer.js";
 
 const photoTitle = document.getElementById("title");
 const photoArtists = document.getElementById("artists");

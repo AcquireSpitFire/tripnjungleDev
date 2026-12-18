@@ -1,0 +1,58 @@
+/* ---------- YouTube notice (before a video is loaded for the first time) ---------- */
+
+.yt_notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--frame);
+}
+
+.yt_notice_cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  filter: blur(2px);
+}
+
+.yt_notice_body {
+  position: relative;
+  max-width: 44ch;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+
+.yt_notice_text {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.yt_notice_text a {
+  text-decoration: underline;
+}
+
+.yt_notice_button {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--text);
+  background: rgba(0, 0, 0, 0.6);
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.yt_notice_button:hover,
+.yt_notice_button:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+}

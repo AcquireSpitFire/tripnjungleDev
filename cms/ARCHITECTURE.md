@@ -8,7 +8,7 @@ How Tripnjungle is built, for everyone who works on the code. Running and operat
 One Next.js app (`cms/`) contains everything: **Payload CMS** (admin at `/admin`, REST API at `/api`,
 SQLite database, uploads on disk) and the **public website**. The public pages are plain HTML templates
 (`src/web/templates/`) that route handlers (`src/app/**/route.ts`) fill with meta data on the server; small
-classic browser scripts (`public/js/`) then load the exhibitions from the Payload API and build
+browser modules (`public/js/`) then load the exhibitions from the Payload API and build
 slideshows, galleries and the shop. There is no React on the public pages. Payments go through Stripe
 Checkout, e-mails through SMTP. Production runs on Railway with one persistent volume for the database
 and the media.
@@ -21,7 +21,7 @@ flowchart LR
   P --> R["Route handler<br/>src/app/**/route.ts"]
   R --> T["renderTemplate<br/>src/web/templates + partials"]
   T --> H["HTML page<br/>title, meta, JSON-LD, nav"]
-  H --> JS["public/js/*.js<br/>classic scripts"]
+  H --> JS["public/js/**/*.js<br/>ES modules"]
   JS -->|"fetch, no cookies"| API["/api/exhibitions<br/>Payload REST + access rules"]
   JS -->|"img"| F["/api/media/file/…<br/>or /media-wm/… (watermarked)"]
   JS -->|"forms"| S["/shop/* routes"]
@@ -78,7 +78,7 @@ erDiagram
 | Radio settings | `src/backend/globals/RadioSettings.ts` | intro of /radio, playlists (previewed with a player); editable by radio managers (not only admins) |
 
 Music of other services is only stored as **links** (`src/domain/music-links.ts`): the page builds the
-player addresses itself from what it recognised, and `public/js/radio.js` loads a player only after the
+player addresses itself from what it recognised, and `public/js/pages/radio.js` loads a player only after the
 visitor agreed to that service (`public/js/consent.js`, one decision per service). The Content Security
 Policy allows exactly these player hosts.
 
@@ -174,14 +174,34 @@ decides the image for the key and for the file – one rule in one place.
 
 ## Browser scripts
 
-Classic scripts sharing globals, loaded with `defer` in this order on every page
-(`src/web/templates/partials/scripts.html`): `data.js` → `elements.js` → `consent.js` → `nav.js` →
-`cart-store.js` → `shop.js`, then the page script (`exhibition.js`, `photo.js`,
-`events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
-`slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built on the
-server, `src/web/hub.ts`). Every file starts with **Needs / Provides**.
-`/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
-for its `<body data-page>`, so their top-level names must not clash.
+ES modules without a build step, loaded with `<script type="module">`: each file imports what it
+uses from the others (`import … from "./data.js"`) and exports what the others use. Only the entry
+modules have effects when they load; the others just provide functions:
+
+- `site.js` on every page (`src/web/templates/partials/scripts.html`): menu (`nav.js`) and the
+  number of prints in the cart (`cart-store.js`).
+- one entry per page in `public/js/pages/`, loaded by its template: `exhibition.js`, `photo.js`,
+  `events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `privacy.js`,
+  `withdrawal-form.js` (the start page needs only `intro.js` and `radio.js`: it is built on the
+  server, `src/web/hub.ts`).
+- `config.js`: values from the rules of the server (site name, copies per order, event kinds,
+  player addresses), written into every page as JSON by `src/web/browser-config.ts` – the browser
+  keeps no copy of them.
+- shared modules in `public/js/`: `data.js` (API, page format, dates), `elements.js` (images, posters),
+  `consent.js`, `cart-store.js`, `shop.js` (prints, cart buttons), `slideshow.js`, `viewer.js`.
+
+The pages link them as `/js/v-<deploy>/…`, so the relative imports always load the files of the same
+deploy. `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one
+only runs for its `<body data-page>`.
+
+## Styles
+
+`public/css/` holds one file per area (`base.css`, `home.css`, `slideshow.css`, `exhibition.css`,
+`intro.css`, `lists.css`, `phone.css`, `consent.css`, `legal.css`, `pages.css`, `shop.css`,
+`radio.css`). Every page links all of them in this order (`src/web/templates/partials/head.html`);
+a later file may override an earlier one, so a new file goes where its rules belong in that order
+and into the list at the top of `base.css`. `phone.css` holds what differs on narrow screens for
+the files before it.
 
 ## Layers
 
@@ -227,7 +247,7 @@ uses the list stays as it is:
 | `MEDIA_LOCK_SOURCES` | `src/backend/media-lock/sources.ts` | place that makes a medium public (exhibitions, artists, events, songs, section teasers) |
 | `SITEMAP_SOURCES` | `src/services/sitemap.ts` | kind of page in `/sitemap.xml` |
 | `COMING_UP_SOURCES` + `PRIORITY` | `src/services/coming-up.ts`, `src/domain/coming-up.ts` | kind of announcement on the start page, and how important it is |
-| `MUSIC_PROVIDERS` | `src/domain/music-links.ts` | music service (link recognition, player, CSP host, admin hint) |
+| `MUSIC_PROVIDERS` | `src/domain/music-links.ts` | music service (link recognition, player, CSP host, the players the browser may load, admin hint) |
 | `SECTIONS` | `src/domain/sections.ts` | section of the website (menu, tile, sitemap) |
 | `HANDLERS` | `src/services/shop/webhook.ts` | kind of payment event (paid, awaiting payment, failed, expired) |
 | `PaymentProvider` | `src/services/shop/payment/provider.ts` | payment service (Stripe today) |
@@ -275,7 +295,7 @@ cms/
 
 | I want to … | Look at |
 | --- | --- |
-| change a page's text or layout | `src/web/templates/<page>.html`, `public/css/style.css` |
+| change a page's text or layout | `src/web/templates/<page>.html`, `public/css/<area>.css` (list in `public/css/base.css`) |
 | change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/domain/coming-up.ts` (`PRIORITY`, `chooseAnnouncements`), `src/services/coming-up.ts` (sources), `src/web/hub.ts` (HTML), `src/app/route.ts`, `src/web/templates/index.html` |
 | change header/footer on all pages | `src/web/templates/partials/` |
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
