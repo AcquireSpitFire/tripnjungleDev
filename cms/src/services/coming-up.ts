@@ -11,7 +11,7 @@ import {
   type Announcement,
   type ComingUpItem,
 } from '../domain/coming-up'
-import { isSectionShown } from '../domain/sections'
+import { isSectionShown, type SectionKey } from '../domain/sections'
 import { todayInVienna } from '../shared/dates'
 import { findUpcomingEvents } from './events'
 import { findPublicExhibitions } from './public-exhibitions'
@@ -20,6 +20,8 @@ import type { SiteSettings } from './site-settings'
 
 export type ComingUpSource = {
   name: string
+  // Only asked while this section is shown (src/domain/sections.ts)
+  section?: SectionKey
   candidates: (payload: Payload, settings: SiteSettings) => Promise<Announcement<ComingUpItem>[]>
 }
 
@@ -29,18 +31,18 @@ const exhibitions: ComingUpSource = {
   candidates: async (payload) => exhibitionAnnouncements(await findPublicExhibitions(payload)),
 }
 
-// The published upcoming events, while the section Events is shown
+// The published upcoming events
 const events: ComingUpSource = {
   name: 'events',
-  candidates: async (payload, settings) =>
-    isSectionShown(settings, 'events') ? eventAnnouncements(await findUpcomingEvents(payload)) : [],
+  section: 'events',
+  candidates: async (payload) => eventAnnouncements(await findUpcomingEvents(payload)),
 }
 
-// The coming songs of the month, while the radio is shown
+// The coming songs of the month
 const songs: ComingUpSource = {
   name: 'songs of the month',
-  candidates: async (payload, settings) =>
-    isSectionShown(settings, 'radio') ? songAnnouncements(await findComingPicks(payload)) : [],
+  section: 'radio',
+  candidates: async (payload) => songAnnouncements(await findComingPicks(payload)),
 }
 
 export const COMING_UP_SOURCES: readonly ComingUpSource[] = [exhibitions, events, songs]
@@ -50,7 +52,9 @@ export async function findComingUp(
   settings: SiteSettings,
 ): Promise<ComingUpItem[]> {
   const candidates = await Promise.all(
-    COMING_UP_SOURCES.map((source) => source.candidates(payload, settings)),
+    COMING_UP_SOURCES.filter(
+      (source) => !source.section || isSectionShown(settings, source.section),
+    ).map((source) => source.candidates(payload, settings)),
   )
 
   return comingUp(todayInVienna(), candidates.flat())
