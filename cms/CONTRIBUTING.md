@@ -48,8 +48,9 @@ Security comes first. Before every change, go through this list:
   never `overrideAccess: true` for page content). What is not public must not reach the HTML – not
   even an image address.
 - **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server
-  built itself with `escapeHtml` for every inserted value – never for text from a visitor or the
-  admin.
+  built itself – with ``html`…` `` (`src/shared/html.ts`), which escapes every inserted value unless
+  it is another ``html`…` ``. Never concatenate HTML strings, and never pass text from a visitor or
+  the admin through `trustedHtml`. Comments in templates stay on the server.
 - **Form routes** of the shop use `shopPost` (`src/web/shop-post.ts`): same origin and a small JSON
   body are checked there. Other POST routes check `isSameOrigin` themselves.
 - **Rate limits**: a new endpoint that sends e-mails, holds stock or checks secrets gets a limit in
