@@ -256,6 +256,6 @@ cms/
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/domain/shop/` (rules: offers, prices, quote), `src/services/shop/` (holds, Stripe, e-mails) |
 | change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
-| change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts` |
+| change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts`, `src/services/sitemap.ts` |
 | change rate limits | `src/proxy.ts` |
 | change the slideshow or the fullscreen view | `public/js/slideshow.js`, `public/js/viewer.js` |

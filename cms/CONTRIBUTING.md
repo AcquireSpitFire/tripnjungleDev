@@ -133,8 +133,8 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    published documents). Media it shows publicly need a source in `MEDIA_LOCK_SOURCES`
    (`src/backend/media-lock/sources.ts`), and its hooks call `syncMediaLocks` with the media
    before and after a change.
-4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) in
-   `src/app/sitemap.xml/route.ts`.
+4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) as a
+   source in `SITEMAP_SOURCES` (`src/services/sitemap.ts`).
 5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media
    lock).
 6. **Go live**: Site settings → Sections → add the section, tick “Shown”, add teaser text and image
