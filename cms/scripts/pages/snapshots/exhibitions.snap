@@ -38,8 +38,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<p class="site_name"><a href="/">Tripnjungle</a></p>
 			<h1 class="page_title">Exhibitions</h1>
 		</div>
-		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
-		     menu button and opens it. The links come from src/domain/sections.ts + Site settings → Sections. -->
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>
 				<li><a href="/">Home</a></li>
@@ -52,9 +50,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	</header>
 
 	<main>
-		<!-- Two views of the exhibitions, plain links (also without JavaScript):
-		     /exhibitions               all public exhibitions as cards (public/js/exhibitions.js)
-		     /exhibitions?view=archive  past exhibitions with posters and details (public/js/events.js) -->
 		<nav class="view_tabs" aria-label="Exhibitions">
 			<a href="/exhibitions" aria-current="page">Exhibitions</a>
 			<a href="/exhibitions?view=archive">Archive</a>

@@ -38,8 +38,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<p class="site_name"><a href="/">Tripnjungle</a></p>
 			<h1 class="page_title">Right of withdrawal</h1>
 		</div>
-		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
-		     menu button and opens it. The links come from src/domain/sections.ts + Site settings → Sections. -->
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>
 				<li><a href="/">Home</a></li>
@@ -51,12 +49,9 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</header>
 
-	<!-- From Admin → Site settings → Shop (empty = EU model instructions, src/services/shop/legal.ts) -->
 	<main class="text_page legal_page">
 		<p class="legal_sub">Widerrufsbelehrung · Last updated 18 December 2026</p>
 
-		<!-- Withdrawal function (Art. 11a Directive 2011/83/EU): sent by public/js/withdrawal-form.js,
-		     without JavaScript as an ordinary form post to /withdrawal -->
 		<section class="withdrawal_box" aria-labelledby="withdraw_title">
 			<h2 id="withdraw_title">Withdraw from your contract here</h2>
 			

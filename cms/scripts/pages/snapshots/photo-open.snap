@@ -39,8 +39,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<h1 id="title">Red wall</h1>
 			<p id="artists" class="artist_credit" hidden></p>
 		</div>
-		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
-		     menu button and opens it. The links come from src/domain/sections.ts + Site settings → Sections. -->
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>
 				<li><a href="/">Home</a></li>
@@ -52,7 +50,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</header>
 
-	<!-- Single photo (target of the QR codes); rendered by public/js/photo.js -->
 	<main class="photo_page">
 		<figure id="photo" class="photo_figure" hidden></figure>
 		<p id="photo_note" class="photo_note" hidden></p>
@@ -76,7 +73,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</footer>
 
-	<!-- Fullscreen view: opens when the photo is clicked -->
 	<div id="viewer" class="viewer" hidden>
 		<button id="viewer_close" class="viewer_close" aria-label="Close">×</button>
 		<button class="viewer_nav viewer_prev" aria-label="Previous photo">‹</button>

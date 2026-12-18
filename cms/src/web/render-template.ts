@@ -2,6 +2,7 @@
 //   {{key}}    → HTML-escaped (SafeHtml from html`…` is already escaped and goes in as it is)
 //   {{{key}}}  → raw (only for HTML the server built itself, never for text from a visitor)
 //   {{> name}} → the shared piece src/web/templates/partials/<name>.html (head, footer, scripts)
+//   <!-- … --> → a note for developers, not sent to the browser
 import fs from 'fs'
 import path from 'path'
 
@@ -14,6 +15,12 @@ import { SITE_NAME, serverUrl } from '../shared/site-identity'
 const templatesDir = path.join(process.cwd(), 'src', 'web', 'templates')
 const cache = new Map<string, string>()
 
+// The comments of the templates are notes for developers (which file builds what): they are
+// removed before a page is sent – a comment on lines of its own together with those lines.
+function withoutComments(template: string): string {
+  return template.replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n/gm, '').replace(/<!--[\s\S]*?-->/g, '')
+}
+
 // The template with its partials put in (partials do not contain partials themselves)
 function readTemplate(name: string): string {
   const cached = cache.get(name)
@@ -23,7 +30,7 @@ function readTemplate(name: string): string {
   }
 
   const read = (file: string) =>
-    fs.readFileSync(path.join(templatesDir, file), 'utf8').replace(/\r\n/g, '\n')
+    withoutComments(fs.readFileSync(path.join(templatesDir, file), 'utf8').replace(/\r\n/g, '\n'))
   const html = read(name).replace(/\{\{> ([\w-]+)\}\}\n?/g, (_, partial: string) =>
     read(`partials/${partial}.html`),
   )
