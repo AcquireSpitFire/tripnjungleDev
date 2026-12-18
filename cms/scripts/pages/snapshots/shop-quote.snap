@@ -1,0 +1,56 @@
+status: 200
+content-type: application/json; charset=utf-8
+cache-control: no-store
+
+{
+  "lines": [
+    {
+      "key": "open-show/5/ROW-1",
+      "exhibitionSlug": "open-show",
+      "exhibitionTitle": "Open show",
+      "mediaId": "5",
+      "photoName": "Red wall",
+      "artistName": "Ana, Ben",
+      "printId": "ROW-1",
+      "label": "A3 print",
+      "size": "30 × 40 cm",
+      "material": "Rag paper",
+      "details": "",
+      "pricing": "fixed",
+      "price": 120,
+      "thumbUrl": "http://localhost:3000/media-wm/5-7283878fe73e-thumb.webp",
+      "photoUrl": "http://localhost:3000/exhibition/open-show/photo/5",
+      "quantity": 2,
+      "left": 3,
+      "lineTotal": 240,
+      "problem": null
+    }
+  ],
+  "missing": [],
+  "country": "AT",
+  "countryName": "Austria",
+  "countries": [
+    {
+      "code": "AT",
+      "name": "Austria"
+    },
+    {
+      "code": "DE",
+      "name": "Germany"
+    },
+    {
+      "code": "US",
+      "name": "United States"
+    }
+  ],
+  "zone": "Austria",
+  "deliveryTime": "2–4 days",
+  "customsNote": "",
+  "subtotal": 240,
+  "shipping": 5,
+  "total": 245,
+  "vatNote": "No VAT charged: small business exemption (§ 19 UStG)",
+  "vatAmount": 0,
+  "ok": false,
+  "message": "The shop is closed at the moment."
+}

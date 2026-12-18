@@ -1,0 +1,86 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=300, stale-while-revalidate=86400
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Earlier song – Artist · Song of the month December 2019 – Tripnjungle</title>
+	<meta name="description" content="Earlier song by Artist: the Tripnjungle song of the month December 2019.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="http://localhost:3000/radio/2019-12">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="music.song">
+	<meta property="og:title" content="Earlier song – Artist · Song of the month December 2019 – Tripnjungle">
+	<meta property="og:description" content="Earlier song by Artist: the Tripnjungle song of the month December 2019.">
+	<meta property="og:url" content="http://localhost:3000/radio/2019-12">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Earlier song – Artist · Song of the month December 2019 – Tripnjungle">
+	<meta name="twitter:description" content="Earlier song by Artist: the Tripnjungle song of the month December 2019.">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/style.css?v=VERSION">
+	
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicRecording","name":"Earlier song","byArtist":{"@type":"MusicGroup","name":"Artist"},"url":"http://localhost:3000/radio/2019-12","sameAs":["https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC","https://soundcloud.com/artist/track"],"publisher":{"@type":"Organization","name":"Tripnjungle","url":"http://localhost:3000"}}</script>
+</head>
+<body data-page="radio">
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Radio</h1>
+		</div>
+		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
+		     menu button and opens it. The links come from src/lib/sections.ts + Site settings → Sections. -->
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- Built on the server (src/lib/radio.ts). The players are placeholders with an
+	     "Open on …" link; public/js/radio.js loads a player after the visitor agreed. -->
+	<main class="radio_page">
+		<p class="back_link"><a href="/radio">‹ All songs of the month</a></p>
+		<div class="radio_intro"></div>
+
+		<article class="song" id="song-2019-12"><p class="song_label">December 2019</p><h2 class="song_title">Earlier song</h2><p class="song_artist">Artist</p><div class="music_player" data-provider="spotify" data-embed="https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC" data-height="152" data-title="Earlier song – Artist"><a class="music_open" href="https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC" rel="noopener">Open on Spotify ›</a></div><p class="also_on">Also on <a href="https://soundcloud.com/artist/track" rel="noopener">SoundCloud</a></p></article>
+
+		<section class="playlists" aria-labelledby="playlists_title"><h2 class="section_title" id="playlists_title">Playlists</h2><div class="playlist"><p class="playlist_name">On Spotify</p><div class="music_player" data-provider="spotify" data-embed="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" data-height="352" data-title="Tripnjungle playlist on Spotify"><a class="music_open" href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M" rel="noopener">Open on Spotify ›</a></div></div></section>
+
+		<section class="earlier_songs" aria-labelledby="earlier_title"><h2 class="section_title" id="earlier_title">Earlier songs of the month</h2><ul><li><a href="/radio/2020-01"><span class="earlier_month">January 2020</span><span class="earlier_title">Current song – Artist</span></a><p class="earlier_text">Why we like it. A lot.</p></li></ul></section>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<script defer src="/js/data.js?v=VERSION"></script>
+	<script defer src="/js/elements.js?v=VERSION"></script>
+	<script defer src="/js/consent.js?v=VERSION"></script>
+	<script defer src="/js/nav.js?v=VERSION"></script>
+	<script defer src="/js/cart-store.js?v=VERSION"></script>
+	<script defer src="/js/shop.js?v=VERSION"></script>
+	<script defer src="/js/radio.js?v=VERSION"></script>
+</body>
+</html>
+

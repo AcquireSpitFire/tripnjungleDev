@@ -1,0 +1,26 @@
+status: 200
+content-type: application/xml; charset=utf-8
+cache-control: public, s-maxage=3600, stale-while-revalidate=86400
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>http://localhost:3000/</loc><priority>1.0</priority></url>
+  <url><loc>http://localhost:3000/exhibitions</loc><priority>0.8</priority></url>
+  <url><loc>http://localhost:3000/exhibitions?view=archive</loc><priority>0.5</priority></url>
+  <url><loc>http://localhost:3000/events</loc><priority>0.8</priority></url>
+  <url><loc>http://localhost:3000/radio</loc><priority>0.7</priority></url>
+  <url><loc>http://localhost:3000/about</loc><priority>0.3</priority></url>
+  <url><loc>http://localhost:3000/imprint</loc><priority>0.1</priority></url>
+  <url><loc>http://localhost:3000/privacy</loc><priority>0.1</priority></url>
+  <url><loc>http://localhost:3000/terms</loc><priority>0.1</priority></url>
+  <url><loc>http://localhost:3000/withdrawal</loc><priority>0.1</priority></url>
+  <url><loc>http://localhost:3000/exhibition/open-show</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>http://localhost:3000/exhibition/open-show/photo/5</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority><image:image><image:loc>http://localhost:3000/media-wm/5-7283878fe73e-large.webp</image:loc></image:image></url>
+  <url><loc>http://localhost:3000/exhibition/open-show/photo/6</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority><image:image><image:loc>http://localhost:3000/api/media/file/test-6-40x30.webp</image:loc></image:image></url>
+  <url><loc>http://localhost:3000/exhibition/open-show/photo/7</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority><image:image><image:loc>http://localhost:3000/api/media/file/test-7-40x30.webp</image:loc></image:image></url>
+  <url><loc>http://localhost:3000/exhibition/future-show</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>http://localhost:3000/artist/ana</loc><lastmod>2026-12-18</lastmod><priority>0.4</priority></url>
+  <url><loc>http://localhost:3000/radio/2020-01</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority><image:image><image:loc>http://localhost:3000/api/media/file/test-11-40x30.webp</image:loc></image:image></url>
+  <url><loc>http://localhost:3000/radio/2019-12</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority></url>
+</urlset>
+

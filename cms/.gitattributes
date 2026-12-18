@@ -3,3 +3,5 @@ src/payload-types.ts linguist-generated=true
 src/migrations/*.ts linguist-generated=true
 src/migrations/*.json linguist-generated=true
 src/app/(payload)/admin/importMap.js linguist-generated=true
+# Page snapshots (scripts/check-pages.ts): always LF, or the comparison fails on Windows
+scripts/pages/snapshots/*.snap text eol=lf linguist-generated=true
