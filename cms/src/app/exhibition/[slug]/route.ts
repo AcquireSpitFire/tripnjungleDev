@@ -1,54 +1,20 @@
 // /exhibition/<id>: serves src/web/templates/exhibition.html with title, theme and description
 // (rendered on the server, so they are there without JavaScript), meta data, the preview image
-// and JSON-LD. Slideshow, gallery and video are rendered by public/js/exhibition.js in the
+// and JSON-LD (src/web/pages/exhibition.ts). Slideshow, gallery and video are rendered by public/js/exhibition.js in the
 // browser (from sessionStorage or the API).
 //
 // Only what visitors may see goes into the HTML: findPublicExhibitions loads the exhibition as an
 // anonymous visitor, so a locked one has no cover and no gallery here (and no image addresses).
 import { getPayloadClient } from '@/backend/payload-client'
-import { escapeHtml } from '@/shared/html'
-import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
-import { sectionValues } from '@/web/section-pages'
-import { coverMedia } from '@/domain/cover'
-import { srcsetCandidates, srcsetValue } from '@/domain/media-sizes'
-import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/web/page'
-import { asMedia, imageUrl, absolute, isImage } from '@/domain/media-url'
 import { findPublicExhibitions } from '@/services/public-exhibitions'
-import { hasUpcomingDate } from '@/domain/exhibitions'
-import { artistsJsonLd, eventJsonLd } from '@/web/seo'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/shared/site-identity'
 import { isSlug } from '@/shared/slug'
-import type { Exhibition, Media } from '@/payload-types'
+import { notFoundPage, ogImageValues } from '@/web/page'
+import { exhibitionJsonLd, exhibitionOgImage, preloadFirstImage } from '@/web/pages/exhibition'
+import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
+import { sectionValues } from '@/web/section-pages'
 
 export const dynamic = 'force-dynamic'
-
-// The first image of the slideshow is the most important one of the page (LCP): the browser may
-// fetch it before the scripts run. Same size choice as the slideshow (public/js/elements.js).
-function preloadFirstImage(exhibition: Exhibition): string {
-  const first = [...(exhibition.gallery || []).map((row) => asMedia(row.file))].find(
-    (media): media is Media => Boolean(media),
-  )
-
-  if (!isImage(first)) {
-    return ''
-  }
-
-  const href = imageUrl(first, 'medium')
-
-  if (!href) {
-    return ''
-  }
-
-  const srcset = srcsetValue(srcsetCandidates(first))
-
-  return (
-    `<link rel="preload" as="image" href="${escapeHtml(href)}" fetchpriority="high"` +
-    (srcset
-      ? ` imagesrcset="${escapeHtml(srcset)}" imagesizes="(max-width: 600px) 100vw, min(1200px, 90vw)"`
-      : '') +
-    '>'
-  )
-}
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -85,35 +51,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const description = summarize(
     exhibition.description || [exhibition.theme, SITE_DESCRIPTION].filter(Boolean).join(' – '),
   )
-  // Link-only pages show no image to link previews (the address is shared on purpose)
-  const ogImage = linkOnly
-    ? null
-    : mediaOgImage(asMedia(exhibition.posters?.[0]), 'Poster: ' + exhibition.title) ||
-      mediaOgImage(coverMedia(exhibition), exhibition.title)
-
-  const graph: Record<string, unknown>[] = []
-
-  if (!locked) {
-    const images = (exhibition.gallery || [])
-      .map((row) => absolute(base, imageUrl(asMedia(row.file), 'large')))
-      .filter(Boolean)
-
-    graph.push({
-      '@type': 'ImageGallery',
-      name: exhibition.title,
-      description: description || undefined,
-      url: canonical,
-      image: images,
-      about: exhibition.theme || undefined,
-      creator: artistsJsonLd(exhibition.artists, base),
-      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: base },
-    })
-  }
-
-  // Link-only pages are noindex and carry no structured data of their own
-  if (hasUpcomingDate(exhibition) && !linkOnly) {
-    graph.push(eventJsonLd(exhibition, base))
-  }
 
   return htmlResponse(
     renderTemplate('exhibition.html', {
@@ -122,12 +59,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       title: `${exhibition.title}${exhibition.theme ? ' – ' + exhibition.theme : ''} – ${SITE_NAME}`,
       description,
       canonical,
-      ...ogImageValues(ogImage),
+      ...ogImageValues(exhibitionOgImage(exhibition)),
       robots: linkOnly ? 'noindex, nofollow' : locked ? 'noindex, follow' : 'index, follow',
-      jsonLd: graph.length
-        ? jsonLdScript({ '@context': 'https://schema.org', '@graph': graph })
-        : '',
-      headExtra: canView ? preloadFirstImage(exhibition) : '',
+      jsonLd: exhibitionJsonLd(exhibition, { description, canonical, base }),
+      headExtra: canView ? preloadFirstImage(exhibition) : null,
       heading: exhibition.title,
       theme: exhibition.theme || '',
       descriptionText: canView
