@@ -63,6 +63,11 @@ export function offerKey(exhibition: string, photo: string, print: string): stri
   return `${exhibition}/${photo}/${print}`
 }
 
+// The offer a cart item asks for
+export function cartItemKey(item: CartItemInput): string {
+  return offerKey(item.exhibition, item.photo, item.print)
+}
+
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
 
 // Cart from the browser → clean list (duplicates merged); null if it is malformed

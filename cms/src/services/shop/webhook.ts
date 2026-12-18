@@ -13,7 +13,7 @@ import type { Payload } from 'payload'
 import type Stripe from 'stripe'
 
 import type { Order } from '../../payload-types'
-import { formatOrderNumber } from './checkout'
+import { formatOrderNumber } from '../../domain/shop/quote'
 import { sendOrderConfirmation, sendOrderNotification, sendOrderReceived } from './emails'
 import { withNote } from './order-note'
 import { toCents } from '../../domain/shop/pricing'
