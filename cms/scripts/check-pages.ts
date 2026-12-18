@@ -57,6 +57,13 @@ async function run() {
 
   fs.mkdirSync(SNAPSHOT_DIR, { recursive: true })
 
+  // Differences of an earlier run
+  for (const old of fs.readdirSync(path.dirname(SNAPSHOT_DIR))) {
+    if (old.startsWith('actual-')) {
+      fs.rmSync(path.join(path.dirname(SNAPSHOT_DIR), old))
+    }
+  }
+
   const seen = new Set<string>()
 
   console.log(update ? 'Writing page snapshots' : 'Page snapshots')
