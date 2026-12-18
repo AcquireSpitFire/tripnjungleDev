@@ -4,7 +4,7 @@
 // seller, terms and the instructions on withdrawal (durable medium, § 312f BGB / § 7 FAGG).
 import type { Payload } from 'payload'
 
-import { escapeHtml } from '../render-template'
+import { escapeHtml } from '../html'
 import { SITE_NAME, serverUrl } from '../site-identity'
 import { operatorAddressLines } from '../text'
 import { countryName } from './countries'

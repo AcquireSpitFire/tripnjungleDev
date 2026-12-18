@@ -4,7 +4,8 @@
 //                                        the public exhibitions of the artist
 // Rendered completely on the server (no JS, no API call from the browser).
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { escapeHtml } from '@/lib/html'
+import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
 import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'

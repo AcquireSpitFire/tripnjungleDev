@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { escapeHtml, jsonForScript, renderTemplate, summarize } from '../../src/lib/render-template'
+import { escapeHtml, jsonForScript } from '../../src/lib/html'
+import { renderTemplate, summarize } from '../../src/lib/render-template'
 import { formattedTextToHtml, formattedTextToPlain } from '../../src/lib/text-format'
 import { normalizeNewlines, operatorAddressLines, splitParagraphs } from '../../src/lib/text'
 import { isSlug } from '../../src/lib/slug'

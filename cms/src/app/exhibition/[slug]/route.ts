@@ -6,7 +6,8 @@
 // Only what visitors may see goes into the HTML: findPublicExhibitions loads the exhibition as an
 // anonymous visitor, so a locked one has no cover and no gallery here (and no image addresses).
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { escapeHtml } from '@/lib/html'
+import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { coverMedia } from '@/lib/cover'
 import { srcsetCandidates, srcsetValue } from '@/lib/media-sizes'

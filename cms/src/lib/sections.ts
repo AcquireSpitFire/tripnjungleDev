@@ -9,7 +9,7 @@
 import type { Payload } from 'payload'
 
 import type { Media, Site } from '../payload-types'
-import { escapeHtml } from './render-template'
+import { escapeHtml } from './html'
 import { toId } from './visibility'
 
 export type SectionKey = 'exhibitions' | 'events' | 'radio' | 'about'

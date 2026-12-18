@@ -7,7 +7,8 @@
 import { type Payload } from 'payload'
 
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
+import { escapeHtml } from '@/lib/html'
+import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { jsonLdScript, mediaOgImage, missingPhotoPage, ogImageValues } from '@/lib/page'
 import { absolute, asMedia, imageUrl, isImage } from '@/lib/media-url'

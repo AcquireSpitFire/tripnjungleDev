@@ -8,7 +8,7 @@ import {
   srcsetValue,
   type ImageSize,
 } from './media-sizes'
-import { escapeHtml } from './render-template'
+import { escapeHtml } from './html'
 
 type ImageOptions = {
   size: ImageSize

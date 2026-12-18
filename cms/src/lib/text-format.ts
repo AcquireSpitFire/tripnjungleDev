@@ -4,7 +4,7 @@
 //   lines with "- " / "— "  a list, when every line of the block starts like that
 // Every value is escaped; only the tags made here are HTML. Kept apart from text.ts, which has no
 // HTML in it.
-import { escapeHtml } from './render-template'
+import { escapeHtml } from './html'
 import { normalizeNewlines, splitParagraphs } from './text'
 
 type FormatOptions = {

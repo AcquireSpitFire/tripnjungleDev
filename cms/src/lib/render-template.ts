@@ -5,6 +5,7 @@
 import fs from 'fs'
 import path from 'path'
 
+import { escapeHtml } from './html'
 import { PLAYER_HOSTS } from './music-links'
 import { SITE_NAME, serverUrl } from './site-identity'
 
@@ -12,20 +13,6 @@ import { SITE_NAME, serverUrl } from './site-identity'
 // somewhere else in the build than the source file
 const templatesDir = path.join(process.cwd(), 'src', 'templates')
 const cache = new Map<string, string>()
-
-export function escapeHtml(value: unknown): string {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
-
-// "</script>" inside the JSON-LD must not end the script tag
-export function jsonForScript(value: unknown): string {
-  return JSON.stringify(value).replace(/</g, '\\u003c')
-}
 
 // The template with its partials put in (partials do not contain partials themselves)
 function readTemplate(name: string): string {

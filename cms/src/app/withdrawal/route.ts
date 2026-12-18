@@ -7,7 +7,7 @@
 //         rate limited in src/proxy.ts.
 import { getPayloadClient } from '@/lib/payload-client'
 import { isSameOrigin } from '@/lib/http'
-import { escapeHtml } from '@/lib/render-template'
+import { escapeHtml } from '@/lib/html'
 import { legalTextToHtml, withdrawalText } from '@/lib/shop/legal'
 import { recordWithdrawal } from '@/lib/shop/withdrawal'
 import { SITE_NAME } from '@/lib/site-identity'
