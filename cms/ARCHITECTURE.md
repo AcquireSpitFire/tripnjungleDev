@@ -8,10 +8,16 @@ How Tripnjungle is built, for everyone who works on the code. Running and operat
 One Next.js app (`cms/`) contains everything: **Payload CMS** (admin at `/admin`, REST API at `/api`,
 SQLite database, uploads on disk) and the **public website**. The public pages are plain HTML templates
 (`src/web/templates/`) that route handlers (`src/app/**/route.ts`) fill with meta data on the server; small
-browser modules (`public/js/`) then load the exhibitions from the Payload API and build
-slideshows, galleries and the shop. There is no React on the public pages. Payments go through Stripe
-Checkout, e-mails through SMTP. Production runs on Railway with one persistent volume for the database
-and the media.
+browser modules (`public/js/`) then load the exhibitions from the site's own API (`/api/public/`) and
+build slideshows, galleries and the shop. There is no React on the public pages. Payments go through
+Stripe Checkout, e-mails through SMTP. Production runs on Railway with one persistent volume for the
+database and the media.
+
+The admin side (`src/backend/`: Payload config, collections, access, hooks) and the visitor side
+(`src/web/`, `public/`) do not know each other (apart from `getPayloadClient()`): both use the rules
+in `src/domain/` and the queries
+in `src/services/`, and `src/app/` wires them together (→ [Layers](#layers)). Things that come in
+kinds are lists you add an entry to (→ [Extension points](#extension-points)).
 
 ## Request flow
 
