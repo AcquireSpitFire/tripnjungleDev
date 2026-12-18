@@ -12,7 +12,7 @@ import crypto from 'crypto'
 import type { Payload } from 'payload'
 
 import { withNote } from './order-note'
-import { getStripe } from './settings'
+import { paymentProvider } from './payment/provider'
 
 export const MAX_OPEN_CHECKOUTS = 2
 
@@ -45,7 +45,7 @@ export function parseReleaseValue(secret: string, value: unknown): number | null
     : null
 }
 
-// Ends a running checkout: the Stripe page is closed first (so it can no longer be paid), then
+// Ends a running checkout: the payment page is closed first (so it can no longer be paid), then
 // the order is cancelled. If the buyer paid in the meantime, nothing happens – the webhook wins.
 export async function releaseCheckout(payload: Payload, orderId: number): Promise<boolean> {
   const order = await payload
@@ -56,19 +56,8 @@ export async function releaseCheckout(payload: Payload, orderId: number): Promis
     return false
   }
 
-  if (order.stripeSessionId) {
-    try {
-      await getStripe().checkout.sessions.expire(order.stripeSessionId)
-    } catch {
-      // Already expired is fine; anything else (completed, Stripe unreachable) leaves the order
-      const session = await getStripe()
-        .checkout.sessions.retrieve(order.stripeSessionId)
-        .catch(() => null)
-
-      if (session?.status !== 'expired') {
-        return false
-      }
-    }
+  if (order.stripeSessionId && !(await paymentProvider().closeCheckout(order.stripeSessionId))) {
+    return false
   }
 
   await payload.update({

@@ -1,8 +1,12 @@
-// The Stripe Checkout session of an order: every parameter, so a change is a decision
+// Stripe: the Checkout session of an order (every parameter, so a change is a decision) and how
+// its webhook events become payment events of the shop
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import type { Quote, QuoteLine } from '../../src/domain/shop/quote'
+import type Stripe from 'stripe'
+
+import { toPaymentEvent } from '../../src/services/shop/payment/stripe'
 import { checkoutSessionParams } from '../../src/services/shop/payment/stripe-checkout'
 import { SITE_NAME } from '../../src/shared/site-identity'
 
@@ -114,5 +118,71 @@ describe('checkoutSessionParams', () => {
     assert.equal(params.expires_at, 1_900_000_000)
     assert.equal(params.mode, 'payment')
     assert.equal(params.billing_address_collection, 'required')
+  })
+})
+
+describe('toPaymentEvent', () => {
+  const event = (type: string, session: Record<string, unknown>) =>
+    ({ type, data: { object: { id: 'cs_1', ...session } } }) as unknown as Stripe.Event
+
+  it('tells paid, delayed, failed and expired checkouts apart', () => {
+    const kind = (type: string, session: Record<string, unknown> = {}) =>
+      toPaymentEvent(event(type, session))?.kind
+
+    assert.equal(kind('checkout.session.completed', { payment_status: 'paid' }), 'paid')
+    assert.equal(
+      kind('checkout.session.completed', { payment_status: 'no_payment_required' }),
+      'paid',
+    )
+    assert.equal(
+      kind('checkout.session.completed', { payment_status: 'unpaid' }),
+      'awaitingPayment',
+    )
+    assert.equal(kind('checkout.session.async_payment_succeeded'), 'paid')
+    assert.equal(kind('checkout.session.async_payment_failed'), 'failed')
+    assert.equal(kind('checkout.session.expired'), 'expired')
+    assert.equal(kind('payment_intent.created'), undefined)
+  })
+
+  it('takes the order, amount and buyer from the session', () => {
+    const paid = toPaymentEvent(
+      event('checkout.session.completed', {
+        payment_status: 'paid',
+        metadata: { orderId: '12' },
+        amount_total: 25990,
+        payment_intent: { id: 'pi_1' },
+        customer_details: {
+          name: 'Bill',
+          email: 'b@example.com',
+          phone: '',
+          address: { line1: 'Billing 1', city: 'Graz', country: 'AT' },
+        },
+        collected_information: {
+          shipping_details: {
+            name: 'Ship',
+            address: { line1: 'Street 2', postal_code: '1010', country: 'AT' },
+          },
+        },
+      }),
+    )
+
+    assert.equal(paid?.orderId, 12)
+    assert.equal(paid?.amountTotal, 25990)
+    assert.equal(paid?.paymentId, 'pi_1')
+    assert.equal(paid?.customer.name, 'Ship')
+    assert.deepEqual(paid?.customer.shippingAddress, {
+      name: 'Ship',
+      line1: 'Street 2',
+      line2: '',
+      postalCode: '1010',
+      city: '',
+      state: '',
+      country: 'AT',
+    })
+    assert.equal(paid?.customer.billingAddress.name, 'Bill')
+    assert.equal(
+      toPaymentEvent(event('checkout.session.expired', { client_reference_id: 'x' }))?.orderId,
+      null,
+    )
   })
 })

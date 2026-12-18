@@ -1,10 +1,10 @@
-// Cart → price → Stripe Checkout.
+// Cart → price → payment page (src/services/shop/payment/provider.ts, Stripe Checkout).
 //
 // quoteCart:      what the cart page shows: every item with its current details, copies left,
 //                 shipping for the chosen country, totals and VAT. Nothing is reserved.
 // createCheckout: the same calculation inside the stock lock, then an order "pending" that holds
-//                 the copies, then the Stripe Checkout session (hosted payment page). The webhook
-//                 (webhook.ts) completes the order once Stripe reports the payment. At most
+//                 the copies, then the payment page of the payment service. The webhook
+//                 (webhook.ts) completes the order once the service reports the payment. At most
 //                 MAX_OPEN_CHECKOUTS running checkouts with limited copies per connection (hold.ts).
 import type { Payload } from 'payload'
 
@@ -15,8 +15,7 @@ import { formatOrderNumber, priceQuote, type Quote } from '../../domain/shop/quo
 import { SITE_NAME } from '../../shared/site-identity'
 import { findOffers } from './catalog'
 import { MAX_OPEN_CHECKOUTS, releaseValue } from './hold'
-import { checkoutSessionParams } from './payment/stripe-checkout'
-import { getStripe } from './settings'
+import { paymentProvider } from './payment/provider'
 import { countTaken, withStockLock } from './stock'
 
 // Stripe allows 30 minutes at least. The copies are held a little longer than the payment page
@@ -158,45 +157,45 @@ export async function createCheckout(
   const orderNumber = order.orderNumber || formatOrderNumber(order.id, order.createdAt)
   const seller = settings.site.operatorName?.trim() || SITE_NAME
 
-  // The Stripe session is created outside the lock: the copies are already held by the order
-  try {
-    const session = await getStripe().checkout.sessions.create(
-      checkoutSessionParams({
-        orderId: order.id,
-        orderNumber,
-        quote,
-        country,
-        seller,
-        base,
-        // Back to the cart; the release value lets it give the held copies back at once
-        cancelUrl: `${base}/cart?released=${releaseValue(payload.secret, order.id)}`,
-        expiresAt: Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60 + 30,
-      }),
-      // A retry of the same request never creates a second session for the order
-      { idempotencyKey: `checkout-order-${order.id}` },
-    )
+  const provider = paymentProvider()
 
-    if (!session.url) {
-      throw new Error('Stripe returned no checkout URL')
-    }
+  // The payment page is opened outside the lock: the copies are already held by the order
+  try {
+    const page = await provider.openCheckout({
+      orderId: order.id,
+      orderNumber,
+      quote,
+      country,
+      seller,
+      base,
+      // Back to the cart; the release value lets it give the held copies back at once
+      cancelUrl: `${base}/cart?released=${releaseValue(payload.secret, order.id)}`,
+      expiresAt: Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60 + 30,
+    })
 
     await payload.update({
       collection: 'orders',
       id: order.id,
       overrideAccess: true,
-      data: { stripeSessionId: session.id },
+      data: { stripeSessionId: page.sessionId },
     })
 
-    return { url: session.url }
+    return { url: page.url }
   } catch (error) {
     // Free the copies again
-    payload.logger.error({ err: error, msg: `Stripe checkout for order ${orderNumber} failed` })
+    payload.logger.error({
+      err: error,
+      msg: `${provider.name} checkout for order ${orderNumber} failed`,
+    })
     await payload
       .update({
         collection: 'orders',
         id: order.id,
         overrideAccess: true,
-        data: { status: 'cancelled', internalNote: 'The Stripe payment page could not be opened.' },
+        data: {
+          status: 'cancelled',
+          internalNote: `The ${provider.name} payment page could not be opened.`,
+        },
       })
       .catch(() => undefined)
 
