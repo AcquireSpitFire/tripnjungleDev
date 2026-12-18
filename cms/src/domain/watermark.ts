@@ -39,7 +39,7 @@ type Id = number | string
 
 // Which watermark image a photo for sale gets: the image of the exhibition with the lowest id that
 // OFFERS a print of the photo and has an image of its own, otherwise the image of the Site settings;
-// null = the built-in lettering. The key (src/backend/media-lock.ts) and the file
+// null = the built-in lettering. The key (src/backend/media-lock/sale.ts) and the file
 // (src/app/media-wm/[file]/route.ts) both use this, so they always agree.
 export function watermarkSourceId(
   mediumId: Id,

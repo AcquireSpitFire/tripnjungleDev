@@ -105,7 +105,7 @@ limited by the collection read access – e.g. Media: only `locked: false`, neve
 flowchart TD
   E["Exhibition saved"] --> D["deriveVisibility<br/>release + visibility → locked flag"]
   D --> S["syncMediaAfterChange"]
-  S --> L["src/backend/media-lock.ts<br/>syncMediaLocks"]
+  S --> L["src/backend/media-lock/sync.ts<br/>syncMediaLocks"]
   L -->|"public poster, open content or portrait"| U["media.locked = false"]
   L -->|"used nowhere public"| K["media.locked = true"]
   L -->|"offered print"| W["media.forSale = true + watermarkKey"]
@@ -234,7 +234,8 @@ cms/
       admin/                 admin React components (QR codes, shop status, contributor terms)
       migrations/            database migrations for production (generated)
       payload-client.ts      the Payload instance for routes and pages
-      media-lock.ts, audit.ts, contributor-terms.ts, query-limits.ts, qr.ts
+      media-lock/            public / locked / for sale of every medium (sync, sale, upload guard)
+      audit.ts, contributor-terms.ts, query-limits.ts, qr.ts
     assets/                  the default watermark
     payload-types.ts         generated types of all collections and globals
     proxy.ts                 rate limits (Next.js proxy = middleware)

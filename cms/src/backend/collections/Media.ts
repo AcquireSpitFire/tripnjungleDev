@@ -21,7 +21,7 @@ import {
 //   large   2560 px longest side    fullscreen, poster above the slideshow (4K desktop)
 // Smaller originals are never enlarged.
 //
-// "locked" is not set by hand but by src/backend/media-lock.ts: a medium is public
+// "locked" is not set by hand but by src/backend/media-lock/sync.ts: a medium is public
 // as soon as any exhibition makes it public (poster outside "planning", cover or
 // gallery item of an exhibition that is public or locked with link), or the portrait of an
 // artist, the poster of a published event or the teaser image of a shown section does.
@@ -186,7 +186,7 @@ export const Media: CollectionConfig = {
       name: 'locked',
       type: 'checkbox',
       defaultValue: true,
-      // Only the sync in src/backend/media-lock.ts (overrideAccess) may change it, not the API
+      // Only the sync in src/backend/media-lock/sync.ts (overrideAccess) may change it, not the API
       access: serverOnly,
       admin: {
         readOnly: true,
@@ -196,7 +196,7 @@ export const Media: CollectionConfig = {
     {
       // A print of this photo is offered (fixed price or price on request) in some exhibition:
       // visitors only get the watermarked versions (src/services/watermark.ts). Set by the sync in
-      // src/backend/media-lock.ts, like "locked".
+      // src/backend/media-lock/sync.ts, like "locked".
       name: 'forSale',
       label: 'For sale (shown with watermark)',
       type: 'checkbox',

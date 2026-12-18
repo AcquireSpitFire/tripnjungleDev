@@ -9,7 +9,7 @@ import {
   getRole,
   getUserId,
 } from '../../access/roles'
-import { eventPosterIds, songPickImageIds } from '../../media-lock'
+import { eventPosterIds, songPickImageIds } from '../../media-lock/media-ids'
 import { toId } from '../../../domain/visibility'
 
 type Id = number | string

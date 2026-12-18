@@ -32,7 +32,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     return notFound()
   }
 
-  // Which watermark: the same rule as the key in src/backend/media-lock.ts (watermarkSourceId)
+  // Which watermark: the same rule as the key in src/backend/media-lock/sale.ts (watermarkSourceId)
   const site = await getSiteSettings(payload)
   const { docs: exhibitions } = await payload.find({
     collection: 'exhibitions',

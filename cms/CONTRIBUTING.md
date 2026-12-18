@@ -131,7 +131,7 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    answers 404.
 3. **Content**: a collection if the section has its own content (access: visitors read only
    published documents). Media it shows publicly must be added to `syncMediaLocks`
-   (`src/backend/media-lock.ts`).
+   (`src/backend/media-lock/sync.ts`).
 4. **Sitemap**: the main page is added automatically; add sub pages (e.g. one per document) in
    `src/app/sitemap.xml/route.ts`.
 5. **Checks**: a file in `scripts/access/` (hidden → 404, only published content visible, media

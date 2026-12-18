@@ -50,7 +50,7 @@ import { printsField } from './exhibitions/prints-field'
 //   - The API does not return exhibitions in "planning".
 //   - The gallery (and with it the cover) is missing from the response, except for public and link.
 //   - The media files themselves are protected by the media collection
-//     (field "locked", kept in sync by src/backend/media-lock.ts).
+//     (field "locked", kept in sync by src/backend/media-lock/sync.ts).
 //
 // Accounts (see src/backend/access/roles.ts): admins and exhibition managers may do
 // everything; ID, release, visibility and the credited artists can only be
