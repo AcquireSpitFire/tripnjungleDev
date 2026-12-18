@@ -1,7 +1,8 @@
 // "/" – home page (the hub) from src/web/templates/index.html: the top (poster of what comes next and/or
 // the radio: song of the month, in a quiet time also the playlists), "Coming up" and the section
 // tiles, all from the server (src/web/hub.ts, src/web/radio.ts)
-import { comingUpHtml, findComingUp, sectionTilesHtml, topOfPageHtml } from '@/web/hub'
+import { findComingUp } from '@/services/coming-up'
+import { comingUpHtml, sectionTilesHtml, topOfPageHtml } from '@/web/hub'
 import { findCurrentPick, getRadioSettings } from '@/services/radio'
 import { radioBlockHtml } from '@/web/radio'
 import { isSectionShown } from '@/domain/sections'

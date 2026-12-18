@@ -152,7 +152,7 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // Announcements with a lower priority: the rule with fixed dates
-  const { chooseAnnouncements } = await import('../../src/web/hub')
+  const { chooseAnnouncements } = await import('../../src/domain/coming-up')
   const announce = (today: string, busy: { from: string; to: string }[], withPlaylist = true) => {
     const result = chooseAnnouncements({
       today,
