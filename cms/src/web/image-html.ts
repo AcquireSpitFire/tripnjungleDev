@@ -8,7 +8,7 @@ import {
   srcsetValue,
   type ImageSize,
 } from '../domain/media-sizes'
-import { escapeHtml } from '../shared/html'
+import { html, type SafeHtml } from '../shared/html'
 
 type ImageOptions = {
   size: ImageSize
@@ -18,22 +18,17 @@ type ImageOptions = {
   priority?: boolean
 }
 
-export function imageHtml(media: Media, options: ImageOptions): string {
+export function imageHtml(media: Media, options: ImageOptions): SafeHtml {
   const chosen = firstSize(media, sizeAndLarger(options.size))
   const src = chosen?.url || media.url || ''
   const candidates = srcsetCandidates(media, { unique: true })
   const width = chosen?.width || media.width
   const height = chosen?.height || media.height
+  const srcset =
+    candidates.length > 1 && html` srcset="${srcsetValue(candidates)}" sizes="${options.sizes}"`
+  const size = width && height ? html` width="${width}" height="${height}"` : null
 
-  return (
-    `<img src="${escapeHtml(src)}"` +
-    (candidates.length > 1
-      ? ` srcset="${escapeHtml(srcsetValue(candidates))}" sizes="${escapeHtml(options.sizes)}"`
-      : '') +
-    (width && height ? ` width="${width}" height="${height}"` : '') +
-    ` alt="${escapeHtml(options.alt)}" decoding="async"` +
-    (options.lazy ? ' loading="lazy"' : '') +
-    (options.priority ? ' fetchpriority="high"' : '') +
-    '>'
-  )
+  return html`<img src="${src}"${srcset}${size} alt="${options.alt}" decoding="async"${
+    options.lazy && html` loading="lazy"`
+  }${options.priority && html` fetchpriority="high"`}>`
 }
