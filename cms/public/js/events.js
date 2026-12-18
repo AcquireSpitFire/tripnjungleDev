@@ -12,9 +12,19 @@
 // click on the link → straight to the exhibition.
 // Per event: posters, kind, title, date (– until), time, location, description and its link
 // (if it has one; the posters lead there too).
-//
-// Needs:    data.js, elements.js (intro.js handles the poster clicks)
-// Provides: –
+
+import {
+  compareByDate,
+  formatExhibitionDate,
+  getExhibitionLink,
+  getToday,
+  isLocked,
+  isPast,
+  isUpcoming,
+  loadExhibitions,
+  loadUpcomingEvents,
+} from "./data.js";
+import { createPosterElement, setImageSources } from "./elements.js";
 
 const listElement = document.getElementById("list");
 const isArchive = document.body.dataset.page === "archive";

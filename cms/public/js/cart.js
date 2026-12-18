@@ -2,9 +2,17 @@
 // them – name, details, price, copies left, shipping, total – comes from the server (/shop/quote).
 // "Continue to payment" asks the server for a Stripe payment page (/shop/checkout) and goes there;
 // it only works once the terms and refund policy are accepted (checkbox, checked again on the server).
-//
-// Needs:    data.js (STORAGE_KEYS), elements.js (createParagraph), cart-store.js
-// Provides: –
+
+import {
+  CART_MAX_QUANTITY,
+  formatPrice,
+  readCart,
+  setCartQuantity,
+  shopRequest,
+  writeCart,
+} from "./cart-store.js";
+import { STORAGE_KEYS } from "./data.js";
+import { createParagraph } from "./elements.js";
 
 const cartStatus = document.getElementById("cart_status");
 const cartLines = document.getElementById("cart_lines");

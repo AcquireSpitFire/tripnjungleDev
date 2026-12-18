@@ -108,10 +108,9 @@ and `20261125_183903_shop`).
   (`src/domain/media-sizes.ts`), media addresses (`src/domain/media-url.ts`), visitor queries
   (`src/services/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
-- **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every
-  file with `Needs:` / `Provides:`; keep the load order of
-  `src/web/templates/partials/scripts.html`. They use semicolons and double quotes (Prettier keeps
-  that via an override).
+- **Browser scripts** are ES modules without a build step: import what a file uses
+  (`import { isLocked } from "./data.js"`, with the `.js` ending) and export only what other files
+  use. They use semicolons and double quotes (Prettier keeps that via an override).
 - **Formatting**: Prettier (`npm run format`); line endings stay as they are (Windows working copies
   use CRLF, the repository LF).
 

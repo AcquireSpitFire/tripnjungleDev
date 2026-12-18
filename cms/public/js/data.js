@@ -1,13 +1,8 @@
 // Data of the exhibitions for all pages: loading from the API, the page format, dates.
 //
-// Needs:    –
-// Provides: SITE_NAME, STORAGE_KEYS, PREVIEW, SIZE_ORDER, getExhibitionLink, isLocked, canView, getYouTubeId,
-//           getToday, isUpcoming, isPast, compareByDate, formatExhibitionDate, isValidId,
-//           loadExhibition, loadExhibitions, getExhibition, EVENT_KINDS, loadUpcomingEvents
-//
-// Classic script (no modules): every page loads the same base scripts in this order
-// (src/web/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
-// shop.js – each one may use what the earlier ones provide.
+// The browser scripts are ES modules: each one imports what it uses from the others
+// (import … from "./data.js") and exports what the others use. The pages load them with
+// <script type="module"> (src/web/templates).
 //
 // The data comes from the Payload API (/api/exhibitions), served by the same app. Here it is
 // brought into the shape the page scripts expect:
@@ -30,10 +25,10 @@
 // the account sees what it may see in the admin (also "planning" and locked content). Nothing is
 // cached in preview.
 
-const SITE_NAME = "Tripnjungle";
+export const SITE_NAME = "Tripnjungle";
 
 // Everything this site keeps in the visitor's browser (see the privacy policy, section 4)
-const STORAGE_KEYS = {
+export const STORAGE_KEYS = {
   exhibitionCache: "tj:exhibition:v3:", // + id, sessionStorage, a few minutes (v3: cover from the gallery)
   youtubeConsent: "tj:consent:youtube", // localStorage, consent.js
   spotifyConsent: "tj:consent:spotify", // localStorage, consent.js
@@ -45,24 +40,24 @@ const STORAGE_KEYS = {
 const API_PATH = "/api/exhibitions";
 const EVENTS_API_PATH = "/api/events";
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
-const SIZE_ORDER = ["thumb", "medium", "large"];
+export const SIZE_ORDER = ["thumb", "medium", "large"];
 
 let exhibitionsCache = null; // all exhibitions, once loaded
 
-const PREVIEW = new URLSearchParams(window.location.search).has("preview");
+export const PREVIEW = new URLSearchParams(window.location.search).has("preview");
 
-function getExhibitionLink(exhibition) {
+export function getExhibitionLink(exhibition) {
   return "/exhibition/" + encodeURIComponent(exhibition.id);
 }
 
 // Only explicitly public exhibitions (locked: false) are open.
 // If the field is missing, the exhibition counts as locked.
-function isLocked(exhibition) {
+export function isLocked(exhibition) {
   return exhibition?.locked !== false;
 }
 
 // May the exhibition page show the content? Public or "with link"
-function canView(exhibition) {
+export function canView(exhibition) {
   return !isLocked(exhibition) || exhibition?.visibility === "link";
 }
 
@@ -72,7 +67,7 @@ function isComingSoon(exhibition) {
 }
 
 // YouTube ID from a URL (watch, youtu.be, embed, shorts, live) or a bare ID
-function getYouTubeId(value) {
+export function getYouTubeId(value) {
   if (!value) {
     return null;
   }
@@ -113,7 +108,7 @@ function parseDate(exhibition) {
   return date;
 }
 
-function getToday() {
+export function getToday() {
   const today = new Date();
 
   today.setHours(0, 0, 0, 0);
@@ -122,7 +117,7 @@ function getToday() {
 }
 
 // Still to come (today or later) or announced as "Coming soon"
-function isUpcoming(exhibition, today = getToday()) {
+export function isUpcoming(exhibition, today = getToday()) {
   if (isComingSoon(exhibition)) {
     return true;
   }
@@ -133,7 +128,7 @@ function isUpcoming(exhibition, today = getToday()) {
 }
 
 // Already took place
-function isPast(exhibition, today = getToday()) {
+export function isPast(exhibition, today = getToday()) {
   const date = parseDate(exhibition);
 
   return !!date && date < today;
@@ -141,7 +136,7 @@ function isPast(exhibition, today = getToday()) {
 
 // Earliest date first; "Coming soon" always comes after all exhibitions with a date.
 // Exhibitions on the same day keep the order of the API.
-function compareByDate(a, b) {
+export function compareByDate(a, b) {
   const soonA = isComingSoon(a);
   const soonB = isComingSoon(b);
 
@@ -153,7 +148,7 @@ function compareByDate(a, b) {
 }
 
 // "24 December 2026", or "Coming soon"
-function formatExhibitionDate(exhibition) {
+export function formatExhibitionDate(exhibition) {
   if (isComingSoon(exhibition)) {
     return "Coming soon";
   }
@@ -168,7 +163,7 @@ function formatExhibitionDate(exhibition) {
 // ---------- Loading ----------
 
 // Only allow simple ids
-function isValidId(id) {
+export function isValidId(id) {
   return /^[a-z0-9-]+$/i.test(id || "");
 }
 
@@ -299,7 +294,7 @@ function cacheExhibition(exhibition) {
 }
 
 // A single exhibition by its id (= slug), from the short-term cache first
-async function loadExhibition(id) {
+export async function loadExhibition(id) {
   if (!isValidId(id)) {
     throw new Error("Invalid id: " + id);
   }
@@ -326,7 +321,7 @@ async function loadExhibition(id) {
 }
 
 // All exhibitions, sorted by date
-async function loadExhibitions() {
+export async function loadExhibitions() {
   if (exhibitionsCache) {
     return exhibitionsCache;
   }
@@ -339,7 +334,7 @@ async function loadExhibitions() {
 }
 
 // One exhibition: from the cache, otherwise load it on its own
-async function getExhibition(id) {
+export async function getExhibition(id) {
   const cached = exhibitionsCache?.find((exhibition) => exhibition.id === id);
 
   return cached || loadExhibition(id);
@@ -391,7 +386,7 @@ function toDayString(date) {
 
 // Published events still to come or still running, earliest first (the API only returns
 // published events to visitors)
-async function loadUpcomingEvents() {
+export async function loadUpcomingEvents() {
   const today = toDayString(getToday());
   const result = await fetchJson(
     EVENTS_API_PATH +

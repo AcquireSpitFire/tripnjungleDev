@@ -95,13 +95,13 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</footer>
 
-	<script defer src="/js/v-VERSION/data.js"></script>
-	<script defer src="/js/v-VERSION/elements.js"></script>
-	<script defer src="/js/v-VERSION/consent.js"></script>
-	<script defer src="/js/v-VERSION/nav.js"></script>
-	<script defer src="/js/v-VERSION/cart-store.js"></script>
-	<script defer src="/js/v-VERSION/shop.js"></script>
-	<script defer src="/js/v-VERSION/withdrawal-form.js"></script>
+	<script type="module" src="/js/v-VERSION/data.js"></script>
+	<script type="module" src="/js/v-VERSION/elements.js"></script>
+	<script type="module" src="/js/v-VERSION/consent.js"></script>
+	<script type="module" src="/js/v-VERSION/nav.js"></script>
+	<script type="module" src="/js/v-VERSION/cart-store.js"></script>
+	<script type="module" src="/js/v-VERSION/shop.js"></script>
+	<script type="module" src="/js/v-VERSION/withdrawal-form.js"></script>
 </body>
 </html>
 

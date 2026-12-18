@@ -2,17 +2,17 @@
 // Spotify, SoundCloud or YouTube. Before the first contact with such a service (player script,
 // iframe) the visitor has to agree – per service (§ 25 TDDDG / § 165 TKG, GDPR). The decision is
 // remembered in localStorage; /privacy offers a button per service to reset it.
-//
-// Needs:    data.js (STORAGE_KEYS), elements.js (setImageSources)
-// Provides: hasConsent, createConsentNotice, hasYouTubeConsent, createYouTubeNotice
 
-const CONSENT_PROVIDERS = {
+import { STORAGE_KEYS } from "./data.js";
+import { setImageSources } from "./elements.js";
+
+export const CONSENT_PROVIDERS = {
   youtube: { name: "YouTube", company: "Google", key: STORAGE_KEYS.youtubeConsent },
   spotify: { name: "Spotify", company: "Spotify", key: STORAGE_KEYS.spotifyConsent },
   soundcloud: { name: "SoundCloud", company: "SoundCloud", key: STORAGE_KEYS.soundcloudConsent },
 };
 
-function hasConsent(provider) {
+export function hasConsent(provider) {
   const entry = CONSENT_PROVIDERS[provider];
 
   try {
@@ -45,7 +45,7 @@ function setConsent(provider, value) {
 //   what       – "video", "song" … (for the text)
 //   buttonText – label of the button, default "▶ Play"
 //   onPlay     – called after the click on the button
-function createConsentNotice(provider, options = {}) {
+export function createConsentNotice(provider, options = {}) {
   const entry = CONSENT_PROVIDERS[provider];
   const notice = document.createElement("div");
 
@@ -102,11 +102,11 @@ function createConsentNotice(provider, options = {}) {
 }
 
 // The YouTube shortcuts used by the exhibition page and the intro
-function hasYouTubeConsent() {
+export function hasYouTubeConsent() {
   return hasConsent("youtube");
 }
 
-function createYouTubeNotice(options = {}) {
+export function createYouTubeNotice(options = {}) {
   return createConsentNotice("youtube", { ...options, what: "video", buttonText: "▶ Play video" });
 }
 

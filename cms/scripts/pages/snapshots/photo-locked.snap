@@ -81,14 +81,14 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		<p class="viewer_counter" aria-live="polite"></p>
 	</div>
 
-	<script defer src="/js/v-VERSION/data.js"></script>
-	<script defer src="/js/v-VERSION/elements.js"></script>
-	<script defer src="/js/v-VERSION/consent.js"></script>
-	<script defer src="/js/v-VERSION/nav.js"></script>
-	<script defer src="/js/v-VERSION/cart-store.js"></script>
-	<script defer src="/js/v-VERSION/shop.js"></script>
-	<script defer src="/js/v-VERSION/viewer.js"></script>
-	<script defer src="/js/v-VERSION/photo.js"></script>
+	<script type="module" src="/js/v-VERSION/data.js"></script>
+	<script type="module" src="/js/v-VERSION/elements.js"></script>
+	<script type="module" src="/js/v-VERSION/consent.js"></script>
+	<script type="module" src="/js/v-VERSION/nav.js"></script>
+	<script type="module" src="/js/v-VERSION/cart-store.js"></script>
+	<script type="module" src="/js/v-VERSION/shop.js"></script>
+	<script type="module" src="/js/v-VERSION/viewer.js"></script>
+	<script type="module" src="/js/v-VERSION/photo.js"></script>
 </body>
 </html>
 

@@ -22,9 +22,16 @@
 //
 // Note on quality: 1080p is requested (vq + setPlaybackQuality), but
 // YouTube decides itself what it actually plays.
-//
-// Needs:    data.js, elements.js, consent.js
-// Provides: –
+
+import { createYouTubeNotice, hasYouTubeConsent } from "./consent.js";
+import {
+  getExhibition,
+  getExhibitionLink,
+  getYouTubeId,
+  isLocked,
+  loadExhibition,
+} from "./data.js";
+import { preloadExhibitionImages } from "./elements.js";
 
 (function () {
   let overlayElement = null;

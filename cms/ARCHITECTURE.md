@@ -21,7 +21,7 @@ flowchart LR
   P --> R["Route handler<br/>src/app/**/route.ts"]
   R --> T["renderTemplate<br/>src/web/templates + partials"]
   T --> H["HTML page<br/>title, meta, JSON-LD, nav"]
-  H --> JS["public/js/*.js<br/>classic scripts"]
+  H --> JS["public/js/*.js<br/>ES modules"]
   JS -->|"fetch, no cookies"| API["/api/exhibitions<br/>Payload REST + access rules"]
   JS -->|"img"| F["/api/media/file/…<br/>or /media-wm/… (watermarked)"]
   JS -->|"forms"| S["/shop/* routes"]
@@ -174,14 +174,16 @@ decides the image for the key and for the file – one rule in one place.
 
 ## Browser scripts
 
-Classic scripts sharing globals, loaded with `defer` in this order on every page
-(`src/web/templates/partials/scripts.html`): `data.js` → `elements.js` → `consent.js` → `nav.js` →
-`cart-store.js` → `shop.js`, then the page script (`exhibition.js`, `photo.js`,
-`events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `withdrawal-form.js`) and the shared
-`slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built on the
-server, `src/web/hub.ts`). Every file starts with **Needs / Provides**.
+ES modules without a build step, loaded with `<script type="module">`: each file imports what it
+uses from the others (`import … from "./data.js"`) and exports what the others use. Every page loads
+the base modules (`src/web/templates/partials/scripts.html`: `data.js`, `elements.js`, `consent.js`,
+`nav.js`, `cart-store.js`, `shop.js`), then the page script (`exhibition.js`, `photo.js`,
+`events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `withdrawal-form.js`), which
+imports `slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built
+on the server, `src/web/hub.ts`). The pages link them as `/js/v-<deploy>/…`, so the relative
+imports always load the files of the same deploy.
 `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
-for its `<body data-page>`, so their top-level names must not clash.
+for its `<body data-page>`.
 
 ## Layers
 
