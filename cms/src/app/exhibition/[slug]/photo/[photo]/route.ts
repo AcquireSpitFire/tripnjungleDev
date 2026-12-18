@@ -9,7 +9,7 @@ import { type Payload } from 'payload'
 import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
-import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
+import { jsonLdScript, mediaOgImage, missingPhotoPage, ogImageValues } from '@/lib/page'
 import { absolute, asMedia, imageUrl, isImage } from '@/lib/media-url'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { artistsJsonLd } from '@/lib/seo'
@@ -93,24 +93,9 @@ export async function GET(
   const base = serverUrl()
 
   const missing = () =>
-    htmlResponse(
-      renderTemplate('photo.html', {
-        ...nav,
-        ogType: 'article',
-        canonical: `${base}/exhibition/${encodeURIComponent(slug)}/photo/${encodeURIComponent(photo)}`,
-        title: 'Photo not found – ' + SITE_NAME,
-        description: SITE_DESCRIPTION,
-        ...ogImageValues(),
-        robots: 'noindex',
-        jsonLd: '',
-        photoState: 'missing',
-        heading: 'Photo not found',
-        backUrl: '/',
-        backLabel: SITE_NAME,
-        exhibitionUrl: '/exhibitions',
-        exhibitionLabel: 'All exhibitions',
-      }),
-      { status: 404, cache: 'no-store' },
+    missingPhotoPage(
+      nav,
+      `${base}/exhibition/${encodeURIComponent(slug)}/photo/${encodeURIComponent(photo)}`,
     )
 
   if (!isSlug(slug) || !/^\d{1,12}$/.test(photo)) {

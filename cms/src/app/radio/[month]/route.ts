@@ -3,7 +3,7 @@
 // "radio" is switched off.
 import { getPayloadClient } from '@/lib/payload-client'
 import { isMonth } from '@/collections/SongPicks'
-import { ogImageValues } from '@/lib/page'
+import { notFoundPage, ogImageValues } from '@/lib/page'
 import { findPublishedPicks, getRadioSettings, monthLabel, radioPageValues } from '@/lib/radio'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionNotFound, sectionPageValues } from '@/lib/sections'
@@ -28,19 +28,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ mon
   const pick = isMonth(month) ? picks.find((entry) => entry.month === month) : undefined
 
   if (!pick) {
-    return htmlResponse(
-      renderTemplate('radio.html', {
-        ...nav,
-        title: `Song not found – ${SITE_NAME}`,
-        description: `Song of the month on ${SITE_NAME} radio.`,
-        canonical: base + '/radio',
-        ...ogImageValues(),
-        robots: 'noindex',
-        ...radioPageValues(settings, null, picks, base, true),
-        songHtml: '<p class="radio_empty">There is no song of the month for this month (yet).</p>',
-      }),
-      { status: 404, cache: 'no-store' },
-    )
+    return notFoundPage('radio.html', {
+      ...nav,
+      title: `Song not found – ${SITE_NAME}`,
+      description: `Song of the month on ${SITE_NAME} radio.`,
+      canonical: base + '/radio',
+      ...radioPageValues(settings, null, picks, base, true),
+      songHtml: '<p class="radio_empty">There is no song of the month for this month (yet).</p>',
+    })
   }
 
   return htmlResponse(

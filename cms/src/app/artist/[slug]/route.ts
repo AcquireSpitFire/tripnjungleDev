@@ -7,7 +7,7 @@ import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
-import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
+import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
 import { absolute, asMedia, imageUrl } from '@/lib/media-url'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { SITE_NAME, serverUrl } from '@/lib/site-identity'
@@ -106,19 +106,15 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   }
 
   const notFound = () =>
-    htmlResponse(
-      renderTemplate('artist.html', {
-        ...nav,
-        ...common,
-        title: 'Artist not found – ' + SITE_NAME,
-        heading: 'Artist not found',
-        description: 'This artist page does not exist.',
-        canonical: base + '/artist/' + encodeURIComponent(slug),
-        robots: 'noindex',
-        artistBody: '<p>This artist page does not exist. <a href="/">Back to the home page</a></p>',
-      }),
-      { status: 404, cache: 'no-store' },
-    )
+    notFoundPage('artist.html', {
+      ...nav,
+      ...common,
+      title: 'Artist not found – ' + SITE_NAME,
+      heading: 'Artist not found',
+      description: 'This artist page does not exist.',
+      canonical: base + '/artist/' + encodeURIComponent(slug),
+      artistBody: '<p>This artist page does not exist. <a href="/">Back to the home page</a></p>',
+    })
 
   if (!isSlug(slug)) {
     return notFound()

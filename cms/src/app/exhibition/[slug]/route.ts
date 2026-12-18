@@ -10,7 +10,7 @@ import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/rende
 import { sectionValues } from '@/lib/sections'
 import { coverMedia } from '@/lib/cover'
 import { srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
-import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
+import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
 import { asMedia, imageUrl, absolute, isImage } from '@/lib/media-url'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { artistsJsonLd, eventJsonLd, hasUpcomingDate } from '@/lib/seo'
@@ -55,20 +55,15 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const base = serverUrl()
 
   const notFound = () =>
-    htmlResponse(
-      renderTemplate('exhibition.html', {
-        ...nav,
-        ogType: 'article',
-        title: 'Exhibition not found – ' + SITE_NAME,
-        description: SITE_DESCRIPTION,
-        canonical: base + '/exhibition/' + encodeURIComponent(slug),
-        ...ogImageValues(),
-        robots: 'noindex',
-        heading: 'Exhibition not found',
-        descriptionText: 'This exhibition does not exist (anymore).',
-      }),
-      { status: 404, cache: 'no-store' },
-    )
+    notFoundPage('exhibition.html', {
+      ...nav,
+      ogType: 'article',
+      title: 'Exhibition not found – ' + SITE_NAME,
+      description: SITE_DESCRIPTION,
+      canonical: base + '/exhibition/' + encodeURIComponent(slug),
+      heading: 'Exhibition not found',
+      descriptionText: 'This exhibition does not exist (anymore).',
+    })
 
   if (!isSlug(slug)) {
     return notFound()
