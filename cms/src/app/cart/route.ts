@@ -1,10 +1,11 @@
-// "/cart": the cart (public/js/cart.js). The page itself contains no personal data – the items
+// "/cart": the cart (public/js/pages/cart.js). The page itself contains no personal data – the items
 // live in the visitor's browser – so it is cached like the other pages.
-import { escapeHtml } from '@/lib/render-template'
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
-import { shippingCountries, toShopSettings } from '@/lib/shop/settings'
-import { htmlParagraphs } from '@/lib/site-settings'
+import { html } from '@/shared/html'
+import { renderStaticPage } from '@/web/static-page'
+import { SITE_NAME } from '@/shared/site-identity'
+import { shippingCountries } from '@/domain/shop/pricing'
+import { toShopSettings } from '@/services/shop/settings'
+import { htmlParagraphs } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,9 +27,9 @@ export async function GET() {
         sellerName: site.operatorName?.trim() || SITE_NAME,
         shopNote: htmlParagraphs(settings.shopNote),
         manufacturer: settings.manufacturer.replace(/\n/g, ', '),
-        safetyInformation: settings.safetyInformation
-          ? `<p><strong>Safety information:</strong> ${escapeHtml(settings.safetyInformation)}</p>`
-          : '',
+        safetyInformation:
+          settings.safetyInformation &&
+          html`<p><strong>Safety information:</strong> ${settings.safetyInformation}</p>`,
       }
     },
   })

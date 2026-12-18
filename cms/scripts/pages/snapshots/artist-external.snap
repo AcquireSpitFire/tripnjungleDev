@@ -1,0 +1,5 @@
+status: 302
+cache-control: public, s-maxage=60
+location: https://example.com/
+
+

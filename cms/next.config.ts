@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // The pages live as templates in src/templates and are served with meta data by
+  // The pages live as templates in src/web/templates and are served with meta data by
   // route handlers (src/app/**/route.ts); public/ only contains CSS, JS and images.
   async redirects() {
     return [
@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
       { source: '/about.html', destination: '/about', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
     ]
+  },
+  // /css/v-<deploy>/base.css and /js/v-<deploy>/data.js are the files in public/css and public/js
+  // (the version only makes the address new with every deploy, src/web/render-template.ts)
+  async rewrites() {
+    return [{ source: '/:path(css|js)/v-:version/:file*', destination: '/:path/:file*' }]
   },
   async headers() {
     return [
@@ -44,7 +49,7 @@ const nextConfig: NextConfig = {
       },
       {
         // "sandbox": even if a file contained scripts, it could not run anything.
-        // Caching is set per response in src/collections/Media.ts (private: delivery depends
+        // Caching is set per response in src/backend/collections/Media.ts (private: delivery depends
         // on the login, so no shared cache may keep a copy).
         source: '/api/media/file/:path*',
         headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'" }],
@@ -60,24 +65,28 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
+        // The data of the pages in page format (src/app/api/public/): open, but no search result
+        source: '/api/public/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         // Watermarked copies of photos for sale (src/app/media-wm/[file]/route.ts): same sandbox
         source: '/media-wm/:path*',
         headers: [{ key: 'Content-Security-Policy', value: "sandbox; default-src 'none'" }],
       },
       {
-        // The pages link CSS and JS with ?v=<deploy> (src/lib/render-template.ts): a new deploy
-        // gives new addresses, so these files may be kept for a year
-        source: '/:path(css|js)/:file*',
-        has: [{ type: 'query', key: 'v' }],
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      {
         // Without the version (e.g. opened by hand): short, so a change shows up soon
         source: '/:path(css|js)/:file*',
-        missing: [{ type: 'query', key: 'v' }],
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
         ],
+      },
+      {
+        // The pages link CSS and JS as /js/v-<deploy>/… (src/web/render-template.ts): a new
+        // deploy gives new addresses, so these files may be kept for a year (this rule comes
+        // last, so it wins over the one above)
+        source: '/:path(css|js)/v-:version/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ]
   },

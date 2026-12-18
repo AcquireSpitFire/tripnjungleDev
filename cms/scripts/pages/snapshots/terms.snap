@@ -1,0 +1,105 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=300, stale-while-revalidate=86400
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Terms and conditions – Tripnjungle</title>
+	<meta name="description" content="Terms and conditions (AGB) for prints ordered at Tripnjungle.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="http://localhost:3000/terms">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Terms and conditions – Tripnjungle">
+	<meta property="og:description" content="Terms and conditions (AGB) for prints ordered at Tripnjungle.">
+	<meta property="og:url" content="http://localhost:3000/terms">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Terms and conditions – Tripnjungle">
+	<meta name="twitter:description" content="Terms and conditions (AGB) for prints ordered at Tripnjungle.">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
+	
+	
+</head>
+<body>
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Terms and conditions</h1>
+		</div>
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="text_page legal_page">
+		<p class="legal_sub">AGB · Last updated 18 December 2026</p>
+		<h2>1. Scope</h2>
+<p>These terms apply to all orders of prints placed on http://localhost:3000 between Pages Operator (“we”, details in the legal notice: http://localhost:3000/imprint) and the buyer. Consumers are persons who conclude the contract for purposes outside their trade, business or profession.</p>
+<h2>2. Conclusion of the contract</h2>
+<p>The prints shown on the website are not a binding offer. You put the prints you want into the cart; there you see all items, the total price including shipping, the delivery time and these terms. On the following payment page of our payment provider Stripe you can still check and correct your details. By clicking the payment button you place a binding order. The contract is concluded with our order confirmation, which we send by e-mail right after the payment. The contract language is English. We store the contract text; you receive it with the order confirmation, together with these terms and the instructions on withdrawal.</p>
+<h2>3. Prices and shipping costs</h2>
+<p>All prices are final prices in euros. No VAT charged: small business exemption (§ 19 UStG). Shipping costs depend on the country of delivery and are shown in the cart before you order. We only deliver to the countries offered in the cart.</p>
+<h2>4. Payment</h2>
+<p>Payment is handled by Stripe Payments Europe, Ltd., Ireland. The available payment methods are shown on the payment page. The amount is charged when you place the order; with delayed payment methods (e.g. SEPA direct debit) we ship once the payment has arrived.</p>
+<h2>5. Delivery</h2>
+<p>We ship the prints carefully packed to the address you entered. The delivery time is shown in the cart and starts with the receipt of payment. Limited editions are only available in the number of copies shown. Should a print not be deliverable despite the payment (e.g. damaged in production and not replaceable), we inform you immediately and refund the full amount.</p>
+<h2>6. Retention of title</h2>
+<p>The prints remain our property until they have been paid in full.</p>
+<h2>7. Right of withdrawal and refunds</h2>
+<p>As a consumer you have a statutory right of withdrawal of 14 days. Details, the model withdrawal form and the withdrawal function: http://localhost:3000/withdrawal.</p>
+<p>Apart from this statutory right and the statutory warranty, prints are not refunded or exchanged. The direct cost of returning goods is paid by the buyer.</p>
+<h2>8. Warranty</h2>
+<p>The statutory warranty rights apply. Please note: screens show colours differently, so the colours of the print may look slightly different from what you see on your screen. The watermark shown on the website is not part of the print. Please tell us about transport damage as soon as possible so that we can claim it from the carrier; your rights are not affected if you do not.</p>
+<h2>9. Copyright</h2>
+<p>You acquire ownership of the print, not rights of use of the photo. Copying, publishing or commercial use of the photo requires our written permission.</p>
+<h2>10. Dispute resolution</h2>
+<p>We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+<h2>11. Final provisions</h2>
+<p>German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. For consumers, this choice of law only applies insofar as it does not deprive them of the protection of the mandatory provisions of the law of the country in which they have their habitual residence.</p>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/withdrawal">Withdraw from contract here</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+</body>
+</html>
+

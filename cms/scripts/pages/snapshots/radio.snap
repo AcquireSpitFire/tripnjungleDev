@@ -1,0 +1,91 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=300, stale-while-revalidate=86400
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Radio – Tripnjungle</title>
+	<meta name="description" content="Song of the month on Tripnjungle radio: one song a month, taken apart – originals, samples and versions.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="http://localhost:3000/radio">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Radio – Tripnjungle">
+	<meta property="og:description" content="Song of the month on Tripnjungle radio: one song a month, taken apart – originals, samples and versions.">
+	<meta property="og:url" content="http://localhost:3000/radio">
+	<meta property="og:image" content="http://localhost:3000/api/media/file/test-11-40x30.webp">
+	<meta property="og:image:width" content="40">
+	<meta property="og:image:height" content="30">
+	<meta property="og:image:alt" content="Current song – Artist">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Radio – Tripnjungle">
+	<meta name="twitter:description" content="Song of the month on Tripnjungle radio: one song a month, taken apart – originals, samples and versions.">
+	<meta name="twitter:image" content="http://localhost:3000/api/media/file/test-11-40x30.webp">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
+	
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicRecording","name":"Current song","byArtist":{"@type":"MusicGroup","name":"Artist"},"url":"http://localhost:3000/radio/2020-01","image":"http://localhost:3000/api/media/file/test-11-40x30.webp","sameAs":["https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC","https://soundcloud.com/artist/track"],"description":"Why we like it. A lot.","isBasedOn":[{"@type":"MusicRecording","name":"Older reference","byArtist":{"@type":"MusicGroup","name":"Someone"},"url":"https://www.youtube.com/watch?v=VERSIONQw4w9WgXcQ"}],"publisher":{"@type":"Organization","name":"Tripnjungle","url":"http://localhost:3000"}}</script>
+</head>
+<body data-page="radio">
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Radio</h1>
+		</div>
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="radio_page">
+		
+		<div class="radio_intro"><p>Our favourite songs.</p>
+<p>One a month.</p></div>
+
+		<article class="song" id="song-2020-01"><p class="song_label">Song of the month · January 2020</p><h2 class="song_title">Current song</h2><p class="song_artist">Artist</p><div class="song_image"><img src="http://localhost:3000/api/media/file/test-11-40x30.webp" width="40" height="30" alt="Cover of the song" decoding="async" fetchpriority="high"></div><div class="music_player" data-provider="spotify" data-embed="https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC" data-height="152" data-title="Current song – Artist"><a class="music_open" href="https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC" rel="noopener">Open on Spotify ›</a></div><p class="also_on">Also on <a href="https://soundcloud.com/artist/track" rel="noopener">SoundCloud</a></p><div class="song_text"><p>Why we like it.</p>
+<p>A lot.</p></div><section class="song_references"><h3>The parts of this song</h3><ol><li id="ref-2020-01-1"><p class="reference_role">Sample</p><p class="reference_title">Older reference – Someone</p><p class="reference_note">The drums.</p><div class="music_player music_player_video" data-provider="youtube" data-embed="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" data-title="Older reference – Someone" data-lazy="true"><a class="music_open" href="https://www.youtube.com/watch?v=VERSIONQw4w9WgXcQ" rel="noopener">Open on YouTube ›</a></div></li></ol></section></article>
+
+		<section class="playlists" aria-labelledby="playlists_title"><h2 class="section_title" id="playlists_title">Playlists</h2><div class="playlist"><p class="playlist_name">On Spotify</p><div class="music_player" data-provider="spotify" data-embed="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" data-height="352" data-title="Tripnjungle playlist on Spotify"><a class="music_open" href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M" rel="noopener">Open on Spotify ›</a></div></div></section>
+
+		<section class="earlier_songs" aria-labelledby="earlier_title"><h2 class="section_title" id="earlier_title">Earlier songs of the month</h2><ul><li><a href="/radio/2019-12"><span class="earlier_month">December 2019</span><span class="earlier_title">Earlier song – Artist</span></a></li></ul></section>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/radio.js"></script>
+</body>
+</html>
+

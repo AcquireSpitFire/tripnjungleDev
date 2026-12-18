@@ -4,7 +4,7 @@
 // Why: when "npm run dev" adds a column with a reference (e.g. exhibitions.watermark_id) to an
 // existing SQLite table, drizzle-kit adds it without the foreign key. Every later start then wants
 // to rebuild that table and writes the index statements twice – the second one fails and the
-// server does not start. Production is not affected: it uses the migrations in src/migrations.
+// server does not start. Production is not affected: it uses the migrations in src/backend/migrations.
 //
 // A second drizzle-kit bug: when a table is rebuilt and also gets a new column, the copy statement
 // ("INSERT INTO __new_x (…) SELECT … FROM x") reads the new column from the old table, where it does
@@ -63,7 +63,7 @@ async function run() {
   }
 
   const { getPayload } = await import('payload')
-  const { default: config } = await import('../src/payload.config')
+  const { default: config } = await import('../src/backend/payload.config')
   const payload = await getPayload({ config })
   const adapter = payload.db as unknown as Adapter
   const { pushSchema } = adapter.requireDrizzleKit()

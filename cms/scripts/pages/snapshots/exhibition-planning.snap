@@ -1,0 +1,121 @@
+status: 404
+content-type: text/html; charset=utf-8
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Exhibition not found – Tripnjungle</title>
+	<meta name="description" content="Tripnjungle is Tom&#39;s web gallery: photo and video exhibitions from trips, nights out and everything in between.">
+	<meta name="robots" content="noindex">
+	<link rel="canonical" href="http://localhost:3000/exhibition/planning-show">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Exhibition not found – Tripnjungle">
+	<meta property="og:description" content="Tripnjungle is Tom&#39;s web gallery: photo and video exhibitions from trips, nights out and everything in between.">
+	<meta property="og:url" content="http://localhost:3000/exhibition/planning-show">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Exhibition not found – Tripnjungle">
+	<meta name="twitter:description" content="Tripnjungle is Tom&#39;s web gallery: photo and video exhibitions from trips, nights out and everything in between.">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
+	
+	
+</head>
+<body>
+	<header>
+		<div class="header_inner">
+			<a href="/">‹ Back to overview</a>
+			<div class="header_details">
+				<div>
+					<h1 id="title">Exhibition not found</h1>
+					<p id="theme"></p>
+					<p id="artists" class="artist_credit" hidden></p>
+				</div>
+			</div>
+		</div>
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<div id="slideshow" class="slideshow exhibition_slideshow">
+
+			<button id="prev" class="nav prev" aria-label="Previous image">‹</button>
+
+			<div id="slide_content" class="slide_content"></div>
+
+			<button id="next" class="nav next" aria-label="Next image">›</button>
+
+			<div id="dots"></div>
+
+		</div>
+
+		<p id="description">This exhibition does not exist (anymore).</p>
+
+		<div id="gallery" class="gallery"></div>
+
+		<section id="about_artists" class="about_artists" hidden>
+			<h2 class="section_title" id="about_artists_title">About the artist</h2>
+			<div id="about_artists_list"></div>
+		</section>
+
+		<section id="video" class="video_section" hidden>
+			<h2 class="section_title">Video</h2>
+			<div id="video_box" class="video_box"></div>
+		</section>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<div id="viewer" class="viewer" hidden>
+		<button id="viewer_close" class="viewer_close" aria-label="Close">×</button>
+		<button class="viewer_nav viewer_prev" aria-label="Previous photo">‹</button>
+		<img id="viewer_image" alt="">
+		<button class="viewer_nav viewer_next" aria-label="Next photo">›</button>
+		<p class="viewer_counter" aria-live="polite"></p>
+	</div>
+
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/intro.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/exhibition.js"></script>
+</body>
+</html>
+

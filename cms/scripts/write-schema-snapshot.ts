@@ -2,12 +2,12 @@
 // Needed when "payload migrate:create" cannot run non-interactively, e.g. for
 // renames (it asks "created or renamed?" in the terminal):
 //   cd cms && PAYLOAD_MIGRATING=true npx tsx --env-file=.env scripts/write-schema-snapshot.ts <migration-name>
-// Writes src/migrations/<migration-name>.json; the .ts file is written by hand.
+// Writes src/backend/migrations/<migration-name>.json; the .ts file is written by hand.
 import fs from 'fs'
 import path from 'path'
 import { getPayload } from 'payload'
 
-import config from '../src/payload.config'
+import config from '../src/backend/payload.config'
 
 async function run() {
   const name = process.argv[2]

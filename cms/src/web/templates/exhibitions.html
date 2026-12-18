@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+</head>
+<body data-page="{{page}}">
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Exhibitions</h1>
+		</div>
+{{> nav}}
+	</header>
+
+	<main>
+		<!-- Two views of the exhibitions, plain links (also without JavaScript):
+		     /exhibitions               all public exhibitions as cards (public/js/pages/exhibitions.js)
+		     /exhibitions?view=archive  past exhibitions with posters and details (public/js/pages/events.js) -->
+		<nav class="view_tabs" aria-label="Exhibitions">
+			<a href="/exhibitions"{{{currentAll}}}>Exhibitions</a>
+			<a href="/exhibitions?view=archive"{{{currentArchive}}}>Archive</a>
+		</nav>
+
+		<div id="list" class="{{listClass}}"></div>
+	</main>
+
+{{> footer}}
+
+{{> scripts}}
+	<script type="module" src="/js/pages/intro.js"></script>
+	<script type="module" src="/js/pages/exhibitions.js"></script>
+	<script type="module" src="/js/pages/events.js"></script>
+</body>
+</html>

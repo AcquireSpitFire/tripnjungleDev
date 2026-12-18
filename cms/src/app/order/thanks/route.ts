@@ -2,12 +2,10 @@
 // completed by the webhook (src/app/shop/webhook/route.ts); this page says thank you, shows the
 // order number (nothing else of the order) and empties the cart in the browser
 // (public/js/cart-store.js). Never cached: the number belongs to this one buyer.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import { escapeHtml } from '@/lib/render-template'
-import { SITE_NAME } from '@/lib/site-identity'
-import { renderStaticPage } from '@/lib/static-page'
+import { getPayloadClient } from '@/backend/payload-client'
+import { html } from '@/shared/html'
+import { SITE_NAME } from '@/shared/site-identity'
+import { renderStaticPage } from '@/web/static-page'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +14,7 @@ async function orderNumberFor(sessionId: string | null): Promise<string | null> 
     return null
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'orders',
     where: { stripeSessionId: { equals: sessionId } },
@@ -40,9 +38,9 @@ export async function GET(request: Request) {
     robots: 'noindex, nofollow',
     cache: 'private, no-store',
     values: () => ({
-      orderNumberHtml: orderNumber
-        ? `<p><strong>Your order number: ${escapeHtml(orderNumber)}</strong> – please give it in every message about this order.</p>`
-        : '',
+      orderNumberHtml:
+        orderNumber &&
+        html`<p><strong>Your order number: ${orderNumber}</strong> – please give it in every message about this order.</p>`,
     }),
   })
 }

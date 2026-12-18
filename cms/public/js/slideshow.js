@@ -3,9 +3,6 @@
 // (videos: when they end). It holds still under the mouse and while it has the keyboard focus;
 // visitors who asked their system for reduced motion get it paused from the start.
 //
-// Needs:    –
-// Provides: createSlideshow(options)
-//
 //   const slideshow = createSlideshow({
 //     content,        element that shows the current item
 //     dots,           element for the dot buttons
@@ -19,7 +16,7 @@
 
 const SLIDE_DURATION = 5000;
 
-function createSlideshow(options) {
+export function createSlideshow(options) {
   const { content, dots, items } = options;
   let current = 0;
   let timer;

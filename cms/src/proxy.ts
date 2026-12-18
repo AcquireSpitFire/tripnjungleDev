@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { clientAddress } from './lib/client-address'
+import { clientAddress } from './web/client-address'
 
 // Rate limits for the login and password endpoints and the shop forms.
 //
-// Login: accounts are never locked (Payload's lock is off, src/collections/Users.ts) – a lock
+// Login: accounts are never locked (Payload's lock is off, src/backend/collections/Users.ts) – a lock
 // would let anybody keep the admin out with a few wrong passwords. Instead the login is limited
 //   - per address AND account: 5 tries per 15 minutes (one address only ever blocks itself),
 //   - per address: 20 per 15 minutes (trying many accounts),

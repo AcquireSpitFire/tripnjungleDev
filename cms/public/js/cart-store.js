@@ -1,16 +1,13 @@
 // The cart in this browser (localStorage) and the cart link in the header, on every page.
 //
-// Needs:    data.js (STORAGE_KEYS)
-// Provides: CART_MAX_QUANTITY, readCart, writeCart, addToCart, setCartQuantity, formatPrice,
-//           shopRequest
-//
 // The cart is a list of { exhibition: <exhibition id>, photo: <photo id>, print: <print id>,
 // quantity }. Names, prices and copies left always come from the server (/shop/offers,
 // /shop/quote), so nothing in the browser can change a price.
 
-const CART_MAX_QUANTITY = 10;
+import { MAX_QUANTITY } from "./config.js";
+import { STORAGE_KEYS } from "./data.js";
 
-function readCart() {
+export function readCart() {
   try {
     const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || "[]");
 
@@ -22,7 +19,7 @@ function readCart() {
   }
 }
 
-function writeCart(items) {
+export function writeCart(items) {
   try {
     if (items.length) {
       localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(items));
@@ -47,10 +44,10 @@ function sameItem(a, b) {
 }
 
 // Adds one copy; false if the limit (copies left, at most 10) is reached
-function addToCart(entry, limit) {
+export function addToCart(entry, limit) {
   const items = readCart();
   const existing = items.find((item) => sameItem(item, entry));
-  const max = Math.min(CART_MAX_QUANTITY, limit ?? CART_MAX_QUANTITY);
+  const max = Math.min(MAX_QUANTITY, limit ?? MAX_QUANTITY);
 
   if ((existing?.quantity ?? 0) >= max) {
     return false;
@@ -72,7 +69,7 @@ function addToCart(entry, limit) {
   return true;
 }
 
-function setCartQuantity(entry, quantity) {
+export function setCartQuantity(entry, quantity) {
   writeCart(
     readCart()
       .map((item) => (sameItem(item, entry) ? { ...item, quantity } : item))
@@ -80,7 +77,7 @@ function setCartQuantity(entry, quantity) {
   );
 }
 
-function formatPrice(value) {
+export function formatPrice(value) {
   return new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(value);
 }
 
@@ -116,7 +113,7 @@ function updateCartLink() {
 
 // Without the login cookie, like a visitor – except "withLogin" (the admin preview).
 // Errors become an Error with the message of the server ({ error }), .status and .data.
-async function shopRequest(path, body, options = {}) {
+export async function shopRequest(path, body, options = {}) {
   const response = await fetch(path, {
     method: body ? "POST" : "GET",
     headers: body ? { "Content-Type": "application/json" } : undefined,
@@ -143,18 +140,20 @@ async function shopRequest(path, body, options = {}) {
   return data;
 }
 
-// ---------- Start ----------
+// ---------- Start (site.js, every page) ----------
 
-// After a successful payment the cart is emptied (/order/thanks)
-if (document.body.hasAttribute("data-order-thanks")) {
-  writeCart([]);
-}
-
-updateCartLink();
-
-// Cart changed in another tab
-window.addEventListener("storage", (event) => {
-  if (event.key === STORAGE_KEYS.cart) {
-    updateCartLink();
+export function startCartLink() {
+  // After a successful payment the cart is emptied (/order/thanks)
+  if (document.body.hasAttribute("data-order-thanks")) {
+    writeCart([]);
   }
-});
+
+  updateCartLink();
+
+  // Cart changed in another tab
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEYS.cart) {
+      updateCartLink();
+    }
+  });
+}

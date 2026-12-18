@@ -9,14 +9,13 @@
 // gesture. The tap is recognised here and not through "click": after a touch that opened the
 // view, mobile browsers do not always send a click for the next tap.
 //
-// Needs:    elements.js (setImageSources, getImageUrl)
-// Provides: createViewer(options) → { open(index), setItems(items), isOpen() }
-//
 //   options.element   the #viewer element (contains #viewer_image, .viewer_prev, .viewer_next,
 //                     .viewer_close, .viewer_counter)
 //   options.items     the photos in page format (only images)
 //   options.onOpen / options.onClose()        e.g. pause and resume the slideshow
 //   options.onChange(media, index)            after every photo change
+
+import { getImageUrl, setImageSources } from "./elements.js";
 
 const SWIPE_DISTANCE = 40; // px sideways for the next photo
 const SWIPE_SPEED = 0.35; // px per ms: a quick flick counts even when it is short
@@ -24,7 +23,7 @@ const CLOSE_DISTANCE = 90; // px down to close
 const TAP_SLOP = 10; // px a tap may move
 const TAP_TIME = 600; // ms a tap may last (longer = the finger rests on the photo)
 
-function createViewer(options) {
+export function createViewer(options) {
   const { element } = options;
   const image = element.querySelector("#viewer_image");
   const prevButton = element.querySelector(".viewer_prev");

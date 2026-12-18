@@ -1,0 +1,307 @@
+/* ---------- Exhibition (exhibition.html) ---------- */
+
+.header_inner > a {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+}
+
+/* Width of a gallery image – the slideshow has the same size */
+main {
+  --gallery-item-width: min(480px, 80%);
+}
+
+/* Slideshow at the top (cover + all images): arrow | image | arrow like on
+   the home page, so the image on desktop is just as large as there */
+.exhibition_slideshow {
+  margin-bottom: 2rem;
+}
+
+/* Same size as on the home page: as wide as the space allows, but only as
+   tall as the image space there. That is what remains of the screen after:
+   page margin top+bottom (4rem), title (1.76rem) + gap (2rem), welcome text
+   (1.6rem) + gap (1.5rem), gap + dots (1rem + 6px) and link below the image (2.5rem) */
+.exhibition_slideshow .slide_content > * {
+  width: min(100%, (100vh - 14.36rem - 6px) * 3 / 2);
+  margin-inline: auto;
+}
+
+/* Name of an image in the gallery */
+.caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Only one image: no arrows and dots (the space stays the same) */
+.exhibition_slideshow.single .nav,
+.exhibition_slideshow.single #dots {
+  visibility: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#description {
+  max-width: 60ch;
+  margin-bottom: 3rem;
+}
+
+/* Intro video of the exhibition, to watch again. Centered; the title
+   "Video" is aligned with the left edge of the video. */
+.video_section {
+  width: min(100%, 720px);
+  margin: 0 auto 3rem;
+}
+
+.section_title {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.video_box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--frame);
+}
+
+.video_box iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Gallery as a strip: all images side by side, the strip scrolls
+   horizontally (the page itself does not). Each image snaps into place. */
+.gallery {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;   /* no "back" navigation at the end of the strip */
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;          /* room for the scrollbar */
+  margin-bottom: 3rem;              /* gap to the video below */
+  scrollbar-color: #333 transparent;
+}
+
+/* Poster of a locked exhibition: visible, but not a link */
+.poster_locked {
+  display: block;
+}
+
+.poster_locked img {
+  cursor: default;
+}
+
+.gallery > * {
+  flex: none;
+  width: var(--gallery-item-width);
+  margin: 0;                 /* <figure> has a margin otherwise */
+  scroll-snap-align: start;
+}
+
+/* Link of a gallery image to its photo page (a plain click opens the fullscreen view) */
+.photo_link {
+  display: block;
+}
+
+/* Fullscreen view: clicking an image shows it filling the screen */
+
+.exhibition_slideshow img,
+.gallery img {
+  cursor: zoom-in;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  cursor: zoom-out;
+  touch-action: none;       /* every finger movement belongs to the swipe (viewer.js) */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viewer img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;      /* whole image, nothing cropped */
+  background: none;
+  -webkit-user-drag: none;
+  transition: transform 0.22s ease-out, opacity 0.22s ease-out;
+}
+
+/* ‹ › in the fullscreen view: invisible click areas at the edges (swipe and arrow keys work too);
+   they only show up when reached with the keyboard */
+.viewer_nav {
+  opacity: 0;
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 2.5rem;
+  line-height: 1;
+  text-shadow: 0 0 6px #000;
+  cursor: pointer;
+}
+
+.viewer_prev {
+  left: 0.25rem;
+}
+
+.viewer_next {
+  right: 0.25rem;
+}
+
+.viewer_nav:focus-visible {
+  opacity: 1;
+  color: var(--text);
+}
+
+/* "3 / 12" */
+.viewer_counter {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-shadow: 0 0 6px #000;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer img {
+    transition: none;
+  }
+}
+
+/* Exhibition header: title, theme and artists fold away once the page is scrolled down
+   (header_compact, set by exhibition.js); back link, cart and menu stay */
+header:has(.header_details) {
+  transition: padding 0.3s ease;
+}
+
+header:has(.header_details) .header_inner > a {
+  transition: margin 0.3s ease;
+}
+
+.header_details {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0.3s;
+}
+
+.header_details > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+header.header_compact {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+header.header_compact .header_inner > a:not(.cart_link) {
+  margin-bottom: 0;
+}
+
+header.header_compact .header_details {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header:has(.header_details),
+  header:has(.header_details) .header_inner > a,
+  .header_details {
+    transition: none;
+  }
+}
+
+/* Phones: the cover as one large image instead of the slideshow (exhibition.js) */
+.mobile_cover {
+  margin: 0 0 var(--gap);
+}
+
+.mobile_cover img,
+.mobile_cover video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85svh;
+  aspect-ratio: auto;        /* its own shape, not the 3:2 box of the slideshow */
+}
+
+.mobile_cover img {
+  cursor: zoom-in;
+}
+
+@media (min-width: 601px) {
+  .mobile_cover {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .exhibition_slideshow {
+    display: none;
+  }
+
+  .viewer_nav {
+    font-size: 2rem;
+  }
+}
+
+.viewer_close,
+.intro_close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  z-index: 1;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 2rem;
+  line-height: 1;
+  text-shadow: 0 0 6px #000;   /* visible on bright images too */
+  cursor: pointer;
+}
+
+.viewer_close:hover,
+.viewer_close:focus-visible,
+.intro_close:hover,
+.intro_close:focus-visible {
+  color: var(--text);
+}
+
+/* Do not scroll the page behind while an image or the intro is open */
+.viewer_open,
+.viewer_open body,
+.intro_open,
+.intro_open body {
+  overflow: hidden;
+}

@@ -3,15 +3,14 @@
 // e-mailed to the shop address (Reply-To = the visitor). Nothing is sent to the visitor's address,
 // so the form cannot be used to send e-mails to strangers. "website" is a hidden honeypot field:
 // bots fill it, people do not. Rate limited per IP address in src/proxy.ts.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import { findOffers, offerKey } from '@/lib/shop/catalog'
-import { sendPriceRequestEmail } from '@/lib/shop/emails'
-import { shopPost } from '@/lib/shop/route'
-import { cleanText, errorJson, isEmail, json } from '@/lib/http'
-import { getShopSettings } from '@/lib/shop/settings'
-import { isSlug } from '@/lib/slug'
+import { getPayloadClient } from '@/backend/payload-client'
+import { offerKey } from '@/domain/shop/offers'
+import { findOffers } from '@/services/shop/catalog'
+import { sendPriceRequestEmail } from '@/services/shop/emails'
+import { shopPost } from '@/web/shop-post'
+import { cleanText, errorJson, isEmail, json } from '@/shared/http'
+import { getShopSettings } from '@/services/shop/settings'
+import { isSlug } from '@/shared/slug'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,7 +31,7 @@ export const POST = shopPost(async (body) => {
     return errorJson('Please enter a valid e-mail address.', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getShopSettings(payload)
 
   if (!settings.enabled) {

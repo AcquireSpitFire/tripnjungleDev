@@ -16,7 +16,7 @@ export async function checkSeo(t: Context): Promise<void> {
 
   check(
     'robots.txt lets search engines load the exhibition data and the images',
-    robotsText.includes('Allow: /api/exhibitions') &&
+    robotsText.includes('Allow: /api/public/') &&
       robotsText.includes('Allow: /api/media/file/') &&
       robotsText.includes('Disallow: /api'),
     robotsText,
@@ -24,7 +24,8 @@ export async function checkSeo(t: Context): Promise<void> {
   check('robots.txt does not block /cart (it carries noindex)', !robotsText.includes('/cart'))
 
   // Videos are no images
-  const { imageUrl, centralEuropeanOffset } = await import('../../src/lib/seo')
+  const { imageUrl } = await import('../../src/domain/media-url')
+  const { centralEuropeanOffset } = await import('../../src/shared/dates')
 
   check(
     'a video gives no image address (og:image, JSON-LD, sitemap)',

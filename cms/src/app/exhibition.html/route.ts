@@ -1,4 +1,4 @@
-import { isSlug } from '@/lib/slug'
+import { isSlug } from '@/shared/slug'
 
 // Permanently redirect old links /exhibition.html?id=<id> to /exhibition/<id>
 // (as a route handler so the query parameter is not carried over)

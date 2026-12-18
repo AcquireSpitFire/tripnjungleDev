@@ -1,19 +1,17 @@
 // POST /shop/checkout { items, country, accepted } → { url } of the Stripe payment page.
-// "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/lib/shop/checkout.ts.
+// "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/services/shop/checkout.ts.
 // Rate limited per IP address in src/proxy.ts; at most 2 running checkouts with limited copies per
-// connection (src/lib/shop/hold.ts).
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import { clientAddress } from '@/lib/client-address'
-import { errorJson, json } from '@/lib/http'
-import { parseCartItems } from '@/lib/shop/catalog'
-import { createCheckout } from '@/lib/shop/checkout'
-import { isCountryCode } from '@/lib/shop/countries'
-import { holdKeyFor } from '@/lib/shop/hold'
-import { shopPost } from '@/lib/shop/route'
-import { getShopSettings } from '@/lib/shop/settings'
-import { serverUrl } from '@/lib/site-identity'
+// connection (src/services/shop/hold.ts).
+import { getPayloadClient } from '@/backend/payload-client'
+import { clientAddress } from '@/web/client-address'
+import { errorJson, json } from '@/shared/http'
+import { parseCartItems } from '@/domain/shop/offers'
+import { createCheckout } from '@/services/shop/checkout'
+import { isCountryCode } from '@/domain/shop/countries'
+import { holdKeyFor } from '@/services/shop/hold'
+import { shopPost } from '@/web/shop-post'
+import { getShopSettings } from '@/services/shop/settings'
+import { serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,7 +30,7 @@ export const POST = shopPost(async (body, request) => {
     return errorJson('Choose the country of delivery.', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getShopSettings(payload)
 
   if (!settings.enabled) {

@@ -1,9 +1,10 @@
 // Prints of the photos: "Prints from …" in the exhibition, the list on the photo page, the price
 // request form. Photos without offered prints ("No price") get no shop elements at all.
-//
-// Needs:    data.js (PREVIEW), elements.js (setImageSources, createParagraph),
-//           cart-store.js (CART_MAX_QUANTITY, addToCart, formatPrice, shopRequest)
-// Provides: setupExhibitionShop (exhibition.js), setupPhotoShop (photo.js)
+
+import { addToCart, formatPrice, shopRequest } from "./cart-store.js";
+import { MAX_QUANTITY } from "./config.js";
+import { PREVIEW } from "./data.js";
+import { createParagraph, setImageSources } from "./elements.js";
 
 // { enabled, preview?, vatNote, offers: [ { exhibition, photo, print, label, size, material,
 //   details, pricing ("fixed" | "request"), price, copies, left } ] }
@@ -92,7 +93,7 @@ function createAddButton(offer, feedback, closed) {
     feedback.textContent = added
       ? "Added to the cart. "
       : offer.left === null
-        ? "At most " + CART_MAX_QUANTITY + " copies per order. "
+        ? "At most " + MAX_QUANTITY + " copies per order. "
         : "All copies left are in your cart. ";
     feedback.appendChild(link);
     feedback.hidden = false;
@@ -340,7 +341,7 @@ function openPrintDialog(item, offers, context) {
 }
 
 // Called by exhibition.js after the gallery is built
-async function setupExhibitionShop(exhibition) {
+export async function setupExhibitionShop(exhibition) {
   const data = await loadPrintOffers(exhibition.id);
 
   if (!showsOffers(data)) {
@@ -388,7 +389,7 @@ async function setupExhibitionShop(exhibition) {
 // ---------- Photo page: the list below the photo ----------
 
 // Called by photo.js after the photo is shown
-async function setupPhotoShop(exhibition, item, container) {
+export async function setupPhotoShop(exhibition, item, container) {
   const data = await loadPrintOffers(exhibition.id);
   const offers = showsOffers(data) ? groupOffersByPhoto(data.offers).get(String(item.id)) : null;
 

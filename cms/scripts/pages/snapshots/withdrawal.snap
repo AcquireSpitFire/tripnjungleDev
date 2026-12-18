@@ -1,0 +1,114 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=300, stale-while-revalidate=86400
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Right of withdrawal – Tripnjungle</title>
+	<meta name="description" content="Instructions on withdrawal, model withdrawal form and withdrawal function for orders at Tripnjungle.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="http://localhost:3000/withdrawal">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Right of withdrawal – Tripnjungle">
+	<meta property="og:description" content="Instructions on withdrawal, model withdrawal form and withdrawal function for orders at Tripnjungle.">
+	<meta property="og:url" content="http://localhost:3000/withdrawal">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Right of withdrawal – Tripnjungle">
+	<meta name="twitter:description" content="Instructions on withdrawal, model withdrawal form and withdrawal function for orders at Tripnjungle.">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
+	
+	
+</head>
+<body>
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Right of withdrawal</h1>
+		</div>
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="text_page legal_page">
+		<p class="legal_sub">Widerrufsbelehrung · Last updated 18 December 2026</p>
+
+		<section class="withdrawal_box" aria-labelledby="withdraw_title">
+			<h2 id="withdraw_title">Withdraw from your contract here</h2>
+			
+			<form id="withdrawal_form" class="shop_form" method="post" action="/withdrawal" novalidate>
+				<label>Your name <input name="name" autocomplete="name" required maxlength="120"></label>
+				<label>Order number <input name="orderNumber" placeholder="TJ-2026-00012" required maxlength="40"></label>
+				<label>E-mail address used for the order <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+				<label>Statement (optional) <textarea name="statement" rows="3" maxlength="2000">I hereby withdraw from my contract of sale for the goods of this order.</textarea></label>
+				<p class="form_message" role="alert" hidden></p>
+				<button type="submit" class="shop_button shop_button_primary">Confirm withdrawal</button>
+			</form>
+		</section>
+
+		<h2>Right of withdrawal</h2>
+<p>You have the right to withdraw from this contract within 14 days without giving any reason.</p>
+<p>The withdrawal period will expire after 14 days from the day on which you acquire, or a third party other than the carrier and indicated by you acquires, physical possession of the goods. If you ordered several goods that are delivered separately, the period starts on the day on which you, or a third party other than the carrier and indicated by you, acquire physical possession of the last good.</p>
+<p>To exercise the right of withdrawal, you must inform us</p>
+<p>Pages Operator<br>Street 1<br>1010 Vienna<br>Austria<br>E-mail: operator@pages.local</p>
+<p>of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or an e-mail). You can also use the withdrawal function on our website: http://localhost:3000/withdrawal. You may use the model withdrawal form below, but it is not obligatory.</p>
+<p>To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired.</p>
+<h2>Effects of withdrawal</h2>
+<p>If you withdraw from this contract, we shall reimburse to you all payments received from you, including the costs of delivery (with the exception of the supplementary costs resulting from your choice of a type of delivery other than the least expensive type of standard delivery offered by us), without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement.</p>
+<p>We may withhold reimbursement until we have received the goods back or you have supplied evidence of having sent back the goods, whichever is the earliest.</p>
+<p>You shall send back the goods or hand them over to us without undue delay and in any event not later than 14 days from the day on which you communicate your withdrawal from this contract to us. The deadline is met if you send back the goods before the period of 14 days has expired.</p>
+<p>You will have to bear the direct cost of returning the goods.</p>
+<p>You are only liable for any diminished value of the goods resulting from the handling other than what is necessary to establish the nature, characteristics and functioning of the goods.</p>
+<h2>Model withdrawal form</h2>
+<p>(Complete and return this form only if you wish to withdraw from the contract.)</p>
+<ul><li>To: Pages Operator, Street 1, 1010 Vienna, Austria, E-mail: operator@pages.local</li><li>I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*):</li><li>Ordered on (*) / received on (*):</li><li>Order number:</li><li>Name of consumer(s):</li><li>Address of consumer(s):</li><li>Signature of consumer(s) (only if this form is notified on paper):</li><li>Date:</li></ul>
+<p>(*) Delete as appropriate.</p>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/withdrawal">Withdraw from contract here</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/withdrawal-form.js"></script>
+</body>
+</html>
+

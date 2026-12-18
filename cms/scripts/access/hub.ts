@@ -152,16 +152,17 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // Announcements with a lower priority: the rule with fixed dates
-  const { chooseAnnouncements } = await import('../../src/lib/hub')
+  const { chooseAnnouncements, PRIORITY } = await import('../../src/domain/coming-up')
   const announce = (today: string, busy: { from: string; to: string }[], withPlaylist = true) => {
-    const result = chooseAnnouncements({
-      today,
-      busy,
-      playlists: withPlaylist ? [{ day: '2027-02-01' }] : [],
-      songs: [{ day: '2027-02-01' }],
-    })
+    const day = { from: '2027-02-01', to: '2027-02-01' }
+    const shown = chooseAnnouncements(today, [
+      ...busy.map((days) => ({ priority: PRIORITY.always, days, value: 'busy' })),
+      ...(withPlaylist ? [{ priority: PRIORITY.playlist, days: day, value: 'playlist' }] : []),
+      { priority: PRIORITY.song, days: day, value: 'song' },
+    ])
+    const count = (value: string) => shown.filter((shownValue) => shownValue === value).length
 
-    return `${result.playlists.length}/${result.songs.length}`
+    return `${count('playlist')}/${count('song')}`
   }
 
   check(
@@ -193,7 +194,7 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // And on the real start page: a playlist release three days from today
-  const { todayInVienna } = await import('../../src/lib/events')
+  const { todayInVienna } = await import('../../src/shared/dates')
   const inDays = (days: number) => {
     const date = new Date(`${todayInVienna()}T12:00:00Z`)
 
@@ -232,7 +233,7 @@ export async function checkHub(t: Context): Promise<void> {
     busyHome.includes('Hub week party') && !busyHome.includes('Hub playlist'),
   )
   const { GET: eventsPage } = await import('../../src/app/events/route')
-  const eventsHtml = await (await eventsPage()).text()
+  const eventsHtml = await (await eventsPage(new Request('http://localhost/events'), {})).text()
 
   check(
     'the playlist release stays listed on /events',

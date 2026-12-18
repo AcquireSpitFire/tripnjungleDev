@@ -1,22 +1,22 @@
-import { ExhibitionLink as ExhibitionLink_c9605168c42a78a35678ad302be03429 } from '../../../components/ExhibitionLink'
-import { ExhibitionQrCodes as ExhibitionQrCodes_589e957c9f2146b98ecb676dc4390479 } from '../../../components/ExhibitionQrCodes'
-import { QrCodeField as QrCodeField_3961e094090ceef07fa472717296181d } from '../../../components/QrCodeField'
-import { ContributorTerms as ContributorTerms_e52f8b7ecdade76fa928c3f9ca612c26 } from '../../../components/ContributorTerms'
-import { SectionRowLabel as SectionRowLabel_b16b65952e3b89160ee901c51cda0117 } from '../../../components/SectionRowLabel'
-import { ShopStatus as ShopStatus_1b1ece5febea4db14fa9106b7492ed4a } from '../../../components/ShopStatus'
-import { ContributorTermsNotice as ContributorTermsNotice_7d8f77e9b8092cc2183c86b04f2ff653 } from '../../../components/ContributorTermsNotice'
-import { LogoutAction as LogoutAction_1db88d6b80454dacaee2d1ca56d486ec } from '../../../components/LogoutAction'
+import { ExhibitionLink as ExhibitionLink_1f26001a2f4e892062f50d0714b19c2d } from '../../../backend/admin/ExhibitionLink'
+import { ExhibitionQrCodes as ExhibitionQrCodes_368cc7595a04db7999fe6cc89f56156b } from '../../../backend/admin/ExhibitionQrCodes'
+import { QrCodeField as QrCodeField_dedc5a0778658cfaccbbc1da5cb23f4a } from '../../../backend/admin/QrCodeField'
+import { ContributorTerms as ContributorTerms_a05737b8c3530f11873108d1dc5909ce } from '../../../backend/admin/ContributorTerms'
+import { SectionRowLabel as SectionRowLabel_d1644f6481c7f9f8c780de2610d2c72a } from '../../../backend/admin/SectionRowLabel'
+import { ShopStatus as ShopStatus_237e169bfa4d997709f98424786d5992 } from '../../../backend/admin/ShopStatus'
+import { ContributorTermsNotice as ContributorTermsNotice_d8ca485f8d1807bffc81faecdf0d6d6f } from '../../../backend/admin/ContributorTermsNotice'
+import { LogoutAction as LogoutAction_c78086ecf8e6ed2054f8c6514b302867 } from '../../../backend/admin/LogoutAction'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
-  "/components/ExhibitionLink#ExhibitionLink": ExhibitionLink_c9605168c42a78a35678ad302be03429,
-  "/components/ExhibitionQrCodes#ExhibitionQrCodes": ExhibitionQrCodes_589e957c9f2146b98ecb676dc4390479,
-  "/components/QrCodeField#QrCodeField": QrCodeField_3961e094090ceef07fa472717296181d,
-  "/components/ContributorTerms#ContributorTerms": ContributorTerms_e52f8b7ecdade76fa928c3f9ca612c26,
-  "/components/SectionRowLabel#SectionRowLabel": SectionRowLabel_b16b65952e3b89160ee901c51cda0117,
-  "/components/ShopStatus#ShopStatus": ShopStatus_1b1ece5febea4db14fa9106b7492ed4a,
-  "/components/ContributorTermsNotice#ContributorTermsNotice": ContributorTermsNotice_7d8f77e9b8092cc2183c86b04f2ff653,
-  "/components/LogoutAction#LogoutAction": LogoutAction_1db88d6b80454dacaee2d1ca56d486ec,
+  "/admin/ExhibitionLink#ExhibitionLink": ExhibitionLink_1f26001a2f4e892062f50d0714b19c2d,
+  "/admin/ExhibitionQrCodes#ExhibitionQrCodes": ExhibitionQrCodes_368cc7595a04db7999fe6cc89f56156b,
+  "/admin/QrCodeField#QrCodeField": QrCodeField_dedc5a0778658cfaccbbc1da5cb23f4a,
+  "/admin/ContributorTerms#ContributorTerms": ContributorTerms_a05737b8c3530f11873108d1dc5909ce,
+  "/admin/SectionRowLabel#SectionRowLabel": SectionRowLabel_d1644f6481c7f9f8c780de2610d2c72a,
+  "/admin/ShopStatus#ShopStatus": ShopStatus_237e169bfa4d997709f98424786d5992,
+  "/admin/ContributorTermsNotice#ContributorTermsNotice": ContributorTermsNotice_d8ca485f8d1807bffc81faecdf0d6d6f,
+  "/admin/LogoutAction#LogoutAction": LogoutAction_c78086ecf8e6ed2054f8c6514b302867,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
