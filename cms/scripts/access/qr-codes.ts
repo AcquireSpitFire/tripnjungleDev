@@ -2,7 +2,7 @@
 import type { AnyDoc, Context } from './context'
 
 export async function checkQrCodes(t: Context): Promise<void> {
-  const { payload, as, check } = t
+  const { payload, check } = t
   const { artistUser, createLocalReq, editor, imageA, locked, manager, portrait } = t.f
 
   console.log('QR codes')

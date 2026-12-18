@@ -2,7 +2,7 @@
 import type { AnyDoc, Context, SentMail } from './context'
 
 export async function checkShopForms(t: Context): Promise<void> {
-  const { payload, as, check } = t
+  const { payload, check } = t
   const { nonePrintId, originalSendEmail, paidOrder, photoId, printId, requestPrintId, sentMails } =
     t.f
 

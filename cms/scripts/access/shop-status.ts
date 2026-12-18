@@ -2,7 +2,7 @@
 import type { AnyDoc, Context } from './context'
 
 export async function checkShopStatus(t: Context): Promise<void> {
-  const { payload, as, check } = t
+  const { payload, check } = t
   const { admin, createLocalReq, manager, offersRoute } = t.f
 
   // ---------- Shop: status in the Site settings, prints in the preview ----------
