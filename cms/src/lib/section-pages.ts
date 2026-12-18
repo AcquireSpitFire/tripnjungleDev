@@ -2,7 +2,7 @@
 // switched-off section.
 import type { Payload } from 'payload'
 
-import { escapeHtml } from './html'
+import { escapeHtml } from '../shared/html'
 import { isSectionShown, visibleSections, type SectionKey, type SectionSettings } from './sections'
 
 // <li> entries of the main menu (src/templates/partials/nav.html → {{{navItems}}})

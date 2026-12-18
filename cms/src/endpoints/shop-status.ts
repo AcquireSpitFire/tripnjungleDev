@@ -3,7 +3,7 @@
 import type { Endpoint } from 'payload'
 
 import { isAdmin } from '../access/roles'
-import { errorJson, json } from '../lib/http'
+import { errorJson, json } from '../shared/http'
 import { shopStatus } from '../lib/shop/settings'
 
 export const shopStatusEndpoint: Endpoint = {

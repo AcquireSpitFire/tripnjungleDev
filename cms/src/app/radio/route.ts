@@ -3,7 +3,7 @@
 // Section "radio" (src/lib/sections.ts): 404 while it is switched off.
 import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/lib/radio'
 import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

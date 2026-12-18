@@ -7,8 +7,8 @@ import type { Payload } from 'payload'
 import type { Artist, Exhibition, Media } from '../../payload-types'
 import { absolute, imageUrl } from '../media-url'
 import { findPublicExhibitions } from '../public-exhibitions'
-import { serverUrl } from '../site-identity'
-import { isSlug } from '../slug'
+import { serverUrl } from '../../shared/site-identity'
+import { isSlug } from '../../shared/slug'
 import { contentIsOpen, toId } from '../visibility'
 
 type PrintRow = NonNullable<

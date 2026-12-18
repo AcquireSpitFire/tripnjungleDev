@@ -5,7 +5,7 @@ import type { Payload } from 'payload'
 import Stripe from 'stripe'
 
 import type { Site } from '../../payload-types'
-import { operatorAddressLines } from '../text'
+import { operatorAddressLines } from '../../shared/text'
 import { countryName, isCountryCode, isEuCountry } from './countries'
 
 export const CURRENCY = 'eur'

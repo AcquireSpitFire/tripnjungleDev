@@ -1,7 +1,7 @@
 // "/about": text and contact from Admin → Site settings → About
 import { summarize } from '@/lib/render-template'
 import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
+import { SITE_NAME } from '@/shared/site-identity'
 import { htmlMailLink, htmlParagraphs } from '@/lib/site-settings'
 
 export const dynamic = 'force-dynamic'

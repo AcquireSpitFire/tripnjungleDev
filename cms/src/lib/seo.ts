@@ -1,8 +1,8 @@
 // Structured data (JSON-LD) of the pages: artists, exhibitions as events
 import type { Exhibition } from '../payload-types'
-import { centralEuropeanOffset } from './dates'
+import { centralEuropeanOffset } from '../shared/dates'
 import { absolute, asMedia, imageUrl } from './media-url'
-import { SITE_NAME } from './site-identity'
+import { SITE_NAME } from '../shared/site-identity'
 
 // JSON-LD "Person" entries for the credited artists (only populated profiles)
 export function artistsJsonLd(artists: unknown[] | null | undefined, base: string) {

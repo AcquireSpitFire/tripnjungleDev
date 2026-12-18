@@ -8,7 +8,7 @@ import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/lib/rad
 import { monthLabel } from '@/lib/song-months'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionNotFound, sectionPageValues } from '@/lib/section-pages'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

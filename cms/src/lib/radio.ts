@@ -9,13 +9,13 @@ import type { RadioSetting, SongPick } from '../payload-types'
 import { imageHtml } from './image-html'
 import { PROVIDER_NAMES, parseMusicLink, type MusicLink } from './music-links'
 import { jsonLdScript, mediaOgImage, ogImageValues } from './page'
-import { escapeHtml } from './html'
+import { escapeHtml } from '../shared/html'
 import { summarize } from './render-template'
 import { absolute, asMedia, imageUrl, isImage } from './media-url'
 import { htmlParagraphs } from './site-settings'
-import { SITE_NAME } from './site-identity'
+import { SITE_NAME } from '../shared/site-identity'
 import { currentMonth, monthLabel, pickPath, REFERENCE_ROLES } from './song-months'
-import { formattedTextToHtml } from './text-format'
+import { formattedTextToHtml } from '../shared/text-format'
 
 // Published picks that are out already (month up to the current one), newest month first.
 // A pick published ahead of its month is only announced on the start page (src/lib/hub.ts).

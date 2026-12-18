@@ -7,7 +7,7 @@
 // same form without JavaScript). Both are rate limited in src/proxy.ts.
 import type { Payload } from 'payload'
 
-import { cleanText, isEmail } from '../http'
+import { cleanText, isEmail } from '../../shared/http'
 import { sendWithdrawalEmails } from './emails'
 import { HOLDING_STATUSES } from './order-status'
 

@@ -9,7 +9,7 @@ import { sectionNotFound, sectionPageValues } from '@/lib/section-pages'
 import { jsonLdScript, ogImageValues } from '@/lib/page'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { eventJsonLd, hasUpcomingDate } from '@/lib/seo'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

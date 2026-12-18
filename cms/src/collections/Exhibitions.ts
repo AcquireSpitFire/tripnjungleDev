@@ -13,7 +13,7 @@ import { exhibitionQrEndpoint } from '../endpoints/exhibition-qr'
 import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
 import { limitPublicQueries } from '../lib/query-limits'
-import { SLUG_RULE, isSlug } from '../lib/slug'
+import { SLUG_RULE, isSlug } from '../shared/slug'
 import { contentIsOpen, getVisibility, requestedSlug } from '../lib/visibility'
 import { getYouTubeId } from '../lib/youtube'
 import {

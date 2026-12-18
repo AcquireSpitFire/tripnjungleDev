@@ -9,9 +9,9 @@
 // anything else answers 404 without telling whether the exhibition exists.
 import type { Endpoint, PayloadRequest } from 'payload'
 
-import { errorJson } from '../lib/http'
+import { errorJson } from '../shared/http'
 import { buildQrPdf, photoShortUrl, qrPng, type QrLabelFormat, type QrPdfSettings } from '../lib/qr'
-import { serverUrl } from '../lib/site-identity'
+import { serverUrl } from '../shared/site-identity'
 import { toId } from '../lib/visibility'
 
 const FORMATS: QrLabelFormat[] = ['a6', 'a5', 'square100']

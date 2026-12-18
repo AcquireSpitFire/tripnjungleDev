@@ -15,7 +15,7 @@ import { Orders } from './collections/Orders'
 import { PriceRequests } from './collections/PriceRequests'
 import { RadioSettings } from './globals/RadioSettings'
 import { Site } from './globals/Site'
-import { SITE_NAME, serverUrl } from './lib/site-identity'
+import { SITE_NAME, serverUrl } from './shared/site-identity'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)

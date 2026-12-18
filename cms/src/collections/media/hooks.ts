@@ -18,7 +18,7 @@ import sharp, { type Sharp } from 'sharp'
 
 import { assertTermsAccepted, mustAcceptTerms } from '../../lib/contributor-terms'
 import { syncMediaLocks } from '../../lib/media-lock'
-import { serverUrl } from '../../lib/site-identity'
+import { serverUrl } from '../../shared/site-identity'
 import {
   WATERMARK_SIZES,
   removeWatermarkedFiles,

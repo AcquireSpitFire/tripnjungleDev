@@ -5,7 +5,7 @@ import { comingUpHtml, findComingUp, sectionTilesHtml, topOfPageHtml } from '@/l
 import { findCurrentPick, getRadioSettings, radioBlockHtml } from '@/lib/radio'
 import { isSectionShown } from '@/lib/sections'
 import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
+import { SITE_NAME } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

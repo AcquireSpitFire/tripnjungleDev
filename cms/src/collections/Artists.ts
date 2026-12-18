@@ -9,7 +9,7 @@ import {
 import { requireAcceptedTerms } from '../lib/contributor-terms'
 import { assertMediaMayBeAdded, syncMediaLocks } from '../lib/media-lock'
 import { limitPublicQueries } from '../lib/query-limits'
-import { SLUG_RULE, isSlug } from '../lib/slug'
+import { SLUG_RULE, isSlug } from '../shared/slug'
 import { toId } from '../lib/visibility'
 
 // Artist profiles: credited on exhibitions and photos, each with a small page

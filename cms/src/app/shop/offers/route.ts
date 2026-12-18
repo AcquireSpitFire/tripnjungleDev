@@ -9,12 +9,12 @@
 // while the shop is closed.
 import { getPayloadClient } from '@/lib/payload-client'
 import { getRole } from '@/access/roles'
-import { errorJson, json } from '@/lib/http'
-import { serverUrl } from '@/lib/site-identity'
+import { errorJson, json } from '@/shared/http'
+import { serverUrl } from '@/shared/site-identity'
 import { findOffers, offersOf, type Offer } from '@/lib/shop/catalog'
 import { getShopSettings } from '@/lib/shop/settings'
 import { copiesLeft, countTaken } from '@/lib/shop/stock'
-import { isSlug } from '@/lib/slug'
+import { isSlug } from '@/shared/slug'
 
 export const dynamic = 'force-dynamic'
 

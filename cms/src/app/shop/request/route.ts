@@ -7,9 +7,9 @@ import { getPayloadClient } from '@/lib/payload-client'
 import { findOffers, offerKey } from '@/lib/shop/catalog'
 import { sendPriceRequestEmail } from '@/lib/shop/emails'
 import { shopPost } from '@/lib/shop/route'
-import { cleanText, errorJson, isEmail, json } from '@/lib/http'
+import { cleanText, errorJson, isEmail, json } from '@/shared/http'
 import { getShopSettings } from '@/lib/shop/settings'
-import { isSlug } from '@/lib/slug'
+import { isSlug } from '@/shared/slug'
 
 export const dynamic = 'force-dynamic'
 

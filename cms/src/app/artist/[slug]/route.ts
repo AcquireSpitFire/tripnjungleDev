@@ -4,16 +4,16 @@
 //                                        the public exhibitions of the artist
 // Rendered completely on the server (no JS, no API call from the browser).
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml } from '@/lib/html'
+import { escapeHtml } from '@/shared/html'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/section-pages'
 import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
 import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
 import { absolute, asMedia, imageUrl } from '@/lib/media-url'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 import { getSiteSettings, htmlMailLink, htmlParagraphs, mailtoHref } from '@/lib/site-settings'
-import { isSlug } from '@/lib/slug'
+import { isSlug } from '@/shared/slug'
 import type { Artist, Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'

@@ -6,7 +6,7 @@
 import { getPayloadClient } from '@/lib/payload-client'
 import { sectionValues } from '@/lib/section-pages'
 import { missingPhotoPage } from '@/lib/page'
-import { serverUrl } from '@/lib/site-identity'
+import { serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

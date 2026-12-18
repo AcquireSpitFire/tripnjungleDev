@@ -4,11 +4,11 @@
 // order confirmation (durable medium).
 //
 // Text format (admin textarea): blank line = new paragraph, "## " = heading,
-// a block whose lines all start with "— " or "- " = list (src/lib/text-format.ts).
+// a block whose lines all start with "— " or "- " = list (src/shared/text-format.ts).
 import type { Site } from '../../payload-types'
-import { serverUrl } from '../site-identity'
-import { operatorAddressLines } from '../text'
-import { formattedTextToHtml, formattedTextToPlain } from '../text-format'
+import { serverUrl } from '../../shared/site-identity'
+import { operatorAddressLines } from '../../shared/text'
+import { formattedTextToHtml, formattedTextToPlain } from '../../shared/text-format'
 import { toShopSettings } from './settings'
 
 const MISSING_OPERATOR = '[Name, address and e-mail – fill in under Site settings → Legal notice]'
@@ -127,7 +127,7 @@ export function withdrawalText(site: Site): string {
   return site.withdrawalText?.trim() || defaultWithdrawalText(site)
 }
 
-// Text format → HTML / plain text for e-mails (shared format, src/lib/text-format.ts)
+// Text format → HTML / plain text for e-mails (shared format, src/shared/text-format.ts)
 export function legalTextToHtml(text: string): string {
   return formattedTextToHtml(text)
 }

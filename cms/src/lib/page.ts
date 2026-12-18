@@ -2,11 +2,11 @@
 // description, robots, canonical and its preview image (ogImageValues); siteName, ogType and
 // twitterCard have defaults (src/lib/render-template.ts).
 import type { Media } from '../payload-types'
-import { escapeHtml, jsonForScript } from './html'
+import { escapeHtml, jsonForScript } from '../shared/html'
 import { htmlResponse, renderTemplate } from './render-template'
 import { firstSize } from './media-sizes'
 import { absolute, isImage } from './media-url'
-import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from './site-identity'
+import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '../shared/site-identity'
 
 // public/og-default.jpg
 const DEFAULT_OG_IMAGE = { path: '/og-default.jpg', width: 1200, height: 630 }

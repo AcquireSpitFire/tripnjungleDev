@@ -2,12 +2,12 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { escapeHtml, jsonForScript } from '../../src/lib/html'
+import { escapeHtml, jsonForScript } from '../../src/shared/html'
 import { renderTemplate, summarize } from '../../src/lib/render-template'
-import { formattedTextToHtml, formattedTextToPlain } from '../../src/lib/text-format'
-import { normalizeNewlines, operatorAddressLines, splitParagraphs } from '../../src/lib/text'
-import { isSlug } from '../../src/lib/slug'
-import { cleanText, isEmail } from '../../src/lib/http'
+import { formattedTextToHtml, formattedTextToPlain } from '../../src/shared/text-format'
+import { normalizeNewlines, operatorAddressLines, splitParagraphs } from '../../src/shared/text'
+import { isSlug } from '../../src/shared/slug'
+import { cleanText, isEmail } from '../../src/shared/http'
 
 describe('escapeHtml', () => {
   it('escapes the five HTML characters', () => {

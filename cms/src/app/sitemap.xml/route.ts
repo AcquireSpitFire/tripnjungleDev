@@ -2,13 +2,13 @@
 // the photo as image entry – videos are no images), the artist pages that have content and the
 // songs of the month while the radio is shown.
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml } from '@/lib/html'
+import { escapeHtml } from '@/shared/html'
 import { absolute, asMedia, imageUrl } from '@/lib/media-url'
 import { findAllPublicExhibitions } from '@/lib/public-exhibitions'
 import { findPublishedPicks } from '@/lib/radio'
 import { pickPath } from '@/lib/song-months'
 import { isSectionShown, visibleSections } from '@/lib/sections'
-import { serverUrl } from '@/lib/site-identity'
+import { serverUrl } from '@/shared/site-identity'
 import { toId } from '@/lib/visibility'
 
 export const dynamic = 'force-dynamic'

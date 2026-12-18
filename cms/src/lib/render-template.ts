@@ -5,9 +5,9 @@
 import fs from 'fs'
 import path from 'path'
 
-import { escapeHtml } from './html'
+import { escapeHtml } from '../shared/html'
 import { PLAYER_HOSTS } from './music-links'
-import { SITE_NAME, serverUrl } from './site-identity'
+import { SITE_NAME, serverUrl } from '../shared/site-identity'
 
 // Relative to the working directory (cms/), because the bundled code lives
 // somewhere else in the build than the source file

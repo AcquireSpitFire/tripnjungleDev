@@ -10,7 +10,7 @@ import { auditFields, auditHook } from '../lib/audit'
 import { requireAcceptedTerms } from '../lib/contributor-terms'
 import { eventPosterIds, syncMediaLocks } from '../lib/media-lock'
 import { limitPublicQueries } from '../lib/query-limits'
-import { SLUG_RULE, isSlug } from '../lib/slug'
+import { SLUG_RULE, isSlug } from '../shared/slug'
 
 // An event of the collective that is not an exhibition: party, exhibition opening, video
 // premiere, magazine or music release, merch drop … Shown on /events (and later on the start

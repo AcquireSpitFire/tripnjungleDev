@@ -193,7 +193,7 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // And on the real start page: a playlist release three days from today
-  const { todayInVienna } = await import('../../src/lib/dates')
+  const { todayInVienna } = await import('../../src/shared/dates')
   const inDays = (days: number) => {
     const date = new Date(`${todayInVienna()}T12:00:00Z`)
 

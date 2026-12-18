@@ -1,5 +1,5 @@
 // Release and visibility of an exhibition (see src/collections/Exhibitions.ts).
-import { isSlug } from './slug'
+import { isSlug } from '../shared/slug'
 
 export type Visibility = 'locked' | 'link' | 'public'
 export type Release = 'scheduled' | 'comingSoon' | 'planning'

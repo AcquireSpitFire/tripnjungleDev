@@ -6,7 +6,7 @@
 // Only what visitors may see goes into the HTML: findPublicExhibitions loads the exhibition as an
 // anonymous visitor, so a locked one has no cover and no gallery here (and no image addresses).
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml } from '@/lib/html'
+import { escapeHtml } from '@/shared/html'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/section-pages'
 import { coverMedia } from '@/lib/cover'
@@ -15,8 +15,8 @@ import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/p
 import { asMedia, imageUrl, absolute, isImage } from '@/lib/media-url'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { artistsJsonLd, eventJsonLd, hasUpcomingDate } from '@/lib/seo'
-import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/lib/site-identity'
-import { isSlug } from '@/lib/slug'
+import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/shared/site-identity'
+import { isSlug } from '@/shared/slug'
 import type { Exhibition, Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'

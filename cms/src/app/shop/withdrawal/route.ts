@@ -2,7 +2,7 @@
 // The withdrawal function as JSON for public/js/withdrawal-form.js; the logic is in
 // src/lib/shop/withdrawal.ts (the same form also works without JavaScript: POST /withdrawal).
 import { getPayloadClient } from '@/lib/payload-client'
-import { errorJson, json } from '@/lib/http'
+import { errorJson, json } from '@/shared/http'
 import { shopPost } from '@/lib/shop/route'
 import { recordWithdrawal } from '@/lib/shop/withdrawal'
 

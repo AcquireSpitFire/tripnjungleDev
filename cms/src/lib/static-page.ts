@@ -7,7 +7,7 @@ import { htmlResponse, renderTemplate } from './render-template'
 import { jsonLdScript, ogImageValues } from './page'
 import { navItemsHtml, sectionNotFound } from './section-pages'
 import { isSectionShown, type SectionKey } from './sections'
-import { SITE_DESCRIPTION, serverUrl } from './site-identity'
+import { SITE_DESCRIPTION, serverUrl } from '../shared/site-identity'
 import { getSiteSettings, type SiteSettings } from './site-settings'
 
 type StaticPage = {

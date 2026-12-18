@@ -1,7 +1,7 @@
 // Songs of the month (src/collections/SongPicks.ts): the month format, the address of a pick and
 // the roles of its reference songs. Pure, used by the admin and the pages.
 import type { SongPick } from '../payload-types'
-import { todayInVienna } from './dates'
+import { todayInVienna } from '../shared/dates'
 
 export const MONTH_RULE = 'Year and month, e.g. 2026-12.'
 

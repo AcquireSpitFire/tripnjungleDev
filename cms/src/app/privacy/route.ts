@@ -1,7 +1,7 @@
 // "/privacy": privacy policy from Admin → Site settings → Privacy
 import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
-import { escapeHtml } from '@/lib/html'
+import { SITE_NAME } from '@/shared/site-identity'
+import { escapeHtml } from '@/shared/html'
 import {
   formatLongDate,
   htmlMailLink,

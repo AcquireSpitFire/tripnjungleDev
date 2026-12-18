@@ -5,7 +5,7 @@
 // see it empty. The rest of the API, the admin, the shop endpoints and the order pages are
 // closed. /cart is not closed: it carries "noindex" itself, which a search engine only sees when
 // it may fetch the page.
-import { serverUrl } from '@/lib/site-identity'
+import { serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

@@ -6,11 +6,11 @@
 //         result above the form (src/lib/shop/withdrawal.ts). Only from our own pages (Origin),
 //         rate limited in src/proxy.ts.
 import { getPayloadClient } from '@/lib/payload-client'
-import { isSameOrigin } from '@/lib/http'
-import { escapeHtml } from '@/lib/html'
+import { isSameOrigin } from '@/shared/http'
+import { escapeHtml } from '@/shared/html'
 import { legalTextToHtml, withdrawalText } from '@/lib/shop/legal'
 import { recordWithdrawal } from '@/lib/shop/withdrawal'
-import { SITE_NAME } from '@/lib/site-identity'
+import { SITE_NAME } from '@/shared/site-identity'
 import { formatLongDate } from '@/lib/site-settings'
 import { renderStaticPage } from '@/lib/static-page'
 

@@ -11,7 +11,7 @@ import {
   contributorTermsEndpoint,
 } from '../endpoints/contributor-terms'
 import { serverOnly } from '../fields/server-only'
-import { serverUrl } from '../lib/site-identity'
+import { serverUrl } from '../shared/site-identity'
 
 import {
   ROLE_OPTIONS,

@@ -15,8 +15,8 @@ import { APIError, type CollectionBeforeChangeHook, type PayloadRequest } from '
 
 import { getRole } from '../access/roles'
 import type { Site, User } from '../payload-types'
-import { SITE_NAME } from './site-identity'
-import { normalizeNewlines } from './text'
+import { SITE_NAME } from '../shared/site-identity'
+import { normalizeNewlines } from '../shared/text'
 
 const VERSION_KEY = 'tj:contributorTermsVersion'
 

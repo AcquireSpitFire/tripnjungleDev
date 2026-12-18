@@ -10,7 +10,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
 import QRCode from 'qrcode'
 
-import { SITE_NAME } from './site-identity'
+import { SITE_NAME } from '../shared/site-identity'
 
 export type QrLabelFormat = 'a6' | 'a5' | 'square100'
 

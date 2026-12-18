@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { dayOf } from '../../src/lib/dates'
+import { dayOf } from '../../src/shared/dates'
 import { chooseAnnouncements } from '../../src/lib/hub'
 
 describe('dayOf', () => {

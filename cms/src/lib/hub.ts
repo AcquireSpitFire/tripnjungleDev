@@ -8,14 +8,14 @@
 // carry data-intro for public/js/intro.js, the only script of the page.
 import type { Payload } from 'payload'
 
-import { dayOf } from './dates'
+import { dayOf } from '../shared/dates'
 import type { Event, Exhibition, Media, SongPick } from '../payload-types'
-import { todayInVienna } from './dates'
+import { todayInVienna } from '../shared/dates'
 import { eventKindLabel, findUpcomingEvents } from './events'
 import { imageHtml } from './image-html'
 import { findComingPicks } from './radio'
 import { releaseDay } from './song-months'
-import { escapeHtml } from './html'
+import { escapeHtml } from '../shared/html'
 import { asMedia, isImage } from './media-url'
 import { findPublicExhibitions } from './public-exhibitions'
 import { hasUpcomingDate } from './seo'

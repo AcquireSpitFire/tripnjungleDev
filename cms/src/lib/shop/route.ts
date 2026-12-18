@@ -3,7 +3,7 @@
 // most 32 KB. Keeping both checks here means a new route cannot forget them.
 //
 //   export const POST = shopPost(async (body, request) => { … return json({ … }) })
-import { errorJson, isSameOrigin, readJson } from '../http'
+import { errorJson, isSameOrigin, readJson } from '../../shared/http'
 
 type ShopHandler = (body: Record<string, unknown>, request: Request) => Promise<Response>
 

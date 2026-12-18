@@ -3,7 +3,7 @@
 // copies held for that checkout are free again at once. Only with the token from the cancel_url,
 // see src/lib/shop/hold.ts.
 import { getPayloadClient } from '@/lib/payload-client'
-import { errorJson, json } from '@/lib/http'
+import { errorJson, json } from '@/shared/http'
 import { parseReleaseValue, releaseCheckout } from '@/lib/shop/hold'
 import { shopPost } from '@/lib/shop/route'
 

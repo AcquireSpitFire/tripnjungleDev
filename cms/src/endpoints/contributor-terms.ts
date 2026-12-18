@@ -13,7 +13,7 @@ import {
   hasAcceptedCurrentTerms,
   mustAcceptTerms,
 } from '../lib/contributor-terms'
-import { errorJson, json } from '../lib/http'
+import { errorJson, json } from '../shared/http'
 
 export const contributorTermsEndpoint: Endpoint = {
   path: '/contributor-terms',

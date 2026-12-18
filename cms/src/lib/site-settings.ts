@@ -2,8 +2,8 @@
 import type { Payload } from 'payload'
 
 import type { Site } from '../payload-types'
-import { escapeHtml } from './html'
-import { splitParagraphs } from './text'
+import { escapeHtml } from '../shared/html'
+import { splitParagraphs } from '../shared/text'
 
 export type SiteSettings = Site
 

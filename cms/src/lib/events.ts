@@ -3,11 +3,11 @@
 // planned event never ends up in a page.
 import type { Payload } from 'payload'
 
-import { todayInVienna } from './dates'
+import { todayInVienna } from '../shared/dates'
 import type { Event } from '../payload-types'
 import { absolute, asMedia, imageUrl } from './media-url'
-import { centralEuropeanOffset } from './dates'
-import { SITE_NAME } from './site-identity'
+import { centralEuropeanOffset } from '../shared/dates'
+import { SITE_NAME } from '../shared/site-identity'
 
 // Published events that are still to come or still running (until "endDate"), earliest first
 export async function findUpcomingEvents(payload: Payload, limit = 100): Promise<Event[]> {

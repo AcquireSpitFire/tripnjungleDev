@@ -3,8 +3,8 @@
 // order number (nothing else of the order) and empties the cart in the browser
 // (public/js/cart-store.js). Never cached: the number belongs to this one buyer.
 import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml } from '@/lib/html'
-import { SITE_NAME } from '@/lib/site-identity'
+import { escapeHtml } from '@/shared/html'
+import { SITE_NAME } from '@/shared/site-identity'
 import { renderStaticPage } from '@/lib/static-page'
 
 export const dynamic = 'force-dynamic'

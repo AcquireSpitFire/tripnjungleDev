@@ -92,9 +92,9 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 - **Comments say why**, not what. Every file starts with a short comment on its job.
 - **Named functions** for hooks (`src/collections/*/hooks.ts`), one job each; list them in the order
   they run.
-- **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/lib/site-identity.ts`),
+- **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/shared/site-identity.ts`),
   `getPayloadClient()` (`src/lib/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
-  (`src/lib/http.ts`), `isSlug` (`src/lib/slug.ts`), text helpers (`src/lib/text.ts`), page values and
+  (`src/shared/http.ts`), `isSlug` (`src/shared/slug.ts`), text helpers (`src/shared/text.ts`), page values and
   `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/lib/media-sizes.ts`), media
   addresses (`src/lib/media-url.ts`), visitor queries (`src/lib/public-exhibitions.ts`).
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.

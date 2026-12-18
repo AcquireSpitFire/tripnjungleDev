@@ -4,14 +4,14 @@
 // connection (src/lib/shop/hold.ts).
 import { getPayloadClient } from '@/lib/payload-client'
 import { clientAddress } from '@/lib/client-address'
-import { errorJson, json } from '@/lib/http'
+import { errorJson, json } from '@/shared/http'
 import { parseCartItems } from '@/lib/shop/catalog'
 import { createCheckout } from '@/lib/shop/checkout'
 import { isCountryCode } from '@/lib/shop/countries'
 import { holdKeyFor } from '@/lib/shop/hold'
 import { shopPost } from '@/lib/shop/route'
 import { getShopSettings } from '@/lib/shop/settings'
-import { serverUrl } from '@/lib/site-identity'
+import { serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 
