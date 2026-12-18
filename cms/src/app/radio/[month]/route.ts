@@ -1,9 +1,7 @@
 // "/radio/<month>" (e.g. /radio/2026-12) – one song of the month on its own page, for sharing,
 // with all other songs below it. 404 for an unknown or unpublished month and while the section
 // "radio" is switched off.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { isMonth } from '@/collections/SongPicks'
 import { ogImageValues } from '@/lib/page'
 import { findPublishedPicks, getRadioSettings, monthLabel, radioPageValues } from '@/lib/radio'
@@ -15,7 +13,7 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(_request: Request, { params }: { params: Promise<{ month: string }> }) {
   const { month } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionPageValues(payload, 'radio')
 
   if (!nav) {

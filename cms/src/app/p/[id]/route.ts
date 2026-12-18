@@ -3,9 +3,7 @@
 //
 // 302, not 301: the target may change later (e.g. /adventure/… in a later release) and
 // browsers must not remember the old one forever. Printed codes never change.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { htmlResponse, renderTemplate } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { ogImageValues } from '@/lib/page'
@@ -15,7 +13,7 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 

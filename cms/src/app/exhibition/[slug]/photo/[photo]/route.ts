@@ -4,9 +4,9 @@
 // public/js/photo.js renders the photo.
 // Visibility as for the exhibition: public and "locked with link" show the photo,
 // locked exhibitions show "not available yet" (the photo is not even sent).
-import configPromise from '@payload-config'
-import { getPayload, type Payload } from 'payload'
+import { type Payload } from 'payload'
 
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
@@ -93,7 +93,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string; photo: string }> },
 ) {
   const { slug, photo } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 

@@ -5,9 +5,7 @@
 //
 // Only what visitors may see goes into the HTML: findPublicExhibitions loads the exhibition as an
 // anonymous visitor, so a locked one has no cover and no gallery here (and no image addresses).
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { coverMedia } from '@/lib/cover'
@@ -59,7 +57,7 @@ function preloadFirstImage(exhibition: Exhibition): string {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 

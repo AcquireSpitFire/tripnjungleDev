@@ -3,9 +3,7 @@
 // e-mailed to the shop address (Reply-To = the visitor). Nothing is sent to the visitor's address,
 // so the form cannot be used to send e-mails to strangers. "website" is a hidden honeypot field:
 // bots fill it, people do not. Rate limited per IP address in src/proxy.ts.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { findOffers, offerKey } from '@/lib/shop/catalog'
 import { sendPriceRequestEmail } from '@/lib/shop/emails'
 import { shopPost } from '@/lib/shop/route'
@@ -32,7 +30,7 @@ export const POST = shopPost(async (body) => {
     return errorJson('Please enter a valid e-mail address.', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getShopSettings(payload)
 
   if (!settings.enabled) {

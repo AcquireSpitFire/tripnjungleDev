@@ -5,9 +5,7 @@
 //   POST  the same form without JavaScript (an ordinary form post): the page again, with the
 //         result above the form (src/lib/shop/withdrawal.ts). Only from our own pages (Origin),
 //         rate limited in src/proxy.ts.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { isSameOrigin } from '@/lib/http'
 import { escapeHtml } from '@/lib/render-template'
 import { legalTextToHtml, withdrawalText } from '@/lib/shop/legal'
@@ -51,7 +49,7 @@ export async function POST(request: Request) {
     // not a form: the check below asks for the fields
   }
 
-  const result = await recordWithdrawal(await getPayload({ config: configPromise }), input)
+  const result = await recordWithdrawal(await getPayloadClient(), input)
   const html = result.ok
     ? `<p class="shop_form_done" role="status">Your withdrawal from order ${escapeHtml(
         String(input.orderNumber || '')

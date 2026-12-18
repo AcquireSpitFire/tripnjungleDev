@@ -2,9 +2,7 @@
 // published events (src/collections/Events.ts) and the upcoming exhibitions, sorted by date.
 // The list itself is rendered by public/js/events.js.
 // Section "events" (src/lib/sections.ts): 404 while it is switched off.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { eventItemJsonLd, findUpcomingEvents } from '@/lib/events'
 import { htmlResponse, renderTemplate } from '@/lib/render-template'
 import { sectionNotFound, sectionPageValues } from '@/lib/sections'
@@ -15,7 +13,7 @@ import { SITE_NAME, serverUrl } from '@/lib/site-identity'
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionPageValues(payload, 'events')
 
   if (!nav) {

@@ -1,8 +1,8 @@
 // Serve static pages (home, Exhibitions, About, Imprint, Privacy, …)
 // from src/templates with absolute canonical/OG values and the menu (src/lib/sections.ts)
-import configPromise from '@payload-config'
-import { getPayload, type Payload } from 'payload'
+import { type Payload } from 'payload'
 
+import { getPayloadClient } from './payload-client'
 import { htmlResponse, renderTemplate } from './render-template'
 import { jsonLdScript, ogImageValues } from './page'
 import { isSectionShown, navItemsHtml, sectionNotFound, type SectionKey } from './sections'
@@ -31,7 +31,7 @@ type StaticPage = {
 }
 
 export async function renderStaticPage(page: StaticPage): Promise<Response> {
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getSiteSettings(payload)
 
   if (page.section && !isSectionShown(settings, page.section)) {

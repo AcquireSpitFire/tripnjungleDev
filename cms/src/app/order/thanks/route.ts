@@ -2,9 +2,7 @@
 // completed by the webhook (src/app/shop/webhook/route.ts); this page says thank you, shows the
 // order number (nothing else of the order) and empties the cart in the browser
 // (public/js/cart-store.js). Never cached: the number belongs to this one buyer.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml } from '@/lib/render-template'
 import { SITE_NAME } from '@/lib/site-identity'
 import { renderStaticPage } from '@/lib/static-page'
@@ -16,7 +14,7 @@ async function orderNumberFor(sessionId: string | null): Promise<string | null> 
     return null
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'orders',
     where: { stripeSessionId: { equals: sessionId } },

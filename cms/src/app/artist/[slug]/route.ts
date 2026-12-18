@@ -3,9 +3,7 @@
 //   "Mini page on Tripnjungle"        → portrait, short text, links, contact and
 //                                        the public exhibitions of the artist
 // Rendered completely on the server (no JS, no API call from the browser).
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
@@ -96,7 +94,7 @@ function contactHtml(artist: Artist, siteContact: string | null | undefined): st
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 
