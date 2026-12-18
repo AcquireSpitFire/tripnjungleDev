@@ -262,11 +262,13 @@ uses the list stays as it is:
 cms/
   src/
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots
+    app/api/public/          the data of the pages for the browser (exhibitions, events)
     app/(payload)/           Payload admin and REST API (generated)
     web/                     templates/ (+ partials/), pages/ (artist, exhibition, photo),
                              render-template, page values, static pages,
                              section-pages (menu), hub (start page HTML), radio, seo (JSON-LD),
-                             image-html, text-html, shop-post (form routes), client-address
+                             image-html, text-html, shop-post (form routes), client-address,
+                             public-api (page format of /api/public/), browser-config
     services/                site-settings, public-exhibitions, events, radio, coming-up, watermark,
                              shop/ (catalog, checkout, hold, stock, webhook, emails, legal,
                              withdrawal, settings, order-note, payment/, mail/)
@@ -307,6 +309,7 @@ cms/
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/domain/shop/` (rules: offers, prices, quote), `src/services/shop/` (holds, e-mails in `mail/`, payment in `payment/`) |
 | change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
+| change what the browser gets about an exhibition or event | `src/web/public-api.ts` (page format), `src/app/api/public/`, then `public/js/data.js` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts`, `src/services/sitemap.ts` |
 | change rate limits | `src/proxy.ts` |
 | change the slideshow or the fullscreen view | `public/js/slideshow.js`, `public/js/viewer.js` |

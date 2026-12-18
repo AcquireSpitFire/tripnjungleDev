@@ -46,7 +46,9 @@ Security comes first. Before every change, go through this list:
   `overrideAccess: true` by the server only.
 - **Pages load data as a visitor**: `findPublicExhibitions` (`src/services/public-exhibitions.ts`;
   never `overrideAccess: true` for page content). What is not public must not reach the HTML – not
-  even an image address.
+  even an image address. The browser gets its data only from `/api/public/` (`src/app/api/public/`):
+  as a visitor, in the page format of `src/web/public-api.ts` (a new field is added there on
+  purpose, never a whole document), and with the login only for `?preview`.
 - **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server
   built itself – with ``html`…` `` (`src/shared/html.ts`), which escapes every inserted value unless
   it is another ``html`…` ``. Never concatenate HTML strings, and never pass text from a visitor or
