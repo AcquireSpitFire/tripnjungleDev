@@ -163,7 +163,7 @@ ends the session on the server, not only in the browser.
 - **Proof** that admins see: on the account – date, version and a copy of the accepted text; on every
   upload – “Rights confirmed on” and “Rights confirmed by” (e-mail and account id, kept even if the account
   is deleted). Neither can be changed afterwards.
-- Text: Site settings → **Contributor terms** (empty = standard text in `src/lib/contributor-terms.ts`).
+- Text: Site settings → **Contributor terms** (empty = standard text in `src/backend/contributor-terms.ts`).
   The standard text names the operator and follows the country of the legal notice, so filling in or
   changing these also asks every account to accept again.
 
@@ -432,7 +432,7 @@ One-time setup, about an hour. Everything else happens in the admin afterwards.
 10. Register the domain in Google Search Console and submit the sitemap `https://your-domain.com/sitemap.xml`.
 
 Every further push to the connected branch triggers a build and deploy automatically. `npm start` first
-runs the database migrations (`src/migrations`) and then starts the server.
+runs the database migrations (`src/backend/migrations`) and then starts the server.
 
 **Updating to a new release:** see [CHANGELOG.md](CHANGELOG.md) – it lists for every release what the
 migrations change and what to set up afterwards. Always download a backup first.

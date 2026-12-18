@@ -1,5 +1,5 @@
 // Access checks – Sections (run by scripts/check-access.ts): menu, sitemap and pages follow
-// Site settings → Sections (src/lib/sections.ts); teaser images are public only while shown
+// Site settings → Sections (src/domain/sections.ts); teaser images are public only while shown
 import type { AnyDoc, Context } from './context'
 
 export async function checkSections(t: Context): Promise<void> {

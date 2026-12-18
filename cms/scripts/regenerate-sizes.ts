@@ -6,7 +6,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { getPayload } from 'payload'
 
-import config from '../src/payload.config'
+import config from '../src/backend/payload.config'
 import { requireConfirmation } from './confirm'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))

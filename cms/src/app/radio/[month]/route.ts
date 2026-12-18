@@ -1,13 +1,14 @@
 // "/radio/<month>" (e.g. /radio/2026-12) – one song of the month on its own page, for sharing,
 // with all other songs below it. 404 for an unknown or unpublished month and while the section
 // "radio" is switched off.
-import { getPayloadClient } from '@/lib/payload-client'
-import { isMonth } from '@/collections/SongPicks'
-import { notFoundPage, ogImageValues } from '@/lib/page'
-import { findPublishedPicks, getRadioSettings, monthLabel, radioPageValues } from '@/lib/radio'
-import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionNotFound, sectionPageValues } from '@/lib/sections'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+import { getPayloadClient } from '@/backend/payload-client'
+import { isMonth } from '@/domain/song-months'
+import { notFoundPage, ogImageValues } from '@/web/page'
+import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/web/radio'
+import { monthLabel } from '@/domain/song-months'
+import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
+import { sectionNotFound, sectionPageValues } from '@/web/section-pages'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

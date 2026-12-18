@@ -1,10 +1,10 @@
 // "/cart": the cart (public/js/cart.js). The page itself contains no personal data – the items
 // live in the visitor's browser – so it is cached like the other pages.
-import { escapeHtml } from '@/lib/render-template'
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
-import { shippingCountries, toShopSettings } from '@/lib/shop/settings'
-import { htmlParagraphs } from '@/lib/site-settings'
+import { escapeHtml } from '@/shared/html'
+import { renderStaticPage } from '@/web/static-page'
+import { SITE_NAME } from '@/shared/site-identity'
+import { shippingCountries, toShopSettings } from '@/services/shop/settings'
+import { htmlParagraphs } from '@/web/site-settings'
 
 export const dynamic = 'force-dynamic'
 

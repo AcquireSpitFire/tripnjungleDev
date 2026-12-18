@@ -1,24 +1,25 @@
 // /exhibition/<exhibition id>/photo/<media id>: page of a single photo – the target of the QR
-// codes (via /p/<media id>). Serves src/templates/photo.html with title, description, preview
+// codes (via /p/<media id>). Serves src/web/templates/photo.html with title, description, preview
 // image and JSON-LD (the photo as ImageObject, its prints as Product while the shop is open);
 // public/js/photo.js renders the photo.
 // Visibility as for the exhibition: public and "locked with link" show the photo,
 // locked exhibitions show "not available yet" (the photo is not even sent).
 import { type Payload } from 'payload'
 
-import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionValues } from '@/lib/sections'
-import { jsonLdScript, mediaOgImage, missingPhotoPage, ogImageValues } from '@/lib/page'
-import { absolute, asMedia, imageUrl, isImage } from '@/lib/media-url'
-import { findPublicExhibitions } from '@/lib/public-exhibitions'
-import { artistsJsonLd } from '@/lib/seo'
-import { offersOf } from '@/lib/shop/catalog'
-import { getShopSettings } from '@/lib/shop/settings'
-import { copiesLeft, countTaken } from '@/lib/shop/stock'
-import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/lib/site-identity'
-import { isSlug } from '@/lib/slug'
-import { getSiteSettings, mailtoHref } from '@/lib/site-settings'
+import { getPayloadClient } from '@/backend/payload-client'
+import { escapeHtml } from '@/shared/html'
+import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
+import { sectionValues } from '@/web/section-pages'
+import { jsonLdScript, mediaOgImage, missingPhotoPage, ogImageValues } from '@/web/page'
+import { absolute, asMedia, imageUrl, isImage } from '@/domain/media-url'
+import { findPublicExhibitions } from '@/services/public-exhibitions'
+import { artistsJsonLd } from '@/web/seo'
+import { offersOf } from '@/services/shop/catalog'
+import { getShopSettings } from '@/services/shop/settings'
+import { copiesLeft, countTaken } from '@/services/shop/stock'
+import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/shared/site-identity'
+import { isSlug } from '@/shared/slug'
+import { getSiteSettings, mailtoHref } from '@/web/site-settings'
 import type { Exhibition } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'

@@ -1,4 +1,4 @@
-// Checks the permission matrix (src/access/roles.ts) and the rules of the shop, the watermark and
+// Checks the permission matrix (src/backend/access/roles.ts) and the rules of the shop, the watermark and
 // the legal texts against a TEMPORARY database and media folder – the real tripnjungle.db is never
 // touched:
 //   cd cms && npm run test:access

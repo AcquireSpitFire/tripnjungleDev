@@ -13,7 +13,7 @@ export async function checkLegal(t: Context): Promise<void> {
   const text = (load: Promise<Response>) => load.then((response) => response.text())
 
   // The shop only opens with e-mail sending
-  const { getShopSettings, shopStatus } = await import('../../src/lib/shop/settings')
+  const { getShopSettings, shopStatus } = await import('../../src/services/shop/settings')
   const smtp = process.env.SMTP_HOST
 
   delete process.env.SMTP_HOST
@@ -73,7 +73,7 @@ export async function checkLegal(t: Context): Promise<void> {
   )
 
   // Customs notice outside the EU
-  const { quoteCart } = await import('../../src/lib/shop/checkout')
+  const { quoteCart } = await import('../../src/services/shop/checkout')
   const cart = [{ exhibition: 'shop-one', photo: photoId, print: printId, quantity: 1 }]
   const swiss = await quoteCart(payload, settings, cart, 'CH')
   const austrian = await quoteCart(payload, settings, cart, 'AT')
@@ -98,7 +98,7 @@ export async function checkLegal(t: Context): Promise<void> {
     mails.push(message)
   }) as typeof payload.sendEmail
 
-  const { sendOrderConfirmation } = await import('../../src/lib/shop/emails')
+  const { sendOrderConfirmation } = await import('../../src/services/shop/emails')
 
   await sendOrderConfirmation(payload, { ...paidOrder, customerEmail: 'buyer@test.local' })
 
@@ -113,7 +113,7 @@ export async function checkLegal(t: Context): Promise<void> {
 
   // Withdrawal function: linked on the start page and the shop pages (footer-shop partial), and the
   // form also works without JavaScript
-  const { renderTemplate } = await import('../../src/lib/render-template')
+  const { renderTemplate } = await import('../../src/web/render-template')
   const linksWithdrawal = (template: string) =>
     renderTemplate(template, { title: 'x' }).includes('>Withdraw from contract here</a>')
 
@@ -287,10 +287,10 @@ export async function checkLegal(t: Context): Promise<void> {
   )
 
   // Texts
-  const { currentContributorTerms } = await import('../../src/lib/contributor-terms')
+  const { currentContributorTerms } = await import('../../src/backend/contributor-terms')
   const { createLocalReq } = await import('payload')
   const terms = await currentContributorTerms(await createLocalReq({}, payload))
-  const { termsText } = await import('../../src/lib/shop/legal')
+  const { termsText } = await import('../../src/services/shop/legal')
 
   check(
     'contributor terms: responsibility for the account only if at fault, rights to adapt, DSA reasons',

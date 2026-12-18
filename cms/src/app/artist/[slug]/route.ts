@@ -3,16 +3,17 @@
 //   "Mini page on Tripnjungle"        → portrait, short text, links, contact and
 //                                        the public exhibitions of the artist
 // Rendered completely on the server (no JS, no API call from the browser).
-import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionValues } from '@/lib/sections'
-import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
-import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
-import { absolute, asMedia, imageUrl } from '@/lib/media-url'
-import { findPublicExhibitions } from '@/lib/public-exhibitions'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
-import { getSiteSettings, htmlMailLink, htmlParagraphs, mailtoHref } from '@/lib/site-settings'
-import { isSlug } from '@/lib/slug'
+import { getPayloadClient } from '@/backend/payload-client'
+import { escapeHtml } from '@/shared/html'
+import { htmlResponse, renderTemplate, summarize } from '@/web/render-template'
+import { sectionValues } from '@/web/section-pages'
+import { sizesOf, srcsetCandidates, srcsetValue } from '@/domain/media-sizes'
+import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/web/page'
+import { absolute, asMedia, imageUrl } from '@/domain/media-url'
+import { findPublicExhibitions } from '@/services/public-exhibitions'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
+import { getSiteSettings, htmlMailLink, htmlParagraphs, mailtoHref } from '@/web/site-settings'
+import { isSlug } from '@/shared/slug'
 import type { Artist, Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'

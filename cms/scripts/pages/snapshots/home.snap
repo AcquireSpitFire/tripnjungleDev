@@ -38,7 +38,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<h1>Tripnjungle</h1>
 		</div>
 		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
-		     menu button and opens it. The links come from src/lib/sections.ts + Site settings → Sections. -->
+		     menu button and opens it. The links come from src/domain/sections.ts + Site settings → Sections. -->
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>
 				<li><a href="/">Home</a></li>
@@ -52,14 +52,14 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 
 	<main>
 		<p>Welcome to Tripnjungle.</p>
-		<!-- The top, from the server (src/lib/hub.ts → topOfPageHtml): the poster of the next
+		<!-- The top, from the server (src/web/hub.ts → topOfPageHtml): the poster of the next
 		     exhibition or event with a date and the song of the month below it – or, without such a
 		     date, the song of the month first. The player is a placeholder (radio.js). -->
 		<div id="front_poster" class="poster"><a href="https://example.com/tickets" rel="noopener"><img src="http://localhost:3000/api/media/file/test-10-40x30.webp" width="40" height="30" alt="Poster: Party" decoding="async" fetchpriority="high"></a></div><section class="radio_feature" aria-labelledby="radio_feature_title"><p class="song_label">Song of the month · January 2020</p><div class="radio_feature_body"><a class="radio_feature_image" href="/radio" tabindex="-1"><img src="http://localhost:3000/api/media/file/test-11-40x30.webp" width="40" height="30" alt="Cover of the song" decoding="async" loading="lazy"></a><div class="radio_feature_text"><h2 class="song_title" id="radio_feature_title">Current song</h2><p class="song_artist">Artist</p><div class="music_player" data-provider="spotify" data-embed="https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC" data-height="152" data-title="Current song – Artist"><a class="music_open" href="https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC" rel="noopener">Open on Spotify ›</a></div><p class="radio_feature_more"><a href="/radio">To the radio ›</a></p></div></div></section>
-		<!-- "Coming up": the other upcoming exhibitions and events by date (src/lib/hub.ts).
+		<!-- "Coming up": the other upcoming exhibitions and events by date (src/web/hub.ts).
 		     Empty if nothing else is planned. -->
 		<section class="coming_up" aria-labelledby="coming_up_title"><h2 class="section_title" id="coming_up_title">Coming up</h2><div class="upcoming"><a href="/exhibition/future-show"><img src="http://localhost:3000/api/media/file/test-3-40x30.webp" width="40" height="30" alt="Poster: Future show" decoding="async" loading="lazy"><p class="upcoming_caption">Future show · 1 March 2099</p></a><div class="poster_locked"><img src="http://localhost:3000/api/media/file/test-4-40x30.webp" width="40" height="30" alt="Poster: Locked show" decoding="async" loading="lazy"><p class="upcoming_caption">Locked show · 1 April 2099</p></div><div class="poster_locked"><span class="upcoming_placeholder">Link show</span><p class="upcoming_caption">Link show · Coming soon</p></div></div><p class="coming_up_all"><a href="/events">All events ›</a></p></section>
-		<!-- One tile per shown section (Site settings → Sections, src/lib/hub.ts) -->
+		<!-- One tile per shown section (Site settings → Sections, src/web/hub.ts) -->
 		<section class="sections" aria-labelledby="sections_title"><h2 class="section_title" id="sections_title">Explore</h2><div class="tile_grid"><a class="tile" href="/exhibitions"><span class="tile_placeholder" aria-hidden="true"></span><h3 class="tile_title">Exhibitions</h3></a><a class="tile" href="/events"><img src="http://localhost:3000/api/media/file/test-12-40x30.webp" width="40" height="30" alt="" decoding="async" loading="lazy"><h3 class="tile_title">Events</h3><p class="tile_text">Parties and more</p></a><a class="tile" href="/radio"><span class="tile_placeholder" aria-hidden="true"></span><h3 class="tile_title">Radio</h3><p class="tile_text">Songs of the month</p></a></div></section>
 	</main>
 

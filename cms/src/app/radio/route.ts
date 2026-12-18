@@ -1,9 +1,9 @@
 // "/radio" – the song of the month (the newest published pick) with its text and reference songs,
-// the playlists and all earlier songs (src/lib/radio.ts → src/templates/radio.html).
-// Section "radio" (src/lib/sections.ts): 404 while it is switched off.
-import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/lib/radio'
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+// the playlists and all earlier songs (src/web/radio.ts → src/web/templates/radio.html).
+// Section "radio" (src/domain/sections.ts): 404 while it is switched off.
+import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/web/radio'
+import { renderStaticPage } from '@/web/static-page'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

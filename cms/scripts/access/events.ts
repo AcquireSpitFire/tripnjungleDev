@@ -175,7 +175,7 @@ export async function checkEvents(t: Context): Promise<void> {
     },
     ...as(eventManager),
   })
-  const { findUpcomingEvents } = await import('../../src/lib/events')
+  const { findUpcomingEvents } = await import('../../src/services/events')
   const upcoming = (await findUpcomingEvents(payload)).map((event) => event.slug)
 
   check(

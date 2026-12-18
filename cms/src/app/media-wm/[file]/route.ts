@@ -1,4 +1,4 @@
-// GET /media-wm/<id>-<key>-<size>.webp: watermarked copy of a photo for sale (src/lib/watermark.ts).
+// GET /media-wm/<id>-<key>-<size>.webp: watermarked copy of a photo for sale (src/services/watermark.ts).
 // Only for public media (locked: false) that are for sale and only with the current key; made on
 // the first request. The name changes with every new watermark, so the browser may keep it long.
 // Like the media files: only browser caching (whether it may be delivered depends on "locked").
@@ -9,8 +9,8 @@ import {
   parseWatermarkFileName,
   watermarkSettings,
   watermarkSourceId,
-} from '@/lib/watermark'
-import { getPayloadClient } from '@/lib/payload-client'
+} from '@/services/watermark'
+import { getPayloadClient } from '@/backend/payload-client'
 import type { Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
@@ -35,7 +35,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     return notFound()
   }
 
-  // Which watermark: the same rule as the key in src/lib/media-lock.ts (watermarkSourceId)
+  // Which watermark: the same rule as the key in src/backend/media-lock.ts (watermarkSourceId)
   const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
   const { docs: exhibitions } = await payload.find({
     collection: 'exhibitions',

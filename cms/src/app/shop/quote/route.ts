@@ -1,13 +1,13 @@
 // POST /shop/quote { items: [{ exhibition, photo, print, quantity }], country }
 // Current details, copies left, shipping and totals for the cart page (public/js/cart.js).
 // Reserves nothing; the checkout calculates everything again.
-import { getPayloadClient } from '@/lib/payload-client'
-import { errorJson, json } from '@/lib/http'
-import { parseCartItems } from '@/lib/shop/catalog'
-import { quoteCart } from '@/lib/shop/checkout'
-import { isCountryCode } from '@/lib/shop/countries'
-import { shopPost } from '@/lib/shop/route'
-import { getShopSettings } from '@/lib/shop/settings'
+import { getPayloadClient } from '@/backend/payload-client'
+import { errorJson, json } from '@/shared/http'
+import { parseCartItems } from '@/services/shop/catalog'
+import { quoteCart } from '@/services/shop/checkout'
+import { isCountryCode } from '@/domain/shop/countries'
+import { shopPost } from '@/web/shop-post'
+import { getShopSettings } from '@/services/shop/settings'
 
 export const dynamic = 'force-dynamic'
 

@@ -1,14 +1,15 @@
 // /sitemap.xml: home page, lists, legal pages, all public exhibitions with their photo pages (with
 // the photo as image entry – videos are no images), the artist pages that have content and the
 // songs of the month while the radio is shown.
-import { getPayloadClient } from '@/lib/payload-client'
-import { escapeHtml } from '@/lib/render-template'
-import { absolute, asMedia, imageUrl } from '@/lib/media-url'
-import { findAllPublicExhibitions } from '@/lib/public-exhibitions'
-import { findPublishedPicks, pickPath } from '@/lib/radio'
-import { isSectionShown, visibleSections } from '@/lib/sections'
-import { serverUrl } from '@/lib/site-identity'
-import { toId } from '@/lib/visibility'
+import { getPayloadClient } from '@/backend/payload-client'
+import { escapeHtml } from '@/shared/html'
+import { absolute, asMedia, imageUrl } from '@/domain/media-url'
+import { findAllPublicExhibitions } from '@/services/public-exhibitions'
+import { findPublishedPicks } from '@/web/radio'
+import { pickPath } from '@/domain/song-months'
+import { isSectionShown, visibleSections } from '@/domain/sections'
+import { serverUrl } from '@/shared/site-identity'
+import { toId } from '@/domain/visibility'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +24,7 @@ export async function GET() {
 
   const entries: Entry[] = [
     { loc: base + '/', priority: '1.0' },
-    // The shown sections only (src/lib/sections.ts, Site settings → Sections)
+    // The shown sections only (src/domain/sections.ts, Site settings → Sections)
     ...visibleSections(site).flatMap((section) => [
       { loc: base + section.path, priority: section.priority },
       ...(section.morePages || []).map((path) => ({ loc: base + path, priority: '0.5' })),

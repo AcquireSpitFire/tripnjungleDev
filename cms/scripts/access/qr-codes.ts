@@ -7,7 +7,7 @@ export async function checkQrCodes(t: Context): Promise<void> {
 
   console.log('QR codes')
 
-  const { exhibitionQrEndpoint } = await import('../../src/endpoints/exhibition-qr')
+  const { exhibitionQrEndpoint } = await import('../../src/backend/endpoints/exhibition-qr')
   const { PDFDocument } = await import('pdf-lib')
 
   const qr = async (user: AnyDoc, exhibitionId: number | string, query: string) => {
@@ -98,7 +98,7 @@ export async function checkQrCodes(t: Context): Promise<void> {
     (await qr(manager, locked.id, 'format=svg')).status === 400,
   )
 
-  const { photoShortUrl, isTemporaryAddress } = await import('../../src/lib/short-link')
+  const { photoShortUrl, isTemporaryAddress } = await import('../../src/domain/short-link')
 
   check(
     'the QR link is the short link /p/<id>',

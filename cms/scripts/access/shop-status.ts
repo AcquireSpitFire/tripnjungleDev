@@ -8,7 +8,7 @@ export async function checkShopStatus(t: Context): Promise<void> {
   // ---------- Shop: status in the Site settings, prints in the preview ----------
   console.log('Shop – status and preview')
 
-  const { Site: SiteGlobal } = await import('../../src/globals/Site')
+  const { Site: SiteGlobal } = await import('../../src/backend/globals/Site')
   const statusEndpoint = (SiteGlobal.endpoints as AnyDoc[]).find(
     (endpoint) => endpoint.path === '/shop-status',
   )

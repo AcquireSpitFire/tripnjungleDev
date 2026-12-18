@@ -45,7 +45,7 @@ async function fails(name: string, action: () => Promise<unknown>) {
 
 export async function createContext() {
   const { getPayload } = await import('payload')
-  const { default: config } = await import('../../src/payload.config')
+  const { default: config } = await import('../../src/backend/payload.config')
   const sharp = (await import('sharp')).default
   const payload = await getPayload({ config })
 

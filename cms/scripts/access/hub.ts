@@ -152,7 +152,7 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // Announcements with a lower priority: the rule with fixed dates
-  const { chooseAnnouncements } = await import('../../src/lib/hub')
+  const { chooseAnnouncements } = await import('../../src/web/hub')
   const announce = (today: string, busy: { from: string; to: string }[], withPlaylist = true) => {
     const result = chooseAnnouncements({
       today,
@@ -193,7 +193,7 @@ export async function checkHub(t: Context): Promise<void> {
   )
 
   // And on the real start page: a playlist release three days from today
-  const { todayInVienna } = await import('../../src/lib/events')
+  const { todayInVienna } = await import('../../src/shared/dates')
   const inDays = (days: number) => {
     const date = new Date(`${todayInVienna()}T12:00:00Z`)
 

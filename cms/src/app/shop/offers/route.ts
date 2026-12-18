@@ -7,14 +7,14 @@
 // of every exhibition the account may see, also while the shop is closed ("preview": true), so
 // prices can be checked before the shop opens. The page shows them with "Add to cart" disabled
 // while the shop is closed.
-import { getPayloadClient } from '@/lib/payload-client'
-import { getRole } from '@/access/roles'
-import { errorJson, json } from '@/lib/http'
-import { serverUrl } from '@/lib/site-identity'
-import { findOffers, offersOf, type Offer } from '@/lib/shop/catalog'
-import { getShopSettings } from '@/lib/shop/settings'
-import { copiesLeft, countTaken } from '@/lib/shop/stock'
-import { isSlug } from '@/lib/slug'
+import { getPayloadClient } from '@/backend/payload-client'
+import { getRole } from '@/backend/access/roles'
+import { errorJson, json } from '@/shared/http'
+import { serverUrl } from '@/shared/site-identity'
+import { findOffers, offersOf, type Offer } from '@/services/shop/catalog'
+import { getShopSettings } from '@/services/shop/settings'
+import { copiesLeft, countTaken } from '@/services/shop/stock'
+import { isSlug } from '@/shared/slug'
 
 export const dynamic = 'force-dynamic'
 

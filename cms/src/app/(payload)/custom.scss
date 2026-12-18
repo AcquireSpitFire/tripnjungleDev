@@ -83,7 +83,7 @@ html {
     line-height: 1.5;
   }
 
-  // The account name next to "Log out" (src/components/LogoutAction.tsx) does not fit next to the
+  // The account name next to "Log out" (src/backend/admin/LogoutAction.tsx) does not fit next to the
   // breadcrumbs; the account page shows it
   .logout-action__account {
     display: none;

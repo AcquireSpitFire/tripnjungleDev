@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { isOffered, offerKey, parseCartItems } from '../../src/lib/shop/catalog'
-import { formatOrderNumber } from '../../src/lib/shop/checkout'
-import { countryName, isCountryCode, isEuCountry } from '../../src/lib/shop/countries'
+import { isOffered, offerKey, parseCartItems } from '../../src/services/shop/catalog'
+import { formatOrderNumber } from '../../src/services/shop/checkout'
+import { countryName, isCountryCode, isEuCountry } from '../../src/domain/shop/countries'
 import {
   containedVat,
   roundMoney,
@@ -13,7 +13,7 @@ import {
   toCents,
   zoneFor,
   type ShopSettings,
-} from '../../src/lib/shop/settings'
+} from '../../src/services/shop/settings'
 
 const settings = {
   vatMode: 'included',

@@ -6,7 +6,7 @@
 //           loadExhibition, loadExhibitions, getExhibition, EVENT_KINDS, loadUpcomingEvents
 //
 // Classic script (no modules): every page loads the same base scripts in this order
-// (src/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
+// (src/web/templates/partials/scripts.html): data.js, elements.js, consent.js, nav.js, cart-store.js,
 // shop.js – each one may use what the earlier ones provide.
 //
 // The data comes from the Payload API (/api/exhibitions), served by the same app. Here it is
@@ -239,7 +239,7 @@ function mapExhibition(doc) {
     .filter((item) => item.media);
   const gallery = items.map((item) => item.media);
   // The cover: the item ticked "Cover", otherwise the first one – the same rule as
-  // src/lib/cover.ts. It is one of the gallery items, never shown a second time.
+  // src/domain/cover.ts. It is one of the gallery items, never shown a second time.
   const cover = (items.find((item) => item.cover) || items[0])?.media || null;
 
   return {
@@ -347,7 +347,7 @@ async function getExhibition(id) {
 
 // ---------- Events (parties, openings, premieres, releases, drops) ----------
 
-// Same names as in the admin (src/collections/Events.ts)
+// Same names as in the admin (src/backend/collections/Events.ts)
 const EVENT_KINDS = {
   party: "Party",
   opening: "Exhibition opening",

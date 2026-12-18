@@ -2,7 +2,7 @@
 //   <body data-page="events">  → /events: everything still to come, sorted ascending, with all
 //                                 details: exhibitions (date from today on, "Coming soon" at the
 //                                 end) and the published events (parties, openings, premieres,
-//                                 releases, drops – src/collections/Events.ts)
+//                                 releases, drops – src/backend/collections/Events.ts)
 //   <body data-page="archive"> → /exhibitions?view=archive: past exhibitions, newest first
 // On any other page (the cards view of /exhibitions loads this script too) it does nothing.
 //

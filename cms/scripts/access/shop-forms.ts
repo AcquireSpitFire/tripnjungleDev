@@ -14,7 +14,7 @@ export async function checkShopForms(t: Context): Promise<void> {
     sentMails.push(message)
   }) as typeof payload.sendEmail
 
-  const { legalTextToHtml, defaultWithdrawalText } = await import('../../src/lib/shop/legal')
+  const { legalTextToHtml, defaultWithdrawalText } = await import('../../src/services/shop/legal')
   const siteNow = await payload.findGlobal({ slug: 'site', overrideAccess: true })
 
   check(

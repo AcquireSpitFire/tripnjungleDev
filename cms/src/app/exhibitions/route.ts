@@ -2,8 +2,8 @@
 //   /exhibitions               all public exhibitions as cards
 //   /exhibitions?view=archive  the archive: past exhibitions with posters and details
 // The lists themselves are rendered by public/js/exhibitions.js and public/js/events.js.
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
+import { renderStaticPage } from '@/web/static-page'
+import { SITE_NAME } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

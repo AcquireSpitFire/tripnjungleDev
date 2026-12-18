@@ -1,15 +1,15 @@
-// /events: serves src/templates/events.html with JSON-LD of everything that is coming up – the
-// published events (src/collections/Events.ts) and the upcoming exhibitions, sorted by date.
+// /events: serves src/web/templates/events.html with JSON-LD of everything that is coming up – the
+// published events (src/backend/collections/Events.ts) and the upcoming exhibitions, sorted by date.
 // The list itself is rendered by public/js/events.js.
-// Section "events" (src/lib/sections.ts): 404 while it is switched off.
-import { getPayloadClient } from '@/lib/payload-client'
-import { eventItemJsonLd, findUpcomingEvents } from '@/lib/events'
-import { htmlResponse, renderTemplate } from '@/lib/render-template'
-import { sectionNotFound, sectionPageValues } from '@/lib/sections'
-import { jsonLdScript, ogImageValues } from '@/lib/page'
-import { findPublicExhibitions } from '@/lib/public-exhibitions'
-import { eventJsonLd, hasUpcomingDate } from '@/lib/seo'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+// Section "events" (src/domain/sections.ts): 404 while it is switched off.
+import { getPayloadClient } from '@/backend/payload-client'
+import { eventItemJsonLd, findUpcomingEvents } from '@/services/events'
+import { htmlResponse, renderTemplate } from '@/web/render-template'
+import { sectionNotFound, sectionPageValues } from '@/web/section-pages'
+import { jsonLdScript, ogImageValues } from '@/web/page'
+import { findPublicExhibitions } from '@/services/public-exhibitions'
+import { eventJsonLd, hasUpcomingDate } from '@/web/seo'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

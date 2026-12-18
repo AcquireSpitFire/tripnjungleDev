@@ -1,11 +1,11 @@
-// "/" – home page (the hub) from src/templates/index.html: the top (poster of what comes next and/or
+// "/" – home page (the hub) from src/web/templates/index.html: the top (poster of what comes next and/or
 // the radio: song of the month, in a quiet time also the playlists), "Coming up" and the section
-// tiles, all from the server (src/lib/hub.ts, src/lib/radio.ts)
-import { comingUpHtml, findComingUp, sectionTilesHtml, topOfPageHtml } from '@/lib/hub'
-import { findCurrentPick, getRadioSettings, radioBlockHtml } from '@/lib/radio'
-import { isSectionShown } from '@/lib/sections'
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
+// tiles, all from the server (src/web/hub.ts, src/web/radio.ts)
+import { comingUpHtml, findComingUp, sectionTilesHtml, topOfPageHtml } from '@/web/hub'
+import { findCurrentPick, getRadioSettings, radioBlockHtml } from '@/web/radio'
+import { isSectionShown } from '@/domain/sections'
+import { renderStaticPage } from '@/web/static-page'
+import { SITE_NAME } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 
