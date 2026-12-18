@@ -175,15 +175,20 @@ decides the image for the key and for the file – one rule in one place.
 ## Browser scripts
 
 ES modules without a build step, loaded with `<script type="module">`: each file imports what it
-uses from the others (`import … from "./data.js"`) and exports what the others use. Every page loads
-the base modules (`src/web/templates/partials/scripts.html`: `data.js`, `elements.js`, `consent.js`,
-`nav.js`, `cart-store.js`, `shop.js`), then the page script (`exhibition.js`, `photo.js`,
-`events.js`, `exhibitions.js`, `radio.js`, `cart.js`, `intro.js`, `withdrawal-form.js`), which
-imports `slideshow.js` / `viewer.js` where needed (the start page needs only `intro.js`: it is built
-on the server, `src/web/hub.ts`). The pages link them as `/js/v-<deploy>/…`, so the relative
-imports always load the files of the same deploy.
-`/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one only runs
-for its `<body data-page>`.
+uses from the others (`import … from "./data.js"`) and exports what the others use. Only the entry
+modules have effects when they load; the others just provide functions:
+
+- `site.js` on every page (`src/web/templates/partials/scripts.html`): menu (`nav.js`) and the
+  number of prints in the cart (`cart-store.js`).
+- one entry per page, in its template: `exhibition.js`, `photo.js`, `events.js`, `exhibitions.js`,
+  `radio.js`, `cart.js`, `intro.js`, `privacy.js`, `withdrawal-form.js` (the start page needs only
+  `intro.js` and `radio.js`: it is built on the server, `src/web/hub.ts`).
+- shared modules: `data.js` (API, page format, dates), `elements.js` (images, posters),
+  `consent.js`, `cart-store.js`, `shop.js` (prints, cart buttons), `slideshow.js`, `viewer.js`.
+
+The pages link them as `/js/v-<deploy>/…`, so the relative imports always load the files of the same
+deploy. `/exhibitions` loads both `exhibitions.js` (cards) and `events.js` (archive view); each one
+only runs for its `<body data-page>`.
 
 ## Layers
 

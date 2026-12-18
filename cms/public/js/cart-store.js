@@ -141,18 +141,20 @@ export async function shopRequest(path, body, options = {}) {
   return data;
 }
 
-// ---------- Start ----------
+// ---------- Start (site.js, every page) ----------
 
-// After a successful payment the cart is emptied (/order/thanks)
-if (document.body.hasAttribute("data-order-thanks")) {
-  writeCart([]);
-}
-
-updateCartLink();
-
-// Cart changed in another tab
-window.addEventListener("storage", (event) => {
-  if (event.key === STORAGE_KEYS.cart) {
-    updateCartLink();
+export function startCartLink() {
+  // After a successful payment the cart is emptied (/order/thanks)
+  if (document.body.hasAttribute("data-order-thanks")) {
+    writeCart([]);
   }
-});
+
+  updateCartLink();
+
+  // Cart changed in another tab
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEYS.cart) {
+      updateCartLink();
+    }
+  });
+}

@@ -1,7 +1,7 @@
 // Consent for players of other services. Videos are hosted on YouTube, the music of the radio on
 // Spotify, SoundCloud or YouTube. Before the first contact with such a service (player script,
 // iframe) the visitor has to agree – per service (§ 25 TDDDG / § 165 TKG, GDPR). The decision is
-// remembered in localStorage; /privacy offers a button per service to reset it.
+// remembered in localStorage; /privacy offers a button per service to reset it (privacy.js).
 
 import { STORAGE_KEYS } from "./data.js";
 import { setImageSources } from "./elements.js";
@@ -22,7 +22,7 @@ export function hasConsent(provider) {
   }
 }
 
-function setConsent(provider, value) {
+export function setConsent(provider, value) {
   const entry = CONSENT_PROVIDERS[provider];
 
   if (!entry) {
@@ -109,22 +109,3 @@ export function hasYouTubeConsent() {
 export function createYouTubeNotice(options = {}) {
   return createConsentNotice("youtube", { ...options, what: "video", buttonText: "▶ Play video" });
 }
-
-// /privacy: "Forget my … consent" (data-reset-consent="spotify"; data-reset-youtube-consent is
-// the older form of the YouTube button)
-document.addEventListener("click", (event) => {
-  const button = event.target.closest?.("[data-reset-consent], [data-reset-youtube-consent]");
-
-  if (!button) {
-    return;
-  }
-
-  const provider = button.dataset.resetConsent || "youtube";
-
-  setConsent(provider, false);
-  button.textContent =
-    "Done – the notice will be shown again before " +
-    (CONSENT_PROVIDERS[provider]?.name || "") +
-    " players.";
-  button.disabled = true;
-});

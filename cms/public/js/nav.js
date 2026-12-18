@@ -131,4 +131,7 @@ async function addAccountItems(list) {
   list.append(adminEntry, logoutEntry);
 }
 
-addAccountItems(setupMenu());
+// Start (site.js, every page)
+export function setupNavigation() {
+  addAccountItems(setupMenu());
+}
