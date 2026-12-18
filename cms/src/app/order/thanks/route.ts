@@ -3,7 +3,7 @@
 // order number (nothing else of the order) and empties the cart in the browser
 // (public/js/cart-store.js). Never cached: the number belongs to this one buyer.
 import { getPayloadClient } from '@/backend/payload-client'
-import { escapeHtml } from '@/shared/html'
+import { html } from '@/shared/html'
 import { SITE_NAME } from '@/shared/site-identity'
 import { renderStaticPage } from '@/web/static-page'
 
@@ -38,9 +38,9 @@ export async function GET(request: Request) {
     robots: 'noindex, nofollow',
     cache: 'private, no-store',
     values: () => ({
-      orderNumberHtml: orderNumber
-        ? `<p><strong>Your order number: ${escapeHtml(orderNumber)}</strong> – please give it in every message about this order.</p>`
-        : '',
+      orderNumberHtml:
+        orderNumber &&
+        html`<p><strong>Your order number: ${orderNumber}</strong> – please give it in every message about this order.</p>`,
     }),
   })
 }

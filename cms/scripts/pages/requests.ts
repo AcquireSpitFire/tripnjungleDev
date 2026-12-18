@@ -53,6 +53,26 @@ function post(
   }
 }
 
+// A form sent without JavaScript: POST with form fields from our own origin
+function form(
+  name: string,
+  path: string,
+  fields: Record<string, string>,
+  load: () => Promise<{ POST: Function }>,
+): PageRequest {
+  return {
+    name,
+    run: async () =>
+      (await load()).POST(
+        new Request(BASE + path, {
+          method: 'POST',
+          headers: { origin: BASE },
+          body: new URLSearchParams(fields),
+        }),
+      ),
+  }
+}
+
 // What public/js/data.js gets from the REST API, read the same way: as an anonymous visitor
 function visitorApi(name: string, find: (t: Context) => Promise<unknown>): PageRequest {
   return {
@@ -161,6 +181,12 @@ export const PAGE_REQUESTS: PageRequest[] = [
       country: 'AT',
     }),
     () => import('../../src/app/shop/quote/route'),
+  ),
+  form(
+    'withdrawal-unknown-order',
+    '/withdrawal',
+    { name: 'Buyer <b>', orderNumber: 'TJ-2026-99999', email: 'buyer@test.local' },
+    () => import('../../src/app/withdrawal/route'),
   ),
   visitorApi('api-exhibitions', (t) =>
     t.payload.find({

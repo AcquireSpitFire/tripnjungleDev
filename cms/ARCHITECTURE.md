@@ -30,10 +30,12 @@ flowchart LR
 
 - **Every request** first passes `src/proxy.ts` (only POSTs to login, password and shop endpoints are
   counted; everything else passes straight through).
-- **Pages**: a route handler loads what visitors may see (`findPublicExhibitions` – always as an
-  anonymous visitor), renders the template with `renderTemplate` (`{{ }}` escaped, `{{{ }}}` raw HTML
-  built by the server, `{{> head}}` / `{{> nav}}` / `{{> footer}}` / `{{> scripts}}` partials) and
-  answers with a strict Content Security Policy (`htmlResponse`).
+- **Pages**: a route handler loads what visitors may see (`src/services/`, always as an anonymous
+  visitor), gets the HTML blocks and JSON-LD from `src/web/` (larger pages from `src/web/pages/`,
+  built with ``html`…` `` that escapes every value), renders the template with `renderTemplate`
+  (`{{ }}` escaped, `{{{ }}}` raw HTML built by the server, `{{> head}}` / `{{> nav}}` /
+  `{{> footer}}` / `{{> scripts}}` partials) and answers with a strict Content Security Policy
+  (`htmlResponse`). Routes of a section use `sectionRoute` (404 while it is switched off).
 - **Data in the browser**: `public/js/data.js` calls `/api/exhibitions` **without cookies**, so the site
   looks the same for a logged-in admin and a visitor. Only the preview (`?preview`) sends the login.
 - **Admin**: Payload's own React admin; its look on phones and desktops in
@@ -226,7 +228,8 @@ cms/
   src/
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots
     app/(payload)/           Payload admin and REST API (generated)
-    web/                     templates/ (+ partials/), render-template, page values, static pages,
+    web/                     templates/ (+ partials/), pages/ (artist, exhibition, photo),
+                             render-template, page values, static pages,
                              section-pages (menu), hub (start page HTML), radio, seo (JSON-LD),
                              image-html, text-html, shop-post (form routes), client-address
     services/                site-settings, public-exhibitions, events, radio, coming-up, watermark,

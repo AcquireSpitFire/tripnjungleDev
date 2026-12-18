@@ -4,6 +4,7 @@
   "printWidth": 100,
   "semi": false,
   "endOfLine": "auto",
+  "embeddedLanguageFormatting": "off",
   "overrides": [
     {
       "files": "public/js/*.js",

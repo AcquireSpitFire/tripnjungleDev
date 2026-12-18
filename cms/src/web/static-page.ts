@@ -3,7 +3,7 @@
 import { type Payload } from 'payload'
 
 import { getPayloadClient } from '../backend/payload-client'
-import { htmlResponse, renderTemplate } from './render-template'
+import { htmlResponse, renderTemplate, type TemplateValues } from './render-template'
 import { jsonLdScript, ogImageValues } from './page'
 import { navItemsHtml, sectionNotFound } from './section-pages'
 import { isSectionShown, type SectionKey } from '../domain/sections'
@@ -23,10 +23,7 @@ type StaticPage = {
   twitterCard?: 'summary'
   jsonLd?: (base: string, description: string) => unknown
   // Additional placeholders, computed from the Site settings
-  values?: (
-    settings: SiteSettings,
-    payload: Payload,
-  ) => Record<string, string> | Promise<Record<string, string>>
+  values?: (settings: SiteSettings, payload: Payload) => TemplateValues | Promise<TemplateValues>
   // The page belongs to this section (src/domain/sections.ts): 404 while it is switched off
   section?: SectionKey
 }

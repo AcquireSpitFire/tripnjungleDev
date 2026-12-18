@@ -2,6 +2,7 @@
 // the radio: song of the month, in a quiet time also the playlists), "Coming up" and the section
 // tiles, all from the server (src/web/hub.ts, src/web/radio.ts)
 import { findComingUp } from '@/services/coming-up'
+import { findSectionTiles } from '@/services/sections'
 import { comingUpHtml, sectionTilesHtml, topOfPageHtml } from '@/web/hub'
 import { findCurrentPick, getRadioSettings } from '@/services/radio'
 import { radioBlockHtml } from '@/web/radio'
@@ -18,9 +19,9 @@ export async function GET() {
     title: `${SITE_NAME} – Photo & video exhibitions`,
     values: async (settings, payload) => {
       const radioShown = isSectionShown(settings, 'radio')
-      const [items, sectionTiles, pick, radioSettings] = await Promise.all([
+      const [items, tiles, pick, radioSettings] = await Promise.all([
         findComingUp(payload, settings),
-        sectionTilesHtml(payload, settings),
+        findSectionTiles(payload, settings),
         radioShown ? findCurrentPick(payload) : Promise.resolve(null),
         radioShown ? getRadioSettings(payload) : Promise.resolve(null),
       ])
@@ -32,7 +33,7 @@ export async function GET() {
       return {
         frontPoster: top.html,
         comingUp: comingUpHtml(items, top.item, isSectionShown(settings, 'events')),
-        sectionTiles,
+        sectionTiles: sectionTilesHtml(tiles.sections, tiles.images),
       }
     },
     // Description: Site settings → Site description, otherwise the default text

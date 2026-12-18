@@ -38,8 +38,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<p class="site_name"><a href="/">Tripnjungle</a></p>
 			<h1 class="page_title">Cart</h1>
 		</div>
-		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
-		     menu button and opens it. The links come from src/domain/sections.ts + Site settings → Sections. -->
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>
 				<li><a href="/">Home</a></li>
@@ -51,8 +49,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 		</nav>
 	</header>
 
-	<!-- Rendered by public/js/cart.js: the items come from the browser (localStorage),
-	     names, prices, copies left and shipping always from the server (/shop/quote) -->
 	<main class="text_page cart_page">
 		<p id="cart_status" class="cart_status" role="status" aria-live="polite">Loading your cart …</p>
 
@@ -77,14 +73,12 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 			<p id="cart_vat" class="cart_muted">No VAT charged: small business exemption (§ 19 UStG)</p>
 			<p id="cart_customs" class="cart_muted" hidden></p>
 
-			<!-- Information required before ordering (§ 312j BGB, § 4 FAGG) -->
 			<div class="cart_info">
 				<p><strong>Delivery time:</strong> <span id="cart_delivery">depends on the country of delivery, shown after choosing it</span>.</p>
 				<p><strong>Payment:</strong> securely through Stripe – card, Apple Pay, Google Pay and the other methods shown on the payment page.</p>
 				<p><strong>Seller:</strong> Pages Operator, details in the <a href="/imprint">legal notice</a>.</p>
 				<p><strong>Refunds:</strong> apart from the statutory right of withdrawal (14 days after delivery, see the <a href="/withdrawal">instructions on withdrawal</a>) prints are not refunded or exchanged. The cost of returning goods is paid by the buyer. The <a href="/terms">terms and conditions</a> apply.</p>
 				<p>The watermark shown on the website is not printed.</p>
-				<!-- Product safety (GPSR): manufacturer and safety information -->
 				<p><strong>Manufacturer:</strong> Pages Operator, Street 1, 1010 Vienna, Austria, operator@pages.local</p>
 				
 				
@@ -92,7 +86,6 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 
 			<p id="cart_message" class="cart_message" role="alert" hidden></p>
 
-			<!-- Required before paying; checked again on the server (POST /shop/checkout) -->
 			<label class="cart_accept">
 				<input type="checkbox" id="cart_accept">
 				<span>I accept the <a href="/terms">terms and conditions</a>. Apart from the statutory right of withdrawal (<a href="/withdrawal">details</a>) there are no refunds or exchanges; the cost of returning goods is paid by the buyer.</span>

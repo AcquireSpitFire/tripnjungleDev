@@ -7,7 +7,7 @@
 //         rate limited in src/proxy.ts.
 import { getPayloadClient } from '@/backend/payload-client'
 import { isSameOrigin } from '@/shared/http'
-import { escapeHtml } from '@/shared/html'
+import { html, type SafeHtml } from '@/shared/html'
 import { legalTextToHtml, withdrawalText } from '@/services/shop/legal'
 import { recordWithdrawal } from '@/services/shop/withdrawal'
 import { SITE_NAME } from '@/shared/site-identity'
@@ -16,7 +16,7 @@ import { renderStaticPage } from '@/web/static-page'
 
 export const dynamic = 'force-dynamic'
 
-function withdrawalPage(resultHtml = '', cache?: string) {
+function withdrawalPage(resultHtml: SafeHtml | null = null, cache?: string) {
   return renderStaticPage({
     template: 'withdrawal.html',
     path: '/withdrawal',
@@ -50,17 +50,19 @@ export async function POST(request: Request) {
   }
 
   const result = await recordWithdrawal(await getPayloadClient(), input)
-  const html = result.ok
-    ? `<p class="shop_form_done" role="status">Your withdrawal from order ${escapeHtml(
-        String(input.orderNumber || '')
-          .trim()
-          .toUpperCase(),
-      )} was received on ${escapeHtml(new Date(result.received).toLocaleString('en-GB', { timeZone: 'Europe/Vienna' }))}. ${escapeHtml(
+  const answer = result.ok
+    ? html`<p class="shop_form_done" role="status">Your withdrawal from order ${String(
+        input.orderNumber || '',
+      )
+        .trim()
+        .toUpperCase()} was received on ${new Date(result.received).toLocaleString('en-GB', {
+        timeZone: 'Europe/Vienna',
+      })}. ${
         result.note ||
-          'You will receive an acknowledgement by e-mail. Please send the goods back within 14 days.',
-      )}</p>`
-    : `<p class="form_message" role="alert">${escapeHtml(result.error)}</p>`
+        'You will receive an acknowledgement by e-mail. Please send the goods back within 14 days.'
+      }</p>`
+    : html`<p class="form_message" role="alert">${result.error}</p>`
 
   // The answer belongs to this one visitor: never cached
-  return withdrawalPage(html, 'private, no-store')
+  return withdrawalPage(answer, 'private, no-store')
 }
