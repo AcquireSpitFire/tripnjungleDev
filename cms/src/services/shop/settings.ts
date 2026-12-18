@@ -1,18 +1,14 @@
-// Shop settings (Site settings → Shop) in the form the shop code needs, plus the Stripe client.
+// Shop settings (Site settings → Shop) in the form the shop code needs, and its status checklist.
 // Everything that decides a price is computed on the server from these settings and the
 // exhibitions; the browser only sends which print and how many.
 import type { Payload } from 'payload'
-import Stripe from 'stripe'
 
 import type { Site } from '../../payload-types'
 import { operatorAddressLines } from '../../shared/text'
 import { isCountryCode, isEuCountry } from '../../domain/shop/countries'
 import type { ShippingZone, ShopSettings } from '../../domain/shop/pricing'
 import { getSiteSettings } from '../site-settings'
-
-function isStripeConfigured(): boolean {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET)
-}
+import { paymentProvider } from './payment/provider'
 
 // Without e-mail there is no order confirmation on a durable medium and no acknowledgement of a
 // withdrawal: the shop does not open
@@ -32,20 +28,6 @@ function manufacturerOf(site: Site): string {
   return [...operatorAddressLines(site), site.operatorEmail?.trim() || '']
     .filter(Boolean)
     .join('\n')
-}
-
-let stripeClient: Stripe | null = null
-
-export function getStripe(): Stripe {
-  const key = process.env.STRIPE_SECRET_KEY
-
-  if (!key) {
-    throw new Error('STRIPE_SECRET_KEY is not set')
-  }
-
-  stripeClient ??= new Stripe(key, { maxNetworkRetries: 2, timeout: 20_000 })
-
-  return stripeClient
 }
 
 function formatRate(rate: number): string {
@@ -80,7 +62,10 @@ export function toShopSettings(site: Site): ShopSettings {
 
   return {
     enabled:
-      Boolean(site.shopEnabled) && isStripeConfigured() && isMailConfigured() && zones.length > 0,
+      Boolean(site.shopEnabled) &&
+      paymentProvider().isConfigured() &&
+      isMailConfigured() &&
+      zones.length > 0,
     shopEmail: site.shopEmail?.trim() || site.operatorEmail?.trim() || '',
     vatMode,
     vatRate,
@@ -124,18 +109,9 @@ export function shopStatus(site: Site): { open: boolean; items: ShopStatusItem[]
       required: true,
       hint: 'Tick it below and save.',
     },
-    {
-      label: 'Stripe secret key (STRIPE_SECRET_KEY)',
-      ok: Boolean(process.env.STRIPE_SECRET_KEY),
-      required: true,
-      hint: 'Server variable (Railway → Variables, locally cms/.env), then restart. See README → Shop.',
-    },
-    {
-      label: 'Stripe webhook secret (STRIPE_WEBHOOK_SECRET)',
-      ok: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
-      required: true,
-      hint: 'From Stripe → Developers → Webhooks (locally: “stripe listen”), then restart.',
-    },
+    ...paymentProvider()
+      .configurationChecks()
+      .map((check) => ({ ...check, required: true })),
     {
       label: 'At least one shipping zone with countries',
       ok: settings.zones.length > 0,

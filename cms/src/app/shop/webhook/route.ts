@@ -1,9 +1,9 @@
-// POST /shop/webhook: events from Stripe (Dashboard → Developers → Webhooks → endpoint
-// https://<domain>/shop/webhook, events checkout.session.*). Only events with a valid signature
-// (STRIPE_WEBHOOK_SECRET) are processed, see src/services/shop/webhook.ts.
+// POST /shop/webhook: events from the payment service – Stripe: Dashboard → Developers → Webhooks →
+// endpoint https://<domain>/shop/webhook, events checkout.session.*. Only events with a valid
+// signature (STRIPE_WEBHOOK_SECRET) are processed, see src/services/shop/webhook.ts.
 import { getPayloadClient } from '@/backend/payload-client'
-import { getStripe } from '@/services/shop/settings'
-import { handleStripeEvent } from '@/services/shop/webhook'
+import { paymentProvider } from '@/services/shop/payment/provider'
+import { handlePaymentEvent } from '@/services/shop/webhook'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,10 +14,10 @@ function text(message: string, status: number): Response {
 }
 
 export async function POST(request: Request) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET
-  const signature = request.headers.get('stripe-signature')
+  const provider = paymentProvider()
+  const signature = request.headers.get(provider.signatureHeader)
 
-  if (!secret || !process.env.STRIPE_SECRET_KEY) {
+  if (!provider.isConfigured()) {
     return text('Shop not configured', 503)
   }
 
@@ -35,18 +35,22 @@ export async function POST(request: Request) {
   let event
 
   try {
-    event = await getStripe().webhooks.constructEventAsync(body, signature, secret)
+    event = await provider.readEvent(body, signature)
   } catch {
     return text('Invalid signature', 400)
+  }
+
+  if (!event) {
+    return text('ok', 200)
   }
 
   const payload = await getPayloadClient()
 
   try {
-    await handleStripeEvent(payload, event)
+    await handlePaymentEvent(payload, event)
   } catch (error) {
-    // 500 → Stripe repeats the event later
-    payload.logger.error({ err: error, msg: `Stripe webhook ${event.type} failed` })
+    // 500 → the service repeats the event later
+    payload.logger.error({ err: error, msg: `${event.provider} webhook ${event.name} failed` })
     return text('Error', 500)
   }
 

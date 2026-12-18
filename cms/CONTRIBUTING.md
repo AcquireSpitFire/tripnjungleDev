@@ -94,7 +94,7 @@ and `20261125_183903_shop`).
 
 - **English** everywhere: code, comments, admin labels, docs.
 - **Layers**: new code goes into the layer that matches what it needs (ARCHITECTURE.md → Layers):
-  pure rules into `src/domain/`, database or Stripe into `src/services/`, Payload config and hooks
+  pure rules into `src/domain/`, database or payment into `src/services/`, Payload config and hooks
   into `src/backend/`, HTML and responses into `src/web/`; routes in `src/app/` only wire them
   together. `npm test` fails on an import against the layer rules – move the shared piece down
   instead of allowing the import.
