@@ -5,7 +5,7 @@
 import { getPayloadClient } from '@/lib/payload-client'
 import { eventItemJsonLd, findUpcomingEvents } from '@/lib/events'
 import { htmlResponse, renderTemplate } from '@/lib/render-template'
-import { sectionNotFound, sectionPageValues } from '@/lib/sections'
+import { sectionNotFound, sectionPageValues } from '@/lib/section-pages'
 import { jsonLdScript, ogImageValues } from '@/lib/page'
 import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { eventJsonLd, hasUpcomingDate } from '@/lib/seo'

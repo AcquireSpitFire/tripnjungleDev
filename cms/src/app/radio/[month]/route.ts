@@ -6,7 +6,7 @@ import { isMonth } from '@/collections/SongPicks'
 import { notFoundPage, ogImageValues } from '@/lib/page'
 import { findPublishedPicks, getRadioSettings, monthLabel, radioPageValues } from '@/lib/radio'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionNotFound, sectionPageValues } from '@/lib/sections'
+import { sectionNotFound, sectionPageValues } from '@/lib/section-pages'
 import { SITE_NAME, serverUrl } from '@/lib/site-identity'
 
 export const dynamic = 'force-dynamic'

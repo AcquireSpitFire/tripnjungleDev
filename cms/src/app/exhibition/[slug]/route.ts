@@ -8,7 +8,7 @@
 import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml } from '@/lib/html'
 import { htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
-import { sectionValues } from '@/lib/sections'
+import { sectionValues } from '@/lib/section-pages'
 import { coverMedia } from '@/lib/cover'
 import { srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
 import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'

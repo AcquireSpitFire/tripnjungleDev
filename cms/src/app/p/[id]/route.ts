@@ -4,7 +4,7 @@
 // 302, not 301: the target may change later (e.g. /adventure/… in a later release) and
 // browsers must not remember the old one forever. Printed codes never change.
 import { getPayloadClient } from '@/lib/payload-client'
-import { sectionValues } from '@/lib/sections'
+import { sectionValues } from '@/lib/section-pages'
 import { missingPhotoPage } from '@/lib/page'
 import { serverUrl } from '@/lib/site-identity'
 
