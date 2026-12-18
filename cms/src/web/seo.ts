@@ -20,19 +20,6 @@ export function artistsJsonLd(artists: unknown[] | null | undefined, base: strin
   return people.length ? people : undefined
 }
 
-// An exhibition with a fixed date that is still to come (Coming soon has none and gets no event JSON-LD)
-export function hasUpcomingDate(exhibition: Exhibition): boolean {
-  if (!exhibition.date || (exhibition.release && exhibition.release !== 'scheduled')) {
-    return false
-  }
-
-  const today = new Date()
-
-  today.setHours(0, 0, 0, 0)
-
-  return new Date(exhibition.date) >= today
-}
-
 // "2026-12-24T22:00+01:00" with a time (offset of Central European time – Austria, Germany – on
 // that day), otherwise just the day
 function startOf(day: string | undefined, time: string | null | undefined): string | undefined {
