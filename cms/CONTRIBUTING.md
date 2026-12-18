@@ -126,9 +126,8 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
    select in Site settings → Sections.
 2. **Pages**: a route `src/app/<path>/route.ts` with a template in `src/web/templates/` and, if
    needed, a page script in `public/js/`. Use `renderStaticPage({ …, section: '<key>' })`, or for a
-   route that renders itself `sectionPageValues(payload, '<key>')` (→ `sectionNotFound()` when it is
-   `null`) and `sectionValues(payload)` for its sub pages, so the menu is there and a hidden section
-   answers 404.
+   route that renders itself `export const GET = sectionRoute('<key>', async ({ payload, nav }) =>
+   …)` (`src/web/section-pages.ts`), so the menu is there and a hidden section answers 404.
 3. **Content**: a collection if the section has its own content (access: visitors read only
    published documents). Media it shows publicly need a source in `MEDIA_LOCK_SOURCES`
    (`src/backend/media-lock/sources.ts`), and its hooks call `syncMediaLocks` with the media

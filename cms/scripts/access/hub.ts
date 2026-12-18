@@ -233,7 +233,7 @@ export async function checkHub(t: Context): Promise<void> {
     busyHome.includes('Hub week party') && !busyHome.includes('Hub playlist'),
   )
   const { GET: eventsPage } = await import('../../src/app/events/route')
-  const eventsHtml = await (await eventsPage()).text()
+  const eventsHtml = await (await eventsPage(new Request('http://localhost/events'), {})).text()
 
   check(
     'the playlist release stays listed on /events',

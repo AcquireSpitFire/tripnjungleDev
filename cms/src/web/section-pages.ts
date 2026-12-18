@@ -2,6 +2,7 @@
 // switched-off section.
 import type { Payload } from 'payload'
 
+import { getPayloadClient } from '../backend/payload-client'
 import { escapeHtml } from '../shared/html'
 import {
   isSectionShown,
@@ -44,4 +45,23 @@ export function sectionNotFound(): Response {
     status: 404,
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
   })
+}
+
+// A route handler of a section: 404 while the section is switched off, otherwise the handler
+// gets the Payload client and the menu values.
+//   export const GET = sectionRoute('radio', async ({ payload, nav }, request, { params }) => …)
+export function sectionRoute<Context = unknown>(
+  key: SectionKey,
+  handler: (
+    page: { payload: Payload; nav: { navItems: string } },
+    request: Request,
+    context: Context,
+  ) => Promise<Response>,
+): (request: Request, context: Context) => Promise<Response> {
+  return async (request, context) => {
+    const payload = await getPayloadClient()
+    const nav = await sectionPageValues(payload, key)
+
+    return nav ? handler({ payload, nav }, request, context) : sectionNotFound()
+  }
 }

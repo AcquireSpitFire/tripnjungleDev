@@ -55,7 +55,10 @@ export async function checkSections(t: Context): Promise<void> {
     menu.indexOf('href="/about"') > 0 &&
       menu.indexOf('href="/about"') < menu.indexOf('href="/exhibitions"'),
   )
-  check('a switched-off section answers 404', (await events()).status === 404)
+  check(
+    'a switched-off section answers 404',
+    (await events(new Request('http://localhost/events'), {})).status === 404,
+  )
   check('a shown section answers', (await about()).status === 200)
 
   const sitemapXml = await text(sitemap())

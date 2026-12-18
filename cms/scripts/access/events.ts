@@ -188,7 +188,7 @@ export async function checkEvents(t: Context): Promise<void> {
   )
 
   const { GET: eventsPage } = await import('../../src/app/events/route')
-  const html = await (await eventsPage()).text()
+  const html = await (await eventsPage(new Request('http://localhost/events'), {})).text()
 
   check(
     'the events page carries the published events as structured data',
