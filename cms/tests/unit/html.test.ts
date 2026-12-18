@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { escapeHtml, html, trustedHtml } from '../../src/shared/html'
+import { htmlMailLink, htmlParagraphs, htmlUrlLink } from '../../src/web/text-html'
 
 describe('escapeHtml', () => {
   it('escapes the five characters', () => {
@@ -39,5 +40,27 @@ describe('html', () => {
 
   it('keeps trusted HTML as it is', () => {
     assert.equal(html`${trustedHtml('<br>')}`.toString(), '<br>')
+  })
+})
+
+describe('text as HTML', () => {
+  it('turns paragraphs and lines into <p> and <br>, escaped', () => {
+    assert.equal(
+      String(htmlParagraphs('One <b>\nline two\n\nSecond')),
+      '<p>One &lt;b&gt;<br>line two</p>\n<p>Second</p>',
+    )
+    assert.equal(htmlParagraphs('  '), null)
+  })
+
+  it('links only http(s) addresses and marks missing details', () => {
+    assert.equal(htmlUrlLink('javascript:alert(1)'), null)
+    assert.equal(
+      String(htmlUrlLink('https://a.example/?x=1&y=2')),
+      '<a href="https://a.example/?x=1&amp;y=2" rel="noopener">https://a.example/?x=1&amp;y=2</a>',
+    )
+    assert.equal(
+      String(htmlMailLink('', 'E-mail')),
+      '<mark>[E-mail – fill in under Admin → Site settings]</mark>',
+    )
   })
 })

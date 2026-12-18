@@ -45,11 +45,12 @@ const DEFAULT_VALUES: TemplateValues = {
 // next.config.ts) and fetches the new ones right after a deploy because of the new URL.
 const assetVersion = (process.env.RAILWAY_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 12)
 
-function templateValue(value: string | SafeHtml | undefined): string {
+function templateValue(value: string | SafeHtml | null | undefined): string {
   return value instanceof SafeHtml ? value.toString() : escapeHtml(value ?? '')
 }
 
-export type TemplateValues = Record<string, string | SafeHtml>
+// null = nothing (for blocks that have nothing to show)
+export type TemplateValues = Record<string, string | SafeHtml | null>
 
 export function renderTemplate(name: string, pageValues: TemplateValues): string {
   const values = { ...DEFAULT_VALUES, ...pageValues }

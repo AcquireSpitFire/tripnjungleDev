@@ -238,8 +238,8 @@ export function radioPageValues(
           current: !single || earlier.every((pick) => pick.month < current.month),
         })
       : html`<p class="radio_empty">The first song of the month is coming soon.</p>`,
-    playlists: playlistsHtml(settings) || '',
-    earlier: earlierHtml(earlier) || '',
+    playlists: playlistsHtml(settings),
+    earlier: earlierHtml(earlier),
     jsonLd: current ? jsonLdScript(pickJsonLd(current, base)) : '',
     ...(og ? ogImageValues(og) : {}),
   }

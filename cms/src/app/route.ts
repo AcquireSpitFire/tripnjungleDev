@@ -31,8 +31,8 @@ export async function GET() {
       )
 
       return {
-        frontPoster: top.html || '',
-        comingUp: comingUpHtml(items, top.item, isSectionShown(settings, 'events')) || '',
+        frontPoster: top.html,
+        comingUp: comingUpHtml(items, top.item, isSectionShown(settings, 'events')),
         sectionTiles: sectionTilesHtml(tiles.sections, tiles.images),
       }
     },

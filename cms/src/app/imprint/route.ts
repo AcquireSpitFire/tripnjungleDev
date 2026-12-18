@@ -1,8 +1,8 @@
 // "/imprint": legal notice from Admin → Site settings → Legal notice
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
-import { escapeHtml } from '@/shared/html'
-import { htmlList, htmlMailLink, htmlOptional, htmlParagraphs, htmlRequired } from '@/web/text-html'
+import { html } from '@/shared/html'
+import { htmlList, htmlMailLink, htmlParagraphs, htmlRequired } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,6 +21,7 @@ export async function GET() {
       const austria = settings.jurisdiction === 'at'
       const name = htmlRequired(settings.operatorName, 'Name')
       const extra = htmlList(settings.legalExtra)
+      const purpose = settings.businessPurpose?.trim() || ''
 
       return {
         lawReference: austria
@@ -33,17 +34,13 @@ export async function GET() {
         operatorEmail: htmlMailLink(settings.operatorEmail, 'E-mail'),
         operatorPhone: htmlRequired(settings.operatorPhone, 'Phone'),
         businessPurposeBlock: austria
-          ? `<h2>Business purpose (Unternehmensgegenstand)</h2><p>${htmlOptional(settings.businessPurpose?.trim() || DEFAULT_BUSINESS_PURPOSE)}</p>`
-          : settings.businessPurpose?.trim()
-            ? `<h2>Activity</h2><p>${htmlOptional(settings.businessPurpose)}</p>`
-            : '',
-        legalExtraBlock: extra ? `<h2>Further details</h2>${extra}` : '',
+          ? html`<h2>Business purpose (Unternehmensgegenstand)</h2><p>${purpose || DEFAULT_BUSINESS_PURPOSE}</p>`
+          : purpose && html`<h2>Activity</h2><p>${purpose}</p>`,
+        legalExtraBlock: extra && html`<h2>Further details</h2>${extra}`,
         responsibleBlock: austria
-          ? ''
-          : `<h2>Responsible for content pursuant to § 18 Abs. 2 MStV</h2><p>${
-              settings.responsiblePerson?.trim()
-                ? escapeHtml(settings.responsiblePerson.trim())
-                : name
+          ? null
+          : html`<h2>Responsible for content pursuant to § 18 Abs. 2 MStV</h2><p>${
+              settings.responsiblePerson?.trim() || name
             }<br>Address as above.</p>`,
         imprintExtra: htmlParagraphs(settings.imprintExtra),
         // Digital Services Act: single point of contact (Art. 11, 12) and notices (Art. 16)
