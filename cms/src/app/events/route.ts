@@ -3,12 +3,12 @@
 // The list itself is rendered by public/js/events.js.
 // Section "events" (src/domain/sections.ts): 404 while it is switched off.
 import { getPayloadClient } from '@/backend/payload-client'
-import { eventItemJsonLd, findUpcomingEvents } from '@/services/events'
+import { findUpcomingEvents } from '@/services/events'
 import { htmlResponse, renderTemplate } from '@/web/render-template'
 import { sectionNotFound, sectionPageValues } from '@/web/section-pages'
 import { jsonLdScript, ogImageValues } from '@/web/page'
 import { findPublicExhibitions } from '@/services/public-exhibitions'
-import { eventJsonLd, hasUpcomingDate } from '@/web/seo'
+import { eventItemJsonLd, eventJsonLd, hasUpcomingDate } from '@/web/seo'
 import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
