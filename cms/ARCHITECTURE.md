@@ -206,6 +206,19 @@ Where does new code go? Ask what it needs: only its arguments → `domain/` (or 
 nothing about the site); the database or another service → `services/`; Payload's configuration or
 hooks → `backend/`; HTML or a `Response` → `web/`.
 
+## Extension points
+
+Things that come in kinds are lists of entries, so a new kind is one more entry – the code that
+uses the list stays as it is:
+
+| List | File | One entry per … |
+| --- | --- | --- |
+| `MEDIA_LOCK_SOURCES` | `src/backend/media-lock/sources.ts` | place that makes a medium public (exhibitions, artists, events, songs, section teasers) |
+| `SITEMAP_SOURCES` | `src/services/sitemap.ts` | kind of page in `/sitemap.xml` |
+| `COMING_UP_SOURCES` + `PRIORITY` | `src/services/coming-up.ts`, `src/domain/coming-up.ts` | kind of announcement on the start page, and how important it is |
+| `MUSIC_PROVIDERS` | `src/domain/music-links.ts` | music service (link recognition, player, CSP host, admin hint) |
+| `SECTIONS` | `src/domain/sections.ts` | section of the website (menu, tile, sitemap) |
+
 ## Folder map
 
 ```
@@ -249,7 +262,7 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/web/templates/<page>.html`, `public/css/style.css` |
-| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/domain/coming-up.ts` (what and `chooseAnnouncements`), `src/web/hub.ts` (HTML), `src/app/route.ts`, `src/web/templates/index.html` |
+| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/domain/coming-up.ts` (`PRIORITY`, `chooseAnnouncements`), `src/services/coming-up.ts` (sources), `src/web/hub.ts` (HTML), `src/app/route.ts`, `src/web/templates/index.html` |
 | change header/footer on all pages | `src/web/templates/partials/` |
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/backend/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
