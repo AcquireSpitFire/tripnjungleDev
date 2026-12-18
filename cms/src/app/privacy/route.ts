@@ -8,7 +8,7 @@ import {
   htmlParagraphs,
   htmlRequired,
   htmlUrlLink,
-} from '@/web/site-settings'
+} from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 

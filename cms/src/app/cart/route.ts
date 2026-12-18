@@ -3,8 +3,9 @@
 import { escapeHtml } from '@/shared/html'
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME } from '@/shared/site-identity'
-import { shippingCountries, toShopSettings } from '@/services/shop/settings'
-import { htmlParagraphs } from '@/web/site-settings'
+import { shippingCountries } from '@/domain/shop/pricing'
+import { toShopSettings } from '@/services/shop/settings'
+import { htmlParagraphs } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 

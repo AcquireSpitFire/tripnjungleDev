@@ -1,9 +1,11 @@
-// The start page announcements: which playlist releases and songs of the month are shown
+// The start page announcements: what "Coming up" shows, and which playlist releases and songs of
+// the month are announced
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { dayOf } from '../../src/shared/dates'
-import { chooseAnnouncements } from '../../src/web/hub'
+import { chooseAnnouncements, comingUpItems } from '../../src/domain/coming-up'
+import type { Event, Exhibition } from '../../src/payload-types'
 
 describe('dayOf', () => {
   it('gives the day in Vienna', () => {
@@ -52,6 +54,54 @@ describe('chooseAnnouncements', () => {
     assert.deepEqual(
       chooseAnnouncements({ today: '2026-05-30', busy: [], playlists: [], songs: [song] }).songs,
       [song],
+    )
+  })
+})
+
+describe('comingUpItems', () => {
+  const exhibition = (fields: Partial<Exhibition>) =>
+    ({ title: fields.slug, locked: false, posters: [], ...fields }) as Exhibition
+  const event = (fields: Partial<Event>) =>
+    ({ title: fields.slug, posters: [], ...fields }) as Event
+
+  it('sorts by date, "Coming soon" last, and links only open exhibitions', () => {
+    const items = comingUpItems({
+      today: '2099-06-01',
+      exhibitions: [
+        exhibition({ slug: 'soon', release: 'comingSoon' }),
+        exhibition({ slug: 'later', release: 'scheduled', date: '2099-07-01T10:00:00Z' }),
+        exhibition({ slug: 'locked', locked: true, date: '2099-06-20T10:00:00Z' }),
+      ],
+      events: [event({ slug: 'party', kind: 'party', date: '2099-06-10T18:00:00Z' })],
+      picks: [],
+    })
+
+    assert.deepEqual(
+      items.map((item) => [item.title, item.kind, item.href]),
+      [
+        ['party', 'Party', null],
+        ['locked', '', null],
+        ['later', '', '/exhibition/later'],
+        ['soon', '', '/exhibition/soon'],
+      ],
+    )
+    assert.equal(items[3].dateLabel, 'Coming soon')
+  })
+
+  it('leaves a playlist release out in the week of another event', () => {
+    const items = comingUpItems({
+      today: '2099-06-08',
+      exhibitions: [],
+      events: [
+        event({ slug: 'party', kind: 'party', date: '2099-06-08T18:00:00Z' }),
+        event({ slug: 'mix', kind: 'playlist', date: '2099-06-10T10:00:00Z' }),
+      ],
+      picks: [],
+    })
+
+    assert.deepEqual(
+      items.map((item) => item.title),
+      ['party'],
     )
   })
 })

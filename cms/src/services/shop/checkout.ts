@@ -9,67 +9,21 @@
 import type { Payload } from 'payload'
 
 import type { Order } from '../../payload-types'
+import { cartItemKey, type CartItemInput, type Offer } from '../../domain/shop/offers'
+import { CURRENCY, toCents, type ShopSettings } from '../../domain/shop/pricing'
+import { formatOrderNumber, priceQuote, type Quote } from '../../domain/shop/quote'
 import { SITE_NAME } from '../../shared/site-identity'
-import { findOffers, offerKey, type CartItemInput, type Offer } from './catalog'
-import { countryName, isEuCountry } from '../../domain/shop/countries'
-import {
-  CURRENCY,
-  containedVat,
-  getStripe,
-  roundMoney,
-  shippingCost,
-  shippingCountries,
-  toCents,
-  zoneFor,
-  type ShopSettings,
-} from './settings'
+import { findOffers } from './catalog'
 import { MAX_OPEN_CHECKOUTS, releaseValue } from './hold'
-import { copiesLeft, countTaken, withStockLock } from './stock'
+import { getStripe } from './settings'
+import { countTaken, withStockLock } from './stock'
 
 // Stripe allows 30 minutes at least. The copies are held a little longer than the payment page
 // is open, so a payment in the last second never meets a copy that was sold again.
 const CHECKOUT_MINUTES = 30
 const HOLD_MINUTES = 35
 
-export type QuoteLine = Omit<Offer, 'exhibitionId' | 'copies'> & {
-  quantity: number
-  left: number | null
-  lineTotal: number
-  problem: string | null
-}
-
-export type Quote = {
-  lines: QuoteLine[]
-  // Cart items that no longer exist (removed, locked, set to "No price")
-  missing: string[]
-  country: string | null
-  countryName: string
-  countries: { code: string; name: string }[]
-  zone: string | null
-  deliveryTime: string
-  // Delivery outside the EU: import duties and taxes may apply (empty inside the EU)
-  customsNote: string
-  subtotal: number
-  shipping: number | null
-  total: number | null
-  vatNote: string
-  vatAmount: number
-  ok: boolean
-  message: string | null
-}
-
-// Shown in the cart and on the Stripe page for deliveries outside the EU
-export const CUSTOMS_NOTE =
-  'Delivery outside the EU: import duties, taxes and customs fees of the country of delivery may apply; they are not included in the price and are paid by the buyer.'
-
 export type CheckoutResult = { url: string } | { error: string; quote: Quote }
-
-// TJ-2026-00012: year of the order and its id
-export function formatOrderNumber(id: number | string, createdAt?: string | null): string {
-  const year = (createdAt ? new Date(createdAt) : new Date()).getFullYear()
-
-  return `TJ-${year}-${String(id).padStart(5, '0')}`
-}
 
 async function buildQuote(
   payload: Payload,
@@ -81,76 +35,12 @@ async function buildQuote(
     payload,
     items.map((item) => item.exhibition),
   )
-  const keyOf = (item: CartItemInput) => offerKey(item.exhibition, item.photo, item.print)
-  const found = items.filter((item) => offers.has(keyOf(item)))
-  const taken = await countTaken(
-    payload,
-    found.map((item) => offers.get(keyOf(item))!.printId),
-  )
+  const printIds = items
+    .map((item) => offers.get(cartItemKey(item))?.printId)
+    .filter((id): id is string => Boolean(id))
+  const taken = await countTaken(payload, printIds)
 
-  const lines: QuoteLine[] = found.map((item) => {
-    const offer = offers.get(keyOf(item))!
-    const left = copiesLeft(offer, taken)
-    let problem: string | null = null
-
-    if (offer.pricing !== 'fixed' || offer.price === null) {
-      problem = 'Price on request – this print cannot be ordered online.'
-    } else if (left !== null && left < 1) {
-      problem = 'Sold out.'
-    } else if (left !== null && item.quantity > left) {
-      problem = left === 1 ? 'Only 1 copy left.' : `Only ${left} copies left.`
-    }
-
-    const { exhibitionId, copies, ...visible } = offer
-
-    return {
-      ...visible,
-      quantity: item.quantity,
-      left,
-      lineTotal: roundMoney((offer.price ?? 0) * item.quantity),
-      problem,
-    }
-  })
-
-  const subtotal = roundMoney(lines.reduce((sum, line) => sum + line.lineTotal, 0))
-  const zone = country ? zoneFor(settings, country) : null
-  const shipping = zone ? shippingCost(zone, subtotal) : null
-  const total = shipping === null ? null : roundMoney(subtotal + shipping)
-
-  let message: string | null = null
-
-  if (!settings.enabled) {
-    message = 'The shop is closed at the moment.'
-  } else if (!lines.length) {
-    message = 'Your cart is empty.'
-  } else if (!country) {
-    message = 'Choose the country of delivery.'
-  } else if (!zone) {
-    message = 'Sorry, we do not ship to this country.'
-  } else if (lines.some((line) => line.problem)) {
-    message = 'Please check the marked items.'
-  }
-
-  return {
-    offers,
-    quote: {
-      lines,
-      missing: items.filter((item) => !offers.has(keyOf(item))).map(keyOf),
-      country: zone ? country : null,
-      countryName: country ? countryName(country) : '',
-      countries: shippingCountries(settings),
-      zone: zone?.name ?? null,
-      deliveryTime: zone?.deliveryTime ?? '',
-      customsNote: zone && country && !isEuCountry(country) ? CUSTOMS_NOTE : '',
-      subtotal,
-      shipping,
-      total,
-      vatNote: settings.vatNote,
-      vatAmount: total === null ? 0 : containedVat(settings, total),
-      ok: message === null,
-      message,
-    },
-  }
+  return { offers, quote: priceQuote({ settings, items, offers, taken, country }) }
 }
 
 export async function quoteCart(

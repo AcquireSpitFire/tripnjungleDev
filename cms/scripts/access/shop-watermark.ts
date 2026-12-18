@@ -192,7 +192,7 @@ export async function checkShopWatermark(t: Context): Promise<void> {
   )
 
   // One rule for the key and the file: only exhibitions that OFFER the photo choose its watermark
-  const { watermarkSourceId } = await import('../../src/services/watermark')
+  const { watermarkSourceId } = await import('../../src/domain/watermark')
   const sells = { pricing: 'fixed', price: 10 }
 
   check(

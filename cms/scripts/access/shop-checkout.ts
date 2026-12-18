@@ -38,7 +38,8 @@ export async function checkShopCheckout(t: Context): Promise<void> {
 
   const requestPrintId: string = shopRow.prints[1].id
   const nonePrintId: string = shopRow.prints[2].id
-  const { findOffers, offerKey, parseCartItems } = await import('../../src/services/shop/catalog')
+  const { findOffers } = await import('../../src/services/shop/catalog')
+  const { offerKey, parseCartItems } = await import('../../src/domain/shop/offers')
   const offers = await findOffers(payload, ['shop-one'])
   const photoId = String(shopImage.id)
   const offerA3 = offers.get(offerKey('shop-one', photoId, printId))

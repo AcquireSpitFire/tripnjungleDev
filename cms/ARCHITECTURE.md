@@ -140,11 +140,15 @@ sequenceDiagram
   V->>S: back without paying → /cart?released=… → POST /shop/checkout/release
 ```
 
-- Code: `src/services/shop/` – `catalog.ts` (offers from exhibitions), `checkout.ts` (quote, holds,
-  Stripe), `stock.ts` (copies left = copies − holding orders), `hold.ts` (per-connection limit,
-  release), `webhook.ts`, `emails.ts`, `legal.ts` (terms and withdrawal texts), `withdrawal.ts`,
-  `settings.ts` (Site settings → shop, status checklist); `src/domain/shop/` (countries, order
-  states); `src/web/shop-post.ts` (`shopPost`: origin + JSON checks of every form route).
+- Rules (`src/domain/shop/`, no database, unit tested): `offers.ts` (which prints are offered,
+  the cart's items, copies left), `pricing.ts` (shipping zone, shipping cost, VAT, money),
+  `quote.ts` (`priceQuote`: the whole quote of a cart from given offers and stock),
+  `countries.ts`, `order-status.ts`.
+- Code with database, Stripe or mail (`src/services/shop/`): `catalog.ts` (loads the offers),
+  `checkout.ts` (quote, holds, Stripe), `stock.ts` (copies taken by holding orders, stock lock),
+  `hold.ts` (per-connection limit, release), `webhook.ts`, `emails.ts`, `legal.ts` (terms and
+  withdrawal texts), `withdrawal.ts`, `settings.ts` (Site settings → shop, status checklist);
+  `src/web/shop-post.ts` (`shopPost`: origin + JSON checks of every form route).
 - The browser only ever sends **which** print and how many; names, prices and stock come from the server.
 - The shop opens only when it is switched on **and** Stripe, e-mail and a shipping zone are configured.
 
@@ -154,8 +158,8 @@ Photos with an offered print (`forSale`) are shown to visitors only as watermark
 `watermarkedUrlsForVisitors` (Media `afterRead`) rewrites every URL to `/media-wm/<id>-<key>-<size>.webp`;
 `src/app/media-wm/[file]/route.ts` makes the file on the first request with sharp
 (`src/services/watermark.ts`) and the plain files answer 404 to visitors. The key changes with the watermark
-image and settings, so a change gives new file names. `watermarkSourceId` decides the image for the
-key and for the file – one rule in one place.
+image and settings, so a change gives new file names. `watermarkSourceId` (`src/domain/watermark.ts`)
+decides the image for the key and for the file – one rule in one place.
 
 ## Browser scripts
 
@@ -210,12 +214,15 @@ cms/
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots
     app/(payload)/           Payload admin and REST API (generated)
     web/                     templates/ (+ partials/), render-template, page values, static pages,
-                             section-pages (menu), hub (start page), radio, seo, image-html,
-                             site-settings texts, shop-post (form routes), client-address
-    services/                public-exhibitions, events, watermark, shop/ (catalog, checkout, hold,
-                             stock, webhook, emails, legal, withdrawal, settings, order-note)
-    domain/                  visibility, cover, sections, media-sizes, media-url, music-links,
-                             youtube, short-link, song-months, shop/ (countries, order-status)
+                             section-pages (menu), hub (start page HTML), radio, seo (JSON-LD),
+                             image-html, text-html, shop-post (form routes), client-address
+    services/                site-settings, public-exhibitions, events, radio, coming-up, watermark,
+                             shop/ (catalog, checkout, hold, stock, webhook, emails, legal,
+                             withdrawal, settings, order-note)
+    domain/                  visibility, cover, sections, exhibitions, events, coming-up (start
+                             page), media-sizes, media-url, watermark, music-links, youtube,
+                             short-link, song-months, shop/ (offers, pricing, quote, countries,
+                             order-status)
     shared/                  html (escaping), text, text-format, slug, site-identity, http, dates
     backend/
       payload.config.ts      Payload configuration (@payload-config)
@@ -241,12 +248,12 @@ cms/
 | I want to … | Look at |
 | --- | --- |
 | change a page's text or layout | `src/web/templates/<page>.html`, `public/css/style.css` |
-| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/web/hub.ts` (`chooseAnnouncements`), `src/app/route.ts`, `src/web/templates/index.html` |
+| change what the start page shows (poster, Coming up, tiles, priority of announcements) | `src/domain/coming-up.ts` (what and `chooseAnnouncements`), `src/web/hub.ts` (HTML), `src/app/route.ts`, `src/web/templates/index.html` |
 | change header/footer on all pages | `src/web/templates/partials/` |
 | add a section or change the menu | `src/domain/sections.ts`, Site settings → Sections, [CONTRIBUTING.md → Add a section](CONTRIBUTING.md#add-a-section) |
 | add a field to exhibitions | `src/backend/collections/Exhibitions.ts`, then `npm run generate:types` and a migration |
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
-| change the shop's prices, holds, e-mails | `src/services/shop/` |
+| change the shop's prices, holds, e-mails | `src/domain/shop/` (rules: offers, prices, quote), `src/services/shop/` (holds, Stripe, e-mails) |
 | change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts` |
 | change rate limits | `src/proxy.ts` |

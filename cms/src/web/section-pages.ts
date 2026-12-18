@@ -9,6 +9,7 @@ import {
   type SectionKey,
   type SectionSettings,
 } from '../domain/sections'
+import { getSiteSettings } from '../services/site-settings'
 
 // <li> entries of the main menu (src/web/templates/partials/nav.html → {{{navItems}}})
 export function navItemsHtml(settings: SectionSettings): string {
@@ -22,7 +23,7 @@ export function navItemsHtml(settings: SectionSettings): string {
 // The values every page needs for the shared partials (menu). Routes that render a template
 // themselves pass these on: renderTemplate(name, { ...(await sectionValues(payload)), … })
 export async function sectionValues(payload: Payload): Promise<{ navItems: string }> {
-  const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
+  const site = await getSiteSettings(payload)
 
   return { navItems: navItemsHtml(site) }
 }
@@ -32,7 +33,7 @@ export async function sectionPageValues(
   payload: Payload,
   key: SectionKey,
 ): Promise<{ navItems: string } | null> {
-  const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
+  const site = await getSiteSettings(payload)
 
   return isSectionShown(site, key) ? { navItems: navItemsHtml(site) } : null
 }

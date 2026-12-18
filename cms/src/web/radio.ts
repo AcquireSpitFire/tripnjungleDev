@@ -3,8 +3,6 @@
 // Everything is loaded the way an anonymous visitor sees it. The players are only placeholders
 // here (link "Open on …" + data attributes); public/js/radio.js loads a player after the visitor
 // agreed to that service (public/js/consent.js).
-import type { Payload } from 'payload'
-
 import type { RadioSetting, SongPick } from '../payload-types'
 import { imageHtml } from './image-html'
 import { PROVIDER_NAMES, parseMusicLink, type MusicLink } from '../domain/music-links'
@@ -12,59 +10,10 @@ import { jsonLdScript, mediaOgImage, ogImageValues } from './page'
 import { escapeHtml } from '../shared/html'
 import { summarize } from './render-template'
 import { absolute, asMedia, imageUrl, isImage } from '../domain/media-url'
-import { htmlParagraphs } from './site-settings'
+import { htmlParagraphs } from './text-html'
 import { SITE_NAME } from '../shared/site-identity'
-import { currentMonth, monthLabel, pickPath, REFERENCE_ROLES } from '../domain/song-months'
+import { monthLabel, pickPath, REFERENCE_ROLES } from '../domain/song-months'
 import { formattedTextToHtml } from '../shared/text-format'
-
-// Published picks that are out already (month up to the current one), newest month first.
-// A pick published ahead of its month is only announced on the start page (src/web/hub.ts).
-// 100 months are more than eight years of songs.
-export async function findPublishedPicks(payload: Payload): Promise<SongPick[]> {
-  const result = await payload.find({
-    collection: 'song-picks',
-    where: { month: { less_than_equal: currentMonth() } },
-    depth: 1,
-    limit: 100,
-    sort: '-month',
-    overrideAccess: false,
-  })
-
-  return result.docs
-}
-
-// Published picks of this and the coming months (to announce them on the start page around the
-// 1st of their month), earliest first
-export async function findComingPicks(payload: Payload): Promise<SongPick[]> {
-  const result = await payload.find({
-    collection: 'song-picks',
-    where: { month: { greater_than_equal: currentMonth() } },
-    depth: 1,
-    limit: 3,
-    sort: 'month',
-    overrideAccess: false,
-  })
-
-  return result.docs
-}
-
-// The song of the month that is out now (the newest published one up to this month), or null
-export async function findCurrentPick(payload: Payload): Promise<SongPick | null> {
-  const result = await payload.find({
-    collection: 'song-picks',
-    where: { month: { less_than_equal: currentMonth() } },
-    depth: 1,
-    limit: 1,
-    sort: '-month',
-    overrideAccess: false,
-  })
-
-  return result.docs[0] || null
-}
-
-export async function getRadioSettings(payload: Payload): Promise<RadioSetting> {
-  return payload.findGlobal({ slug: 'radio-settings', depth: 0, overrideAccess: true })
-}
 
 function listenLinks(pick: SongPick): MusicLink[] {
   return (pick.listenLinks || [])

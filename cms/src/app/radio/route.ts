@@ -1,7 +1,8 @@
 // "/radio" – the song of the month (the newest published pick) with its text and reference songs,
 // the playlists and all earlier songs (src/web/radio.ts → src/web/templates/radio.html).
 // Section "radio" (src/domain/sections.ts): 404 while it is switched off.
-import { findPublishedPicks, getRadioSettings, radioPageValues } from '@/web/radio'
+import { findPublishedPicks, getRadioSettings } from '@/services/radio'
+import { radioPageValues } from '@/web/radio'
 import { renderStaticPage } from '@/web/static-page'
 import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 

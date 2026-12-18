@@ -19,9 +19,10 @@ import { ValidationError, type PayloadRequest } from 'payload'
 import { canManageExhibitions, getUserId } from './access/roles'
 import type { Exhibition, Media, Site } from '../payload-types'
 import { teaserImageIds } from '../domain/sections'
-import { isOffered, isSellableMedia } from '../services/shop/catalog'
+import { isOffered, isSellableMedia } from '../domain/shop/offers'
 import { contentIsOpen, getRelease, toId, type Ref } from '../domain/visibility'
-import { watermarkKey, watermarkSettings, watermarkSourceId } from '../services/watermark'
+import { watermarkSettings, watermarkSourceId } from '../domain/watermark'
+import { watermarkKey } from '../services/watermark'
 
 type ExhibitionMedia = {
   posters?: Ref[] | null
@@ -236,7 +237,7 @@ export async function syncMediaLocks(req: PayloadRequest, mediaIds: Iterable<Id>
 }
 
 // Which media are for sale (some exhibition offers a print of them, src/services/shop/catalog.ts) and
-// the watermark key of each one (the watermark image follows watermarkSourceId in src/services/watermark.ts)
+// the watermark key of each one (the watermark image follows watermarkSourceId in src/domain/watermark.ts)
 async function saleState(
   req: PayloadRequest,
   exhibitions: Pick<Exhibition, 'id' | 'gallery' | 'watermark'>[],
