@@ -2,13 +2,19 @@
 // a page can never show what a visitor may not see (CONTRIBUTING.md → Security checklist).
 import type { Payload, Where } from 'payload'
 
-import type { Exhibition } from '../payload-types'
+import type { Exhibition, User } from '../payload-types'
 import { SLUG_CONTEXT_KEY } from '../domain/visibility'
 
 // Load exhibitions the way an anonymous visitor sees them.
 // A lookup by slug passes it on as context: "locked with link" exhibitions only show their
 // content when asked for directly (see requestedSlug in src/domain/visibility.ts).
-export async function findPublicExhibitions(payload: Payload, where?: Where) {
+// previewUser: only the admin preview (/api/public/…?preview with the login) passes the account;
+// it then sees what it may see in the admin, also "planning" and locked content.
+export async function findPublicExhibitions(
+  payload: Payload,
+  where?: Where,
+  { previewUser = null }: { previewUser?: User | null } = {},
+) {
   const slug = (where?.slug as { equals?: unknown } | undefined)?.equals
 
   const result = await payload.find({
@@ -18,6 +24,7 @@ export async function findPublicExhibitions(payload: Payload, where?: Where) {
     depth: 1,
     limit: 100,
     sort: 'date',
+    user: previewUser,
     overrideAccess: false,
   })
 

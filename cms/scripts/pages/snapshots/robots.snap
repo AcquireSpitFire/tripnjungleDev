@@ -4,8 +4,7 @@ cache-control: public, s-maxage=86400
 
 User-agent: *
 Allow: /
-Allow: /api/exhibitions
-Allow: /api/events
+Allow: /api/public/
 Allow: /api/media/file/
 Disallow: /admin
 Disallow: /api

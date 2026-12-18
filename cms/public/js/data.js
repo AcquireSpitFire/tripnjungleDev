@@ -4,16 +4,9 @@
 // (import … from "./data.js") and exports what the others use. The pages load them with
 // <script type="module"> (src/web/templates).
 //
-// The data comes from the Payload API (/api/exhibitions), served by the same app. Here it is
-// brought into the shape the page scripts expect:
-//   id, title, theme, description, date, time, location,
-//   locked (true/false), visibility ("locked"|"link"|"public"),
-//   release ("scheduled"|"comingSoon"), video (YouTube URL or ID),
-//   posters [ medium ], cover medium (one of the gallery items), gallery [ medium ], artists [ artist ]
-// A medium: { id, type ("image"|"video"), src, alt, name, width, height,
-//             sizes: { thumb, medium, large } (each {url, width, height}),
-//             artist (only gallery items by someone else, otherwise null) }
-// An artist: { slug, name, link ("/artist/<slug>"), shortText }
+// The data comes from the site's own API (/api/public/, src/app/api/public/), already in the
+// page format the page scripts use – described in src/web/public-api.ts. The browser never sees
+// a Payload document.
 //
 // For locked exhibitions (locked: true) the API returns neither the cover nor the gallery to
 // anonymous visitors, and the files cannot be fetched. Exception visibility "link": it counts as
@@ -21,11 +14,9 @@
 // the content. Exhibitions in release "planning" are not returned by the API at all.
 //
 // The API is called WITHOUT cookies: a logged-in admin sees the site exactly like a visitor.
-// Only the preview (?preview in the address, "Preview" button in the admin) sends the login, so
-// the account sees what it may see in the admin (also "planning" and locked content). Nothing is
-// cached in preview.
-
-import { EVENT_KINDS } from "./config.js";
+// Only the preview (?preview in the address, "Preview" button in the admin) sends the login and
+// asks the API with ?preview, so the account sees what it may see in the admin (also "planning"
+// and locked content). Nothing is cached in preview.
 
 // Everything this site keeps in the visitor's browser (see the privacy policy, section 4)
 export const STORAGE_KEYS = {
@@ -37,8 +28,8 @@ export const STORAGE_KEYS = {
   cartCountry: "tj:cart:country", // localStorage, cart.js
 };
 
-const API_PATH = "/api/exhibitions";
-const EVENTS_API_PATH = "/api/events";
+const API_PATH = "/api/public/exhibitions";
+const EVENTS_API_PATH = "/api/public/events";
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 export const SIZE_ORDER = ["thumb", "medium", "large"];
 
@@ -167,94 +158,22 @@ export function isValidId(id) {
   return /^[a-z0-9-]+$/i.test(id || "");
 }
 
+// The answer of /api/public/…, or null when there is no such thing (404)
 async function fetchJson(path) {
   const response = await fetch(
-    path,
+    PREVIEW ? path + (path.includes("?") ? "&" : "?") + "preview" : path,
     PREVIEW ? { credentials: "same-origin", cache: "no-store" } : { credentials: "omit" },
   );
+
+  if (response.status === 404) {
+    return null;
+  }
 
   if (!response.ok) {
     throw new Error("HTTP " + response.status);
   }
 
   return response.json();
-}
-
-// An artist profile from the API → page format (null if not populated)
-function mapArtist(artist) {
-  if (!artist || typeof artist !== "object" || !artist.slug) {
-    return null;
-  }
-
-  return {
-    slug: artist.slug,
-    name: artist.name || "",
-    link: "/artist/" + encodeURIComponent(artist.slug),
-    // Artists with an external website have no text on this site
-    shortText: artist.pageType === "external" ? "" : artist.shortText || "",
-  };
-}
-
-// A medium from the API (upload document) → page format
-function mapMedia(media, name, alt, artist) {
-  if (!media || typeof media !== "object" || !media.url) {
-    return null;
-  }
-
-  const sizes = {};
-
-  SIZE_ORDER.forEach((sizeName) => {
-    const entry = media.sizes?.[sizeName];
-
-    if (entry?.url) {
-      sizes[sizeName] = { url: entry.url, width: entry.width, height: entry.height };
-    }
-  });
-
-  return {
-    id: String(media.id),
-    type: (media.mimeType || "").startsWith("video/") ? "video" : "image",
-    src: media.url,
-    // Alt text of the gallery row, otherwise the one of the file, otherwise the name
-    alt: alt || media.alt || name || media.name || "",
-    name: name || media.name || "",
-    width: media.width,
-    height: media.height,
-    sizes,
-    artist: mapArtist(artist),
-  };
-}
-
-function mapExhibition(doc) {
-  const items = (doc.gallery || [])
-    .map((row) => ({
-      media: mapMedia(row.file, row.name, row.alt, row.artist),
-      cover: row.cover === true,
-    }))
-    .filter((item) => item.media);
-  const gallery = items.map((item) => item.media);
-  // The cover: the item ticked "Cover", otherwise the first one – the same rule as
-  // src/domain/cover.ts. It is one of the gallery items, never shown a second time.
-  const cover = (items.find((item) => item.cover) || items[0])?.media || null;
-
-  return {
-    id: doc.slug,
-    title: doc.title,
-    theme: doc.theme || "",
-    description: doc.description || "",
-    // "Coming soon" has no date, even if an old one is still stored
-    date: doc.release === "comingSoon" ? null : doc.date || null,
-    time: doc.time || "",
-    location: doc.location || "",
-    locked: doc.locked,
-    visibility: doc.visibility || (doc.locked === false ? "public" : "locked"),
-    release: doc.release || "scheduled",
-    video: doc.video || "",
-    posters: (doc.posters || []).map((poster) => mapMedia(poster)).filter(Boolean),
-    cover,
-    gallery,
-    artists: (doc.artists || []).map(mapArtist).filter(Boolean),
-  };
 }
 
 // Short-term cache in sessionStorage: intro.js stores the exhibition while the video plays,
@@ -305,15 +224,13 @@ export async function loadExhibition(id) {
     return cached;
   }
 
-  const result = await fetchJson(
-    API_PATH + "?where[slug][equals]=" + encodeURIComponent(id) + "&depth=1&limit=1",
-  );
+  const result = await fetchJson(API_PATH + "/" + encodeURIComponent(id));
 
-  if (!result.docs?.length) {
+  if (!result) {
     throw new Error("Not found: " + id);
   }
 
-  const exhibition = mapExhibition(result.docs[0]);
+  const { exhibition } = result;
 
   cacheExhibition(exhibition);
 
@@ -326,9 +243,7 @@ export async function loadExhibitions() {
     return exhibitionsCache;
   }
 
-  const result = await fetchJson(API_PATH + "?limit=100&depth=1&sort=date");
-
-  exhibitionsCache = (result.docs || []).map(mapExhibition);
+  exhibitionsCache = (await fetchJson(API_PATH)).exhibitions;
 
   return exhibitionsCache;
 }
@@ -342,26 +257,6 @@ export async function getExhibition(id) {
 
 // ---------- Events (parties, openings, premieres, releases, drops) ----------
 
-// An event from the API → page format. "isEvent" tells it apart from an exhibition in mixed lists;
-// date, time, location and posters have the same shape as for exhibitions.
-function mapEvent(doc) {
-  return {
-    isEvent: true,
-    id: doc.slug,
-    title: doc.title,
-    kind: EVENT_KINDS[doc.kind] || "",
-    description: doc.description || "",
-    date: doc.date || null,
-    endDate: doc.endDate || null,
-    time: doc.time || "",
-    location: doc.location || "",
-    release: "scheduled",
-    link: doc.link || "",
-    linkLabel: doc.linkLabel || "",
-    posters: (doc.posters || []).map((poster) => mapMedia(poster)).filter(Boolean),
-  };
-}
-
 // "2026-12-24" of a local date
 function toDayString(date) {
   return (
@@ -373,18 +268,9 @@ function toDayString(date) {
   );
 }
 
-// Published events still to come or still running, earliest first (the API only returns
-// published events to visitors)
+// Published events still to come or still running on the visitor's day, earliest first
 export async function loadUpcomingEvents() {
-  const today = toDayString(getToday());
-  const result = await fetchJson(
-    EVENTS_API_PATH +
-      "?where[or][0][date][greater_than_equal]=" +
-      today +
-      "&where[or][1][endDate][greater_than_equal]=" +
-      today +
-      "&limit=100&depth=1&sort=date",
-  );
+  const result = await fetchJson(EVENTS_API_PATH + "?from=" + toDayString(getToday()));
 
-  return (result.docs || []).map(mapEvent);
+  return result.events;
 }

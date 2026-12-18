@@ -2,8 +2,8 @@
 // and where an event leads
 import type { Event } from '../payload-types'
 
-// Short name of the kind for the pages ("Party"; "Other" shows nothing); the browser gets the same
-// list (src/web/browser-config.ts)
+// Short name of the kind for the pages ("Party"; "Other" shows nothing), also in the events of
+// /api/public/ (src/web/public-api.ts)
 export const EVENT_KIND_LABELS: Record<Event['kind'], string> = {
   party: 'Party',
   opening: 'Exhibition opening',

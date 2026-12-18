@@ -24,11 +24,6 @@ describe('browser config', () => {
     }
   })
 
-  it('names every kind of event', () => {
-    assert.equal(BROWSER_CONFIG.eventKinds.party, 'Party')
-    assert.equal(BROWSER_CONFIG.eventKinds.other, '')
-  })
-
   it('cannot end its script element', () => {
     assert.ok(!browserConfigJson().toString().includes('<'))
     assert.deepEqual(JSON.parse(browserConfigJson().toString()), BROWSER_CONFIG)

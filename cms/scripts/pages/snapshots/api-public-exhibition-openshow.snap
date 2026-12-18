@@ -1,0 +1,172 @@
+status: 200
+content-type: application/json; charset=utf-8
+cache-control: no-cache
+
+{
+  "exhibition": {
+    "id": "open-show",
+    "title": "Open show",
+    "theme": "Red & more",
+    "description": "A public exhibition with three photos.",
+    "date": "TIMESTAMP",
+    "time": "19:00",
+    "location": "Gallery Vienna",
+    "locked": false,
+    "visibility": "public",
+    "release": "scheduled",
+    "video": "https://youtu.be/dQw4w9WgXcQ",
+    "posters": [
+      {
+        "id": "2",
+        "type": "image",
+        "src": "http://localhost:3000/api/media/file/test-2.png",
+        "alt": "Poster: Open show",
+        "name": "",
+        "width": 40,
+        "height": 30,
+        "sizes": {
+          "thumb": {
+            "url": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "medium": {
+            "url": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "large": {
+            "url": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+            "width": 40,
+            "height": 30
+          }
+        },
+        "artist": null
+      }
+    ],
+    "cover": {
+      "id": "6",
+      "type": "image",
+      "src": "http://localhost:3000/api/media/file/test-6.png",
+      "alt": "A red sky",
+      "name": "Red sky",
+      "width": 40,
+      "height": 30,
+      "sizes": {
+        "thumb": {
+          "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+          "width": 40,
+          "height": 30
+        },
+        "medium": {
+          "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+          "width": 40,
+          "height": 30
+        },
+        "large": {
+          "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+          "width": 40,
+          "height": 30
+        }
+      },
+      "artist": null
+    },
+    "gallery": [
+      {
+        "id": "5",
+        "type": "image",
+        "src": "http://localhost:3000/media-wm/5-7283878fe73e-large.webp",
+        "alt": "A red wall",
+        "name": "Red wall",
+        "width": 40,
+        "height": 30,
+        "sizes": {
+          "thumb": {
+            "url": "http://localhost:3000/media-wm/5-7283878fe73e-thumb.webp",
+            "width": 40,
+            "height": 30
+          },
+          "medium": {
+            "url": "http://localhost:3000/media-wm/5-7283878fe73e-medium.webp",
+            "width": 40,
+            "height": 30
+          },
+          "large": {
+            "url": "http://localhost:3000/media-wm/5-7283878fe73e-large.webp",
+            "width": 40,
+            "height": 30
+          }
+        },
+        "artist": null
+      },
+      {
+        "id": "6",
+        "type": "image",
+        "src": "http://localhost:3000/api/media/file/test-6.png",
+        "alt": "A red sky",
+        "name": "Red sky",
+        "width": 40,
+        "height": 30,
+        "sizes": {
+          "thumb": {
+            "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "medium": {
+            "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "large": {
+            "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+            "width": 40,
+            "height": 30
+          }
+        },
+        "artist": null
+      },
+      {
+        "id": "7",
+        "type": "image",
+        "src": "http://localhost:3000/api/media/file/test-7.png",
+        "alt": "A red door",
+        "name": "Red door",
+        "width": 40,
+        "height": 30,
+        "sizes": {
+          "thumb": {
+            "url": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "medium": {
+            "url": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "large": {
+            "url": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+            "width": 40,
+            "height": 30
+          }
+        },
+        "artist": null
+      }
+    ],
+    "artists": [
+      {
+        "slug": "ana",
+        "name": "Ana",
+        "link": "/artist/ana",
+        "shortText": "Ana takes photos at night."
+      },
+      {
+        "slug": "ben",
+        "name": "Ben",
+        "link": "/artist/ben",
+        "shortText": ""
+      }
+    ]
+  }
+}

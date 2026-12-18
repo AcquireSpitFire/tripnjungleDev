@@ -200,7 +200,7 @@ export async function checkEvents(t: Context): Promise<void> {
 
   check(
     'robots.txt lets search engines load the events',
-    (await robots().text()).includes('Allow: /api/events'),
+    (await robots().text()).includes('Allow: /api/public/'),
   )
 
   // Deleting a published event locks its poster again

@@ -22,7 +22,7 @@ flowchart LR
   R --> T["renderTemplate<br/>src/web/templates + partials"]
   T --> H["HTML page<br/>title, meta, JSON-LD, nav"]
   H --> JS["public/js/**/*.js<br/>ES modules"]
-  JS -->|"fetch, no cookies"| API["/api/exhibitions<br/>Payload REST + access rules"]
+  JS -->|"fetch, no cookies"| API["/api/public/…<br/>page format, as a visitor"]
   JS -->|"img"| F["/api/media/file/…<br/>or /media-wm/… (watermarked)"]
   JS -->|"forms"| S["/shop/* routes"]
   P --> A["/admin<br/>Payload admin (React)"]
@@ -36,8 +36,12 @@ flowchart LR
   (`{{ }}` escaped, `{{{ }}}` raw HTML built by the server, `{{> head}}` / `{{> nav}}` /
   `{{> footer}}` / `{{> scripts}}` partials) and answers with a strict Content Security Policy
   (`htmlResponse`). Routes of a section use `sectionRoute` (404 while it is switched off).
-- **Data in the browser**: `public/js/data.js` calls `/api/exhibitions` **without cookies**, so the site
-  looks the same for a logged-in admin and a visitor. Only the preview (`?preview`) sends the login.
+- **Data in the browser**: `public/js/data.js` calls the site's own API `/api/public/exhibitions`,
+  `/api/public/exhibitions/<slug>` and `/api/public/events?from=<day>` (`src/app/api/public/`)
+  **without cookies**. It answers in the page format of `src/web/public-api.ts`, never with Payload
+  documents, so the browser does not depend on the admin's data model, and it loads as an anonymous
+  visitor: the site looks the same for a logged-in admin. Only the preview (`?preview`) sends the
+  login, and only then does the API use it.
 - **Admin**: Payload's own React admin; its look on phones and desktops in
   `src/app/(payload)/custom.scss`, our additions are in `src/backend/admin/` (registered in
   `src/app/(payload)/admin/importMap.js`, generated with `npm run generate:importmap`).
@@ -258,11 +262,13 @@ uses the list stays as it is:
 cms/
   src/
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots
+    app/api/public/          the data of the pages for the browser (exhibitions, events)
     app/(payload)/           Payload admin and REST API (generated)
     web/                     templates/ (+ partials/), pages/ (artist, exhibition, photo),
                              render-template, page values, static pages,
                              section-pages (menu), hub (start page HTML), radio, seo (JSON-LD),
-                             image-html, text-html, shop-post (form routes), client-address
+                             image-html, text-html, shop-post (form routes), client-address,
+                             public-api (page format of /api/public/), browser-config
     services/                site-settings, public-exhibitions, events, radio, coming-up, watermark,
                              shop/ (catalog, checkout, hold, stock, webhook, emails, legal,
                              withdrawal, settings, order-note, payment/, mail/)
@@ -303,6 +309,7 @@ cms/
 | change who may do what | `src/backend/access/roles.ts` and the `access` of the collection; add a check in `scripts/access/` |
 | change the shop's prices, holds, e-mails | `src/domain/shop/` (rules: offers, prices, quote), `src/services/shop/` (holds, e-mails in `mail/`, payment in `payment/`) |
 | change the legal texts' defaults | `src/services/shop/legal.ts`, `src/backend/contributor-terms.ts`, `src/web/templates/imprint.html`, `privacy.html` |
+| change what the browser gets about an exhibition or event | `src/web/public-api.ts` (page format), `src/app/api/public/`, then `public/js/data.js` |
 | change SEO data (titles, JSON-LD, sitemap) | the page's route in `src/app/`, `src/web/seo.ts`, `src/web/page.ts`, `src/services/sitemap.ts` |
 | change rate limits | `src/proxy.ts` |
 | change the slideshow or the fullscreen view | `public/js/slideshow.js`, `public/js/viewer.js` |

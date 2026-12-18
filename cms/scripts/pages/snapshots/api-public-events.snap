@@ -1,0 +1,51 @@
+status: 200
+content-type: application/json; charset=utf-8
+cache-control: no-cache
+
+{
+  "events": [
+    {
+      "isEvent": true,
+      "id": "big-party",
+      "title": "Big party",
+      "kind": "Party",
+      "description": "Dance all night.",
+      "date": "TIMESTAMP",
+      "endDate": null,
+      "time": "22:00",
+      "location": "Club",
+      "release": "scheduled",
+      "link": "https://example.com/tickets",
+      "linkLabel": "Tickets",
+      "posters": [
+        {
+          "id": "10",
+          "type": "image",
+          "src": "http://localhost:3000/api/media/file/test-10.png",
+          "alt": "Poster: Party",
+          "name": "",
+          "width": 40,
+          "height": 30,
+          "sizes": {
+            "thumb": {
+              "url": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+              "width": 40,
+              "height": 30
+            },
+            "medium": {
+              "url": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+              "width": 40,
+              "height": 30
+            },
+            "large": {
+              "url": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+              "width": 40,
+              "height": 30
+            }
+          },
+          "artist": null
+        }
+      ]
+    }
+  ]
+}
