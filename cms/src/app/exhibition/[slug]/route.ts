@@ -5,23 +5,15 @@
 //
 // Only what visitors may see goes into the HTML: findPublicExhibitions loads the exhibition as an
 // anonymous visitor, so a locked one has no cover and no gallery here (and no image addresses).
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
 import { coverMedia } from '@/lib/cover'
-import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
-import {
-  artistsJsonLd,
-  asMedia,
-  eventJsonLd,
-  findPublicExhibitions,
-  hasUpcomingDate,
-  imageUrl,
-  absolute,
-  isImage,
-} from '@/lib/seo'
+import { srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
+import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
+import { asMedia, imageUrl, absolute, isImage } from '@/lib/media-url'
+import { findPublicExhibitions } from '@/lib/public-exhibitions'
+import { artistsJsonLd, eventJsonLd, hasUpcomingDate } from '@/lib/seo'
 import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/lib/site-identity'
 import { isSlug } from '@/lib/slug'
 import type { Exhibition, Media } from '@/payload-types'
@@ -39,20 +31,13 @@ function preloadFirstImage(exhibition: Exhibition): string {
     return ''
   }
 
-  const sizes = (first.sizes || {}) as Record<
-    string,
-    { url?: string | null; width?: number | null } | undefined
-  >
-  const candidates = ['thumb', 'medium', 'large']
-    .map((name) => sizes[name])
-    .filter((size): size is { url: string; width: number } => Boolean(size?.url && size.width))
   const href = imageUrl(first, 'medium')
 
   if (!href) {
     return ''
   }
 
-  const srcset = candidates.map((size) => `${size.url} ${size.width}w`).join(', ')
+  const srcset = srcsetValue(srcsetCandidates(first))
 
   return (
     `<link rel="preload" as="image" href="${escapeHtml(href)}" fetchpriority="high"` +
@@ -65,25 +50,20 @@ function preloadFirstImage(exhibition: Exhibition): string {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const notFound = () =>
-    htmlResponse(
-      renderTemplate('exhibition.html', {
-        ...nav,
-        ogType: 'article',
-        title: 'Exhibition not found – ' + SITE_NAME,
-        description: SITE_DESCRIPTION,
-        canonical: base + '/exhibition/' + encodeURIComponent(slug),
-        ...ogImageValues(),
-        robots: 'noindex',
-        heading: 'Exhibition not found',
-        descriptionText: 'This exhibition does not exist (anymore).',
-      }),
-      { status: 404, cache: 'no-store' },
-    )
+    notFoundPage('exhibition.html', {
+      ...nav,
+      ogType: 'article',
+      title: 'Exhibition not found – ' + SITE_NAME,
+      description: SITE_DESCRIPTION,
+      canonical: base + '/exhibition/' + encodeURIComponent(slug),
+      heading: 'Exhibition not found',
+      descriptionText: 'This exhibition does not exist (anymore).',
+    })
 
   if (!isSlug(slug)) {
     return notFound()

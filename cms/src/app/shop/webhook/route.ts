@@ -1,9 +1,7 @@
 // POST /shop/webhook: events from Stripe (Dashboard → Developers → Webhooks → endpoint
 // https://<domain>/shop/webhook, events checkout.session.*). Only events with a valid signature
 // (STRIPE_WEBHOOK_SECRET) are processed, see src/lib/shop/webhook.ts.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { getStripe } from '@/lib/shop/settings'
 import { handleStripeEvent } from '@/lib/shop/webhook'
 
@@ -42,7 +40,7 @@ export async function POST(request: Request) {
     return text('Invalid signature', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
 
   try {
     await handleStripeEvent(payload, event)

@@ -4,15 +4,13 @@
 // Like the media files: only browser caching (whether it may be delivered depends on "locked").
 import fs from 'fs'
 
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
 import {
   ensureWatermarked,
   parseWatermarkFileName,
   watermarkSettings,
   watermarkSourceId,
 } from '@/lib/watermark'
+import { getPayloadClient } from '@/lib/payload-client'
 import type { Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
@@ -28,7 +26,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     return notFound()
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const medium = await payload
     .findByID({ collection: 'media', id: parsed.id, depth: 0, overrideAccess: true })
     .catch(() => null)

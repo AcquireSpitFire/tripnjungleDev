@@ -24,7 +24,8 @@ export async function checkSeo(t: Context): Promise<void> {
   check('robots.txt does not block /cart (it carries noindex)', !robotsText.includes('/cart'))
 
   // Videos are no images
-  const { imageUrl, centralEuropeanOffset } = await import('../../src/lib/seo')
+  const { imageUrl } = await import('../../src/lib/media-url')
+  const { centralEuropeanOffset } = await import('../../src/lib/seo')
 
   check(
     'a video gives no image address (og:image, JSON-LD, sitemap)',

@@ -44,8 +44,9 @@ Security comes first. Before every change, go through this list:
 - **Server-only values** (lock flags, keys, proofs, order snapshots) use `serverOnly` /
   `hiddenServerOnly` from `src/fields/server-only.ts` and are written with `overrideAccess: true` by the
   server only.
-- **Pages load data as a visitor**: `findPublicExhibitions` (never `overrideAccess: true` for page
-  content). What is not public must not reach the HTML – not even an image address.
+- **Pages load data as a visitor**: `findPublicExhibitions` (`src/lib/public-exhibitions.ts`; never
+  `overrideAccess: true` for page content). What is not public must not reach the HTML – not even an
+  image address.
 - **Templates**: `{{value}}` is escaped. `{{{value}}}` is raw HTML and only for HTML the server built
   itself with `escapeHtml` for every inserted value – never for text from a visitor or the admin.
 - **Form routes** of the shop use `shopPost` (`src/lib/shop/route.ts`): same origin and a small JSON
@@ -92,8 +93,11 @@ hand as in the generated `.json` snapshot (see the migrations of release 2.0 and
 - **Named functions** for hooks (`src/collections/*/hooks.ts`), one job each; list them in the order
   they run.
 - **Shared helpers instead of copies**: `serverUrl()` / `SITE_NAME` (`src/lib/site-identity.ts`),
-  `json` / `errorJson` / `isSameOrigin` (`src/lib/http.ts`), `isSlug` (`src/lib/slug.ts`), text helpers
-  (`src/lib/text.ts`), page values (`src/lib/page.ts`).
+  `getPayloadClient()` (`src/lib/payload-client.ts`), `json` / `errorJson` / `isSameOrigin`
+  (`src/lib/http.ts`), `isSlug` (`src/lib/slug.ts`), text helpers (`src/lib/text.ts`), page values and
+  `notFoundPage` (`src/lib/page.ts`), image sizes and srcsets (`src/lib/media-sizes.ts`), media
+  addresses (`src/lib/media-url.ts`), visitor queries (`src/lib/public-exhibitions.ts`).
+- **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
 - **Browser scripts** are classic scripts (no modules, no build step) sharing globals. Start every file
   with `Needs:` / `Provides:`; keep the load order of `src/templates/partials/scripts.html`. They use
   semicolons and double quotes (Prettier keeps that via an override).

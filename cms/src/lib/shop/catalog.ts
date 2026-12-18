@@ -5,7 +5,8 @@
 import type { Payload } from 'payload'
 
 import type { Artist, Exhibition, Media } from '../../payload-types'
-import { absolute, findPublicExhibitions, imageUrl } from '../seo'
+import { absolute, imageUrl } from '../media-url'
+import { findPublicExhibitions } from '../public-exhibitions'
 import { serverUrl } from '../site-identity'
 import { isSlug } from '../slug'
 import { contentIsOpen, toId } from '../visibility'

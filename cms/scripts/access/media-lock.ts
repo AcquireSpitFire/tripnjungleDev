@@ -2,7 +2,7 @@
 import type { AnyDoc, Context } from './context'
 
 export async function checkMediaLock(t: Context): Promise<void> {
-  const { payload, file, as, check } = t
+  const { payload, as, check } = t
   const { editor, imageA, imageB, locked, manager, open, planning, reload } = t.f
 
   console.log('Media lock')

@@ -4,20 +4,15 @@
 // public/js/photo.js renders the photo.
 // Visibility as for the exhibition: public and "locked with link" show the photo,
 // locked exhibitions show "not available yet" (the photo is not even sent).
-import configPromise from '@payload-config'
-import { getPayload, type Payload } from 'payload'
+import { type Payload } from 'payload'
 
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
-import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
-import {
-  absolute,
-  artistsJsonLd,
-  asMedia,
-  findPublicExhibitions,
-  imageUrl,
-  isImage,
-} from '@/lib/seo'
+import { jsonLdScript, mediaOgImage, missingPhotoPage, ogImageValues } from '@/lib/page'
+import { absolute, asMedia, imageUrl, isImage } from '@/lib/media-url'
+import { findPublicExhibitions } from '@/lib/public-exhibitions'
+import { artistsJsonLd } from '@/lib/seo'
 import { offersOf } from '@/lib/shop/catalog'
 import { getShopSettings } from '@/lib/shop/settings'
 import { copiesLeft, countTaken } from '@/lib/shop/stock'
@@ -93,29 +88,14 @@ export async function GET(
   { params }: { params: Promise<{ slug: string; photo: string }> },
 ) {
   const { slug, photo } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 
   const missing = () =>
-    htmlResponse(
-      renderTemplate('photo.html', {
-        ...nav,
-        ogType: 'article',
-        canonical: `${base}/exhibition/${encodeURIComponent(slug)}/photo/${encodeURIComponent(photo)}`,
-        title: 'Photo not found – ' + SITE_NAME,
-        description: SITE_DESCRIPTION,
-        ...ogImageValues(),
-        robots: 'noindex',
-        jsonLd: '',
-        photoState: 'missing',
-        heading: 'Photo not found',
-        backUrl: '/',
-        backLabel: SITE_NAME,
-        exhibitionUrl: '/exhibitions',
-        exhibitionLabel: 'All exhibitions',
-      }),
-      { status: 404, cache: 'no-store' },
+    missingPhotoPage(
+      nav,
+      `${base}/exhibition/${encodeURIComponent(slug)}/photo/${encodeURIComponent(photo)}`,
     )
 
   if (!isSlug(slug) || !/^\d{1,12}$/.test(photo)) {

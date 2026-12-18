@@ -1,42 +1,7 @@
-// Shared SEO helpers for the route handlers (exhibition, events, sitemap)
-import type { Payload, Where } from 'payload'
-
-import type { Exhibition, Media } from '../payload-types'
+// Structured data (JSON-LD) of the pages: artists, exhibitions as events
+import type { Exhibition } from '../payload-types'
+import { absolute, asMedia, imageUrl } from './media-url'
 import { SITE_NAME } from './site-identity'
-import { SLUG_CONTEXT_KEY } from './visibility'
-
-type MediaRef = number | string | Media | null | undefined
-
-export function asMedia(ref: MediaRef): Media | null {
-  return ref && typeof ref === 'object' ? ref : null
-}
-
-export function isImage(media: Media | null | undefined): media is Media {
-  return Boolean(media && (media.mimeType || '').startsWith('image/'))
-}
-
-// Best public image URL of a medium: the requested size, then the other generated sizes.
-// The original only as a last resort (GIFs, images without generated sizes): visitors cannot
-// load original photos (EXIF/GPS, see src/collections/Media.ts). Videos are no images: null.
-export function imageUrl(
-  media: Media | null,
-  size: 'large' | 'medium' | 'thumb' = 'large',
-): string | null {
-  if (!isImage(media)) {
-    return null
-  }
-
-  const sizes = (media.sizes || {}) as Record<string, { url?: string | null } | undefined>
-
-  return (
-    sizes[size]?.url ||
-    sizes.large?.url ||
-    sizes.medium?.url ||
-    sizes.thumb?.url ||
-    media.url ||
-    null
-  )
-}
 
 // JSON-LD "Person" entries for the credited artists (only populated profiles)
 export function artistsJsonLd(artists: unknown[] | null | undefined, base: string) {
@@ -51,55 +16,6 @@ export function artistsJsonLd(artists: unknown[] | null | undefined, base: strin
     }))
 
   return people.length ? people : undefined
-}
-
-export function absolute(base: string, url: string | null): string | null {
-  if (!url) {
-    return null
-  }
-
-  return /^https?:\/\//.test(url) ? url : base + url
-}
-
-// Load exhibitions the way an anonymous visitor sees them.
-// A lookup by slug passes it on as context: "locked with link" exhibitions only show their
-// content when asked for directly (see requestedSlug in src/lib/visibility.ts).
-export async function findPublicExhibitions(payload: Payload, where?: Where) {
-  const slug = (where?.slug as { equals?: unknown } | undefined)?.equals
-
-  const result = await payload.find({
-    collection: 'exhibitions',
-    where,
-    context: typeof slug === 'string' ? { [SLUG_CONTEXT_KEY]: slug } : undefined,
-    depth: 1,
-    limit: 100,
-    sort: 'date',
-    overrideAccess: false,
-  })
-
-  return result.docs
-}
-
-// All of them, page by page (the public API returns at most 100 at a time), e.g. for the sitemap
-export async function findAllPublicExhibitions(payload: Payload): Promise<Exhibition[]> {
-  const all: Exhibition[] = []
-
-  for (let page = 1; ; page += 1) {
-    const result = await payload.find({
-      collection: 'exhibitions',
-      depth: 1,
-      limit: 100,
-      page,
-      sort: 'date',
-      overrideAccess: false,
-    })
-
-    all.push(...result.docs)
-
-    if (!result.hasNextPage) {
-      return all
-    }
-  }
 }
 
 // An exhibition with a fixed date that is still to come (Coming soon has none and gets no event JSON-LD)

@@ -5,17 +5,8 @@ import path from 'path'
 import type { AnyDoc, Context } from './context'
 
 export async function checkShopWatermark(t: Context): Promise<void> {
-  const { payload, sharp, file, as, check, fails } = t
-  const {
-    Media,
-    createLocalReq,
-    editor,
-    holdExhibition,
-    manager,
-    plainImage,
-    shopImage,
-    uploadAs,
-  } = t.f
+  const { payload, sharp, as, check, fails } = t
+  const { createLocalReq, editor, holdExhibition, manager, plainImage, shopImage, uploadAs } = t.f
 
   // ---------- Shop: watermark on photos for sale ----------
   console.log('Shop – watermark')

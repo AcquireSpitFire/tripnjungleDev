@@ -2,9 +2,10 @@
 // description, robots, canonical and its preview image (ogImageValues); siteName, ogType and
 // twitterCard have defaults (src/lib/render-template.ts).
 import type { Media } from '../payload-types'
-import { escapeHtml, jsonForScript } from './render-template'
-import { absolute, isImage } from './seo'
-import { SITE_NAME, serverUrl } from './site-identity'
+import { escapeHtml, htmlResponse, jsonForScript, renderTemplate } from './render-template'
+import { firstSize } from './media-sizes'
+import { absolute, isImage } from './media-url'
+import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from './site-identity'
 
 // public/og-default.jpg
 const DEFAULT_OG_IMAGE = { path: '/og-default.jpg', width: 1200, height: 630 }
@@ -46,17 +47,7 @@ export function mediaOgImage(media: Media | null | undefined, alt: string): OgIm
     return null
   }
 
-  const sizes = (media.sizes || {}) as Record<
-    string,
-    { url?: string | null; width?: number | null; height?: number | null } | undefined
-  >
-  const size = sizes.medium?.url
-    ? sizes.medium
-    : sizes.large?.url
-      ? sizes.large
-      : sizes.thumb?.url
-        ? sizes.thumb
-        : null
+  const size = firstSize(media, ['medium', 'large', 'thumb'])
   const url = absolute(serverUrl(), size?.url || media.url || null)
 
   return url
@@ -72,4 +63,36 @@ export function mediaOgImage(media: Media | null | undefined, alt: string): OgIm
 // The JSON-LD block for {{{jsonLd}}}; empty without data
 export function jsonLdScript(data: unknown): string {
   return data ? `<script type="application/ld+json">${jsonForScript(data)}</script>` : ''
+}
+
+// A "not found" answer in the template of the page that was asked for (so the menu and the look
+// stay): noindex, never cached, the default preview image. "values" sets title, heading,
+// canonical and whatever else the template shows.
+export function notFoundPage(template: string, values: Record<string, string>): Response {
+  return htmlResponse(
+    renderTemplate(template, { ...ogImageValues(), robots: 'noindex', ...values }),
+    {
+      status: 404,
+      cache: 'no-store',
+    },
+  )
+}
+
+// The photo page for a photo that is not there (or not public): /exhibition/…/photo/… and the
+// short link /p/…
+export function missingPhotoPage(nav: { navItems: string }, canonical: string): Response {
+  return notFoundPage('photo.html', {
+    ...nav,
+    ogType: 'article',
+    canonical,
+    title: 'Photo not found – ' + SITE_NAME,
+    description: SITE_DESCRIPTION,
+    jsonLd: '',
+    photoState: 'missing',
+    heading: 'Photo not found',
+    backUrl: '/',
+    backLabel: SITE_NAME,
+    exhibitionUrl: '/exhibitions',
+    exhibitionLabel: 'All exhibitions',
+  })
 }

@@ -1,9 +1,7 @@
 // POST /shop/quote { items: [{ exhibition, photo, print, quantity }], country }
 // Current details, copies left, shipping and totals for the cart page (public/js/cart.js).
 // Reserves nothing; the checkout calculates everything again.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { errorJson, json } from '@/lib/http'
 import { parseCartItems } from '@/lib/shop/catalog'
 import { quoteCart } from '@/lib/shop/checkout'
@@ -20,7 +18,7 @@ export const POST = shopPost(async (body) => {
     return errorJson('Invalid cart', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getShopSettings(payload)
 
   return json(

@@ -14,7 +14,6 @@ export async function checkSecurity(t: Context): Promise<void> {
     locked,
     manager,
     own,
-    portrait,
     profile,
     reload,
   } = t.f

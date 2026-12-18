@@ -2,9 +2,7 @@
 // "accepted" must be true: the buyer ticked "terms and refund policy" in the cart. Holds the copies (order "pending") and opens Stripe Checkout, see src/lib/shop/checkout.ts.
 // Rate limited per IP address in src/proxy.ts; at most 2 running checkouts with limited copies per
 // connection (src/lib/shop/hold.ts).
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { clientAddress } from '@/lib/client-address'
 import { errorJson, json } from '@/lib/http'
 import { parseCartItems } from '@/lib/shop/catalog'
@@ -32,7 +30,7 @@ export const POST = shopPost(async (body, request) => {
     return errorJson('Choose the country of delivery.', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getShopSettings(payload)
 
   if (!settings.enabled) {

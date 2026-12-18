@@ -3,13 +3,13 @@
 //   "Mini page on Tripnjungle"        → portrait, short text, links, contact and
 //                                        the public exhibitions of the artist
 // Rendered completely on the server (no JS, no API call from the browser).
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml, htmlResponse, renderTemplate, summarize } from '@/lib/render-template'
 import { sectionValues } from '@/lib/sections'
-import { jsonLdScript, mediaOgImage, ogImageValues } from '@/lib/page'
-import { absolute, asMedia, findPublicExhibitions, imageUrl } from '@/lib/seo'
+import { sizesOf, srcsetCandidates, srcsetValue } from '@/lib/media-sizes'
+import { jsonLdScript, mediaOgImage, notFoundPage, ogImageValues } from '@/lib/page'
+import { absolute, asMedia, imageUrl } from '@/lib/media-url'
+import { findPublicExhibitions } from '@/lib/public-exhibitions'
 import { SITE_NAME, serverUrl } from '@/lib/site-identity'
 import { getSiteSettings, htmlMailLink, htmlParagraphs, mailtoHref } from '@/lib/site-settings'
 import { isSlug } from '@/lib/slug'
@@ -34,17 +34,11 @@ function portraitHtml(portrait: Media | null, name: string): string {
     return ''
   }
 
-  type Size = { url?: string | null; width?: number | null; height?: number | null }
-
-  const sizes = (portrait.sizes || {}) as Record<string, Size | undefined>
-  const srcset = ['thumb', 'medium', 'large']
-    .map((size) => sizes[size])
-    .filter((entry): entry is Size => Boolean(entry?.url && entry.width))
-    .map((entry) => `${escapeHtml(entry.url)} ${entry.width}w`)
-    .join(', ')
+  const srcset = escapeHtml(srcsetValue(srcsetCandidates(portrait)))
   // Dimensions of the generated size: rotated correctly (the original may rely on EXIF)
-  const width = sizes.medium?.width || portrait.width
-  const height = sizes.medium?.height || portrait.height
+  const medium = sizesOf(portrait).medium
+  const width = medium?.width || portrait.width
+  const height = medium?.height || portrait.height
 
   return (
     `<img class="artist_portrait" src="${escapeHtml(src)}"` +
@@ -101,7 +95,7 @@ function contactHtml(artist: Artist, siteContact: string | null | undefined): st
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 
@@ -112,19 +106,15 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   }
 
   const notFound = () =>
-    htmlResponse(
-      renderTemplate('artist.html', {
-        ...nav,
-        ...common,
-        title: 'Artist not found – ' + SITE_NAME,
-        heading: 'Artist not found',
-        description: 'This artist page does not exist.',
-        canonical: base + '/artist/' + encodeURIComponent(slug),
-        robots: 'noindex',
-        artistBody: '<p>This artist page does not exist. <a href="/">Back to the home page</a></p>',
-      }),
-      { status: 404, cache: 'no-store' },
-    )
+    notFoundPage('artist.html', {
+      ...nav,
+      ...common,
+      title: 'Artist not found – ' + SITE_NAME,
+      heading: 'Artist not found',
+      description: 'This artist page does not exist.',
+      canonical: base + '/artist/' + encodeURIComponent(slug),
+      artistBody: '<p>This artist page does not exist. <a href="/">Back to the home page</a></p>',
+    })
 
   if (!isSlug(slug)) {
     return notFound()

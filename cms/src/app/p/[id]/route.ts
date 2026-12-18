@@ -3,42 +3,20 @@
 //
 // 302, not 301: the target may change later (e.g. /adventure/… in a later release) and
 // browsers must not remember the old one forever. Printed codes never change.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import { htmlResponse, renderTemplate } from '@/lib/render-template'
+import { getPayloadClient } from '@/lib/payload-client'
 import { sectionValues } from '@/lib/sections'
-import { ogImageValues } from '@/lib/page'
-import { SITE_DESCRIPTION, SITE_NAME, serverUrl } from '@/lib/site-identity'
+import { missingPhotoPage } from '@/lib/page'
+import { serverUrl } from '@/lib/site-identity'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const nav = await sectionValues(payload)
   const base = serverUrl()
 
-  const missing = () =>
-    htmlResponse(
-      renderTemplate('photo.html', {
-        ...nav,
-        title: 'Photo not found – ' + SITE_NAME,
-        description: SITE_DESCRIPTION,
-        canonical: base + '/p/' + encodeURIComponent(id),
-        ...ogImageValues(),
-        robots: 'noindex',
-        ogType: 'article',
-        jsonLd: '',
-        photoState: 'missing',
-        heading: 'Photo not found',
-        backUrl: '/',
-        backLabel: SITE_NAME,
-        exhibitionUrl: '/exhibitions',
-        exhibitionLabel: 'All exhibitions',
-      }),
-      { status: 404, cache: 'no-store' },
-    )
+  const missing = () => missingPhotoPage(nav, base + '/p/' + encodeURIComponent(id))
 
   if (!/^\d{1,12}$/.test(id)) {
     return missing()

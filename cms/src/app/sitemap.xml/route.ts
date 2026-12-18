@@ -1,11 +1,10 @@
 // /sitemap.xml: home page, lists, legal pages, all public exhibitions with their photo pages (with
 // the photo as image entry – videos are no images), the artist pages that have content and the
 // songs of the month while the radio is shown.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
+import { getPayloadClient } from '@/lib/payload-client'
 import { escapeHtml } from '@/lib/render-template'
-import { absolute, asMedia, findAllPublicExhibitions, imageUrl } from '@/lib/seo'
+import { absolute, asMedia, imageUrl } from '@/lib/media-url'
+import { findAllPublicExhibitions } from '@/lib/public-exhibitions'
 import { findPublishedPicks, pickPath } from '@/lib/radio'
 import { isSectionShown, visibleSections } from '@/lib/sections'
 import { serverUrl } from '@/lib/site-identity'
@@ -16,7 +15,7 @@ export const dynamic = 'force-dynamic'
 type Entry = { loc: string; lastmod?: string; priority: string; image?: string | null }
 
 export async function GET() {
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const base = serverUrl()
   const exhibitions = await findAllPublicExhibitions(payload)
 

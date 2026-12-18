@@ -2,8 +2,8 @@
 //
 // Without it, "?limit=0" or "?pagination=false" returns every document in one response
 // (expensive with depth=2). The site itself never asks for more than 100 (public/js/data.js,
-// src/lib/seo.ts). Managers, admins and server code with overrideAccess stay unlimited
-// (e.g. the media lock sync, which must see all exhibitions).
+// src/lib/public-exhibitions.ts). Managers, admins and server code with overrideAccess stay
+// unlimited (e.g. the media lock sync, which must see all exhibitions).
 import type { CollectionBeforeOperationHook } from 'payload'
 
 import { canManageExhibitions } from '../access/roles'
