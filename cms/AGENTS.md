@@ -2,7 +2,8 @@
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) (structure, data model, shop, where to change what) and
 [CONTRIBUTING.md](CONTRIBUTING.md) (security checklist, schema changes, tests, commits) first.
-Run `npm run test:access`, `npx tsc --noEmit` and `npm run build` before every commit.
+Run `npm test` (unit tests, access checks, page snapshots), `npx tsc --noEmit` and `npm run build`
+before every commit.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

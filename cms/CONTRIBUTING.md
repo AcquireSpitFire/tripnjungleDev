@@ -23,7 +23,10 @@ database) use a production build: `npm run build`, then
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | development server; pushes schema changes into the local database automatically |
+| `npm test` | unit tests, access checks and page snapshots together |
+| `npm run test:unit` | unit tests of the rules that need no database (`tests/unit/`, under a second) |
 | `npm run test:access` | all checks (access rules, shop, watermark, SEO, legal) against a **temporary** database |
+| `npm run test:pages` | snapshots of every public page (`scripts/pages/`); `-- --update` after an intended change |
 | `npm run build` | production build – run it before every commit that touches `src/` or `next.config.ts` |
 | `npx tsc --noEmit` | type check |
 | `npm run format` / `format:check` | Prettier over `src`, `scripts`, `public/js` |
@@ -121,6 +124,34 @@ settings → Sections** (shown on/off, order, teaser). To add one, e.g. “Radio
 
 ## Tests
 
+Three kinds, all run by `npm test`:
+
+| Kind | Where | Use it for |
+| --- | --- | --- |
+| Unit tests | `tests/unit/*.test.ts` | rules that need no database: pure functions (text, visibility, prices, sections …) |
+| Access checks | `scripts/access/` | permissions, hooks, the shop – everything that needs Payload and a database |
+| Page snapshots | `scripts/pages/` | the HTML and JSON every visitor gets: a refactoring must not change them |
+
+### Unit tests
+
+Plain [`node:test`](https://nodejs.org/api/test.html) files (`describe`, `it`, `node:assert/strict`),
+run through `tsx`. One file per area; import the code with relative paths. A function that needs no
+database belongs here, not in the access checks: it is checked in milliseconds.
+
+### Page snapshots
+
+`npm run test:pages` seeds fixed test data (`scripts/pages/fixture.ts`) into a temporary database,
+calls every request listed in `scripts/pages/requests.ts` and compares status, the important headers
+and the body with `scripts/pages/snapshots/<name>.snap`. A difference is written next to them as
+`actual-<name>.snap` (not committed).
+
+- A change that should not change what visitors get (refactoring): all snapshots must stay the same.
+- An intended change: `npm run test:pages -- --update`, then read the diff of the snapshots before
+  committing them together with the change.
+- A new page: add a request to `scripts/pages/requests.ts` (and test data to the fixture if needed).
+
+### Access checks
+
 `npm run test:access` runs `scripts/check-access.ts`, which runs the areas in `scripts/access/` in
 order against a temporary database. Each area is `export async function check…(t)`:
 
@@ -148,6 +179,6 @@ no script errors in the console, slideshow, fullscreen view, cart, withdrawal fo
 
 - Small, focused commits with a clear subject: `Area: what changed` (e.g. `Security: …`, `Shop: …`,
   `Refactor: …`, `Docs: …`). The body says why and lists behaviour changes.
-- Before committing: `npx tsc --noEmit`, `npm run test:access` ("All checks passed."), `npm run build`,
+- Before committing: `npx tsc --noEmit`, `npm test` ("All checks passed." twice), `npm run build`,
   `npm run format:check`.
 - Never commit `.env`, databases (`*.db`) or `media/`.

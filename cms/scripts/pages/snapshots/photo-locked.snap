@@ -1,0 +1,98 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=60, stale-while-revalidate=600
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Locked show – Tripnjungle</title>
+	<meta name="description" content="Locked show">
+	<meta name="robots" content="noindex, follow">
+	<link rel="canonical" href="http://localhost:3000/exhibition/locked-show/photo/8">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Locked show – Tripnjungle">
+	<meta property="og:description" content="Locked show">
+	<meta property="og:url" content="http://localhost:3000/exhibition/locked-show/photo/8">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Locked show – Tripnjungle">
+	<meta name="twitter:description" content="Locked show">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/style.css?v=VERSION">
+	
+	
+</head>
+<body data-photo-state="ok">
+	<header>
+		<div class="header_inner">
+			<a id="back" href="/exhibition/locked-show">‹ Locked show</a>
+			<h1 id="title">Locked show</h1>
+			<p id="artists" class="artist_credit" hidden></p>
+		</div>
+		<!-- Main navigation: in the HTML for search engines and screen readers; public/js/nav.js adds the
+		     menu button and opens it. The links come from src/lib/sections.ts + Site settings → Sections. -->
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- Single photo (target of the QR codes); rendered by public/js/photo.js -->
+	<main class="photo_page">
+		<figure id="photo" class="photo_figure" hidden></figure>
+		<p id="photo_note" class="photo_note" hidden></p>
+
+		<p class="report_line"><a href="mailto:operator@pages.local?subject=Report%20of%20illegal%20content&amp;body=Content%3A%20http%3A%2F%2Flocalhost%3A3000%2Fexhibition%2Flocked-show%2Fphoto%2F8%0A%0AWhy%20it%20is%20illegal%3A%0A%0AMy%20name%20and%20e-mail%20address%3A%0A%0AI%20make%20this%20report%20in%20good%20faith%3B%20it%20is%20accurate%20and%20complete.">Report this content</a></p>
+
+		<nav class="photo_nav" aria-label="Photos of this exhibition">
+			<a id="prev_photo" class="photo_nav_link" href="#" hidden>‹ Previous</a>
+			<a id="exhibition_link" class="photo_nav_link" href="/exhibition/locked-show">View full exhibition</a>
+			<a id="next_photo" class="photo_nav_link" href="#" hidden>Next ›</a>
+		</nav>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<!-- Fullscreen view: opens when the photo is clicked -->
+	<div id="viewer" class="viewer" hidden>
+		<button id="viewer_close" class="viewer_close" aria-label="Close">×</button>
+		<button class="viewer_nav viewer_prev" aria-label="Previous photo">‹</button>
+		<img id="viewer_image" alt="">
+		<button class="viewer_nav viewer_next" aria-label="Next photo">›</button>
+		<p class="viewer_counter" aria-live="polite"></p>
+	</div>
+
+	<script defer src="/js/data.js?v=VERSION"></script>
+	<script defer src="/js/elements.js?v=VERSION"></script>
+	<script defer src="/js/consent.js?v=VERSION"></script>
+	<script defer src="/js/nav.js?v=VERSION"></script>
+	<script defer src="/js/cart-store.js?v=VERSION"></script>
+	<script defer src="/js/shop.js?v=VERSION"></script>
+	<script defer src="/js/viewer.js?v=VERSION"></script>
+	<script defer src="/js/photo.js?v=VERSION"></script>
+</body>
+</html>
+

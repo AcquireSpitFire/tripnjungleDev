@@ -1,0 +1,16 @@
+status: 200
+content-type: text/plain; charset=utf-8
+cache-control: public, s-maxage=86400
+
+User-agent: *
+Allow: /
+Allow: /api/exhibitions
+Allow: /api/events
+Allow: /api/media/file/
+Disallow: /admin
+Disallow: /api
+Disallow: /shop/
+Disallow: /order/
+
+Sitemap: http://localhost:3000/sitemap.xml
+
