@@ -109,6 +109,11 @@ and `20261125_183903_shop`).
   values and `notFoundPage` (`src/web/page.ts`), image sizes and srcsets
   (`src/domain/media-sizes.ts`), media addresses (`src/domain/media-url.ts`), visitor queries
   (`src/services/public-exhibitions.ts`).
+- **Extend by adding, not by editing**: things that come in kinds (sections, sitemap pages, start
+  page announcements, music services, media that make a file public, payment events, payment
+  providers) are lists of entries – a new kind is one more entry, the code that uses the list stays
+  as it is (ARCHITECTURE.md → Extension points). When a new kind needs an `if` somewhere else, the
+  list is missing something.
 - **No dead code**: `tsc` runs with `noUnusedLocals`; remove an import when its last use goes.
 - **Browser scripts** are ES modules without a build step: import what a file uses
   (`import { isLocked } from "./data.js"`, with the `.js` ending) and export only what other files
@@ -164,6 +169,10 @@ Plain [`node:test`](https://nodejs.org/api/test.html) files (`describe`, `it`,
 function that needs no database belongs here, not in the access checks: it is checked in
 milliseconds.
 
+`tests/unit/emails.test.ts` is the golden master of the shop's e-mails (text and HTML, in
+`tests/unit/snapshots/emails.json`): after an intended change run
+`UPDATE_SNAPSHOTS=1 npm run test:unit` and read the diff before committing it.
+
 ### Page snapshots
 
 `npm run test:pages` seeds fixed test data (`scripts/pages/fixture.ts`) into a temporary database,
@@ -190,7 +199,9 @@ Add a new area as its own file and register it in `scripts/check-access.ts`. A c
 the rule is broken – try it once by breaking the rule on purpose.
 
 For pages, also look at them in a real browser (production build, headless Edge/Chrome or your own):
-no script errors in the console, slideshow, fullscreen view, cart, withdrawal form.
+no script errors in the console, slideshow, fullscreen view, print dialog, cart, menu on a phone,
+withdrawal form, the radio player after consent and the admin preview (`?preview`). The page
+snapshots only see the HTML the server sends, not what the browser modules make of it.
 
 ## Dependencies
 
@@ -205,6 +216,9 @@ no script errors in the console, slideshow, fullscreen view, cart, withdrawal fo
 
 - Small, focused commits with a clear subject: `Area: what changed` (e.g. `Security: …`, `Shop: …`,
   `Refactor: …`, `Docs: …`). The body says why and lists behaviour changes.
+- Larger work goes on its own branch, one branch per topic (e.g. `claude/refactor-08-browser-modules`),
+  one commit per step, and is merged with a merge commit (`git merge --no-ff`), so
+  `git log --first-parent` reads like a list of topics and each topic keeps its steps.
 - Before committing: `npx tsc --noEmit`, `npm test` ("All checks passed." twice), `npm run build`,
   `npm run format:check`.
 - Never commit `.env`, databases (`*.db`) or `media/`.
