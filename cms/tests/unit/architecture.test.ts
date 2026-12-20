@@ -1,4 +1,4 @@
-// The layers of src/ and which way they may depend on each other (ARCHITECTURE.md → Layers).
+// The layers of src/ and which way they may depend on each other (docs/ARCHITECTURE.md → Layers).
 // A failing test here means an import goes the wrong way: move the shared piece down a layer
 // instead of allowing the import.
 import assert from 'node:assert/strict'

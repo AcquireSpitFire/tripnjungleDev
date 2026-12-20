@@ -21,13 +21,14 @@ import sharp, { type OverlayOptions } from 'sharp'
 import type { Media } from '../payload-types'
 import { sizesOf } from '../domain/media-sizes'
 import { watermarkFileName, type WatermarkSettings, type WatermarkSize } from '../domain/watermark'
+import { mediaDir as mediaDirSetting } from '../shared/local-data'
 
 type FileInfo = Pick<Media, 'id' | 'filename' | 'filesize' | 'width' | 'height'>
 
 const DEFAULT_SVG = path.join(process.cwd(), 'src', 'assets', 'watermark-default.svg')
 
 function mediaDir(): string {
-  return path.resolve(process.env.MEDIA_DIR || 'media')
+  return path.resolve(mediaDirSetting())
 }
 
 function watermarkDir(): string {

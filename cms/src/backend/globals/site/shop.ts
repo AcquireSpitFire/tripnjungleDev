@@ -7,7 +7,7 @@ import { COUNTRY_OPTIONS } from '../../../domain/shop/countries'
 export const shopTab: Tab = {
   label: 'Shop',
   description:
-    'Selling prints of the photos (Exhibitions → Images and videos → Prints for sale). Payment through Stripe, e-mails through SMTP (see README). The cart shows everything below before the buyer pays.',
+    'Selling prints of the photos (Exhibitions → Images and videos → Prints for sale). Payment through Stripe, e-mails through SMTP (see docs/OPERATIONS.md). The cart shows everything below before the buyer pays.',
   fields: [
     {
       // Checklist: open or closed for visitors, and what is missing

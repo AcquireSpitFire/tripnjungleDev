@@ -2,7 +2,7 @@
 // in code. The menu, the sitemap and the tiles on the start page are built from it, combined with
 // Site settings → Sections (shown on/off, order, teaser text and image).
 //
-// Add a section: see CONTRIBUTING.md → "Add a section".
+// Add a section: see docs/CONTRIBUTING.md → "Add a section".
 //
 // Server only. Visitors never see a switched-off section: it is not in the menu or the sitemap,
 // and its pages answer 404 (sectionNotFound in src/web/section-pages.ts).

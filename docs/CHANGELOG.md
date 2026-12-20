@@ -1,7 +1,7 @@
 # Changelog
 
 What changed in each release and what to do when updating a running site. Before every update:
-**download a backup of `tripnjungle.db` and `media/`** from the volume (see README → Hosting). Railway
+**download a backup of `tripnjungle.db` and `media/`** from the volume (see OPERATIONS.md → Hosting). Railway
 runs the database migrations automatically when the new version starts (`npm start`).
 
 ## Unreleased – code structure (Clean Code / SOLID)
@@ -25,6 +25,7 @@ change – `git log --first-parent` shows the phases, the merged branch the step
 | 07 Shop | payment behind `PaymentProvider` (Stripe is one adapter), one handler per payment event, e-mails built apart from sending |
 | 08 Browser | ES modules with one entry module per page (`public/js/pages/`), values from the server (`config.js`), styles per area (`public/css/`) |
 | 09 Own API | the pages load from `/api/public/` in their own page format instead of Payload's REST documents |
+| 11 Repository | documents in `docs/`, instructions for AI assistants in `.claude/`, local data in `cms/data/` |
 
 ### What is different on a running site
 
@@ -37,7 +38,22 @@ change – `git log --first-parent` shows the phases, the merged branch the step
 
 ### Updating
 
-Nothing to do: no new settings, no database migration.
+On the server nothing to do: no new settings, no database migration (`DATABASE_URI` and
+`MEDIA_DIR` point at the volume as before).
+
+Locally, the defaults moved to `cms/data/` (`data/tripnjungle.db`, `data/media/`, backups in
+`data/backups/`). An existing `.env` with `DATABASE_URI=file:./tripnjungle.db` and `MEDIA_DIR=media`
+keeps working. To tidy up, stop `npm run dev`, then in `cms/`:
+
+```
+mkdir -p data/backups
+mv tripnjungle.db data/
+mv media data/
+mv tripnjungle.before-repair-*.db data/backups/   # if there are any, also other backups
+```
+
+and set `DATABASE_URI=file:./data/tripnjungle.db` and `MEDIA_DIR=data/media` in `.env` (or delete
+both lines: these are now the defaults).
 
 ## Release 4.2 – the hub: sections, events, radio
 
@@ -167,7 +183,7 @@ Nothing to do: no new settings, no database migration.
 1. Backup first (see above). The migrations add the shop tables and fields, the checkout key and the
    product safety fields, and remove the account lock columns (`login_attempts`, `lock_until`).
 2. Set the new server variables (Railway → Variables): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
-   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `EMAIL_FROM_NAME` – see README →
+   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `EMAIL_FROM_NAME` – see OPERATIONS.md →
    Shop. **The shop stays closed without e-mail sending.**
 3. Every account except admins has to accept the contributor terms (again) on its account page.
 4. Site settings: check the legal notice (Austria: the business purpose should name the sale of prints),

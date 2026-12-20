@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { getRole, loggedInField } from '../access/roles'
 import { serverOnly } from '../fields/server-only'
+import { mediaDir } from '../../shared/local-data'
 import { auditFields, auditHook } from '../audit'
 import { limitPublicQueries } from '../query-limits'
 import { changeMedia, hideFilesFromVisitors, readMedia } from './media/access'
@@ -77,7 +78,7 @@ export const Media: CollectionConfig = {
   },
   upload: {
     // Where the files are stored; when hosting, point it at a persistent volume (MEDIA_DIR)
-    staticDir: process.env.MEDIA_DIR || 'media',
+    staticDir: mediaDir(),
     // Files only from the own computer, no "paste URL": the server would otherwise fetch
     // addresses on behalf of the account
     pasteURL: false,

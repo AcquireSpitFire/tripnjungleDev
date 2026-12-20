@@ -61,7 +61,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	</header>
 
 	<main class="text_page legal_page">
-		<p class="legal_sub">Widerrufsbelehrung · Last updated 18 December 2026</p>
+		<p class="legal_sub">Widerrufsbelehrung · Last updated TODAY</p>
 
 		<section class="withdrawal_box" aria-labelledby="withdraw_title">
 			<h2 id="withdraw_title">Withdraw from your contract here</h2>

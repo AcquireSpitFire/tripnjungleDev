@@ -61,7 +61,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	</header>
 
 	<main class="text_page legal_page">
-		<p class="legal_sub">Datenschutzerklärung · Last updated 18 December 2026</p>
+		<p class="legal_sub">Datenschutzerklärung · Last updated TODAY</p>
 
 		<p>This website shows photo and video exhibitions. It collects as little data as possible: no analytics, no advertising, no cookies for visitors. Data about you is only processed when you order a print, ask for a price or write to us. The following explains what is processed anyway, why, and what your rights are (Art. 13 GDPR).</p>
 

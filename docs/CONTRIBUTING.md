@@ -1,7 +1,9 @@
 # Contributing
 
 How to work on Tripnjungle without breaking it. Start with [ARCHITECTURE.md](ARCHITECTURE.md) for
-the big picture; [README.md](README.md) explains running and operating the site.
+the big picture; [OPERATIONS.md](OPERATIONS.md) explains running and operating the site.
+
+Paths like `src/…`, `scripts/…` or `public/…` are inside `cms/`, the app; the documents are in `docs/`.
 
 ## Setup
 
@@ -74,8 +76,8 @@ Security comes first. Before every change, go through this list:
 **Known trap (drizzle-kit, SQLite):** adding a **relationship** (a column with a foreign key) to an
 **existing** table, or changing a column default, makes the local dev push rebuild the table and
 fail later with "index … already exists". Prefer text/number/checkbox fields or a new table. If it
-happened, `npm run db:repair-dev` fixes the local database (it makes a backup first and checks row
-counts and foreign keys). Production is not affected: it only runs migrations (`npm start`).
+happened, `npm run db:repair-dev` fixes the local database (it makes a backup in `data/backups/`
+first and checks row counts and foreign keys). Production is not affected: it only runs migrations (`npm start`).
 
 When a migration drops a column, the next local `npm run dev` asks whether to accept it – answer
 **y** after reading what it drops.
@@ -221,4 +223,20 @@ snapshots only see the HTML the server sends, not what the browser modules make 
   `git log --first-parent` reads like a list of topics and each topic keeps its steps.
 - Before committing: `npx tsc --noEmit`, `npm test` ("All checks passed." twice), `npm run build`,
   `npm run format:check`.
-- Never commit `.env`, databases (`*.db`) or `media/`.
+- Never commit `.env`, databases (`*.db`) or the local data in `cms/data/` (git ignores all of it but
+  its README).
+
+## Instructions for AI assistants
+
+All of them live in `.claude/` at the repository root, so they are found in one place and new ones
+do not end up scattered across the repository:
+
+- `.claude/CLAUDE.md`: what an assistant reads first (short; points to these documents)
+- `.claude/rules/<topic>.md`: rules on one topic; frontmatter `paths:` limits a rule to matching
+  files (e.g. `nextjs.md` for `cms/**`). Every `.md` in `rules/` is loaded, so put nothing else there.
+- `.claude/skills/<name>/SKILL.md`: skills, each in its own folder with its files
+- `.claude/agents/<name>.md`: subagents
+- `.claude/settings.json`: shared settings; `.claude/settings.local.json` is personal and ignored
+
+There is no `AGENTS.md`: `agentRules: false` in `cms/next.config.ts` stops `next dev` from writing
+one into `cms/`. Start Claude Code in the repository root.

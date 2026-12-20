@@ -22,6 +22,7 @@ import fs from 'fs'
 import path from 'path'
 
 import { requireConfirmation } from './confirm'
+import { BACKUP_FOLDER, databaseUri } from '../src/shared/local-data'
 
 // Skip the automatic push while starting Payload (it is what fails)
 process.env.PAYLOAD_MIGRATING = 'true'
@@ -39,7 +40,7 @@ type Adapter = {
 }
 
 function databaseFile(): string | null {
-  const uri = process.env.DATABASE_URI || 'file:./tripnjungle.db'
+  const uri = databaseUri()
 
   return uri.startsWith('file:') ? path.resolve(uri.slice('file:'.length).split('?')[0]) : null
 }
@@ -115,9 +116,13 @@ async function run() {
 
   requireConfirmation('\nRepair the schema of the local database')
 
-  const backup =
-    file.replace(/\.db$/, '') +
-    `.before-repair-${new Date().toISOString().replace(/[:.]/g, '-')}.db`
+  // data/backups/tripnjungle.before-repair-<time>.db (next to the database)
+  const backupDir = path.join(path.dirname(file), BACKUP_FOLDER)
+  const backup = path.join(
+    backupDir,
+    path.basename(file, '.db') +
+      `.before-repair-${new Date().toISOString().replace(/[:.]/g, '-')}.db`,
+  )
   const tables = async () =>
     (
       await adapter.execute({
@@ -144,6 +149,7 @@ async function run() {
   const columnsOf = async (table: string) =>
     new Set((await sql(`PRAGMA table_info(\`${table}\`)`)).rows.map((row) => String(row.name)))
 
+  fs.mkdirSync(backupDir, { recursive: true })
   fs.copyFileSync(file, backup)
   console.log(`Backup: ${backup}`)
 

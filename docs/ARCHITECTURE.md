@@ -1,7 +1,9 @@
 # Architecture
 
 How Tripnjungle is built, for everyone who works on the code. Running and operating the site:
-[README.md](README.md). How to work on it safely: [CONTRIBUTING.md](CONTRIBUTING.md).
+[OPERATIONS.md](OPERATIONS.md). How to work on it safely: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Paths like `src/…`, `scripts/…` or `public/…` are inside `cms/`, the app; the documents are in `docs/`.
 
 ## In one paragraph
 
@@ -265,6 +267,8 @@ uses the list stays as it is:
 ## Folder map
 
 ```
+.claude/                     instructions for AI assistants: CLAUDE.md, rules/, skills/, agents/
+docs/                        documentation (this file, CONTRIBUTING, OPERATIONS, CHANGELOG)
 cms/
   src/
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots
@@ -299,6 +303,7 @@ cms/
     payload-types.ts         generated types of all collections and globals
     proxy.ts                 rate limits (Next.js proxy = middleware)
   public/                    css/, js/, favicon, OG image
+  data/                      local data, ignored by git: tripnjungle.db, media/, backups/ (data/README.md)
   scripts/                   check-access.ts (+ access/), check-pages.ts (+ pages/), maintenance scripts
   tests/unit/                unit tests (node:test), including the layer rules
 ```

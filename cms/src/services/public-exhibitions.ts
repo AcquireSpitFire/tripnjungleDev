@@ -1,5 +1,5 @@
 // The exhibitions as an anonymous visitor sees them – the only way the pages load exhibitions, so
-// a page can never show what a visitor may not see (CONTRIBUTING.md → Security checklist).
+// a page can never show what a visitor may not see (docs/CONTRIBUTING.md → Security checklist).
 import type { Payload, Where } from 'payload'
 
 import type { Exhibition, User } from '../payload-types'
