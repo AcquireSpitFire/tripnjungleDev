@@ -268,6 +268,7 @@ uses the list stays as it is:
 
 ```
 .claude/                     instructions for AI assistants: CLAUDE.md, rules/, skills/, agents/
+AGENTS.md                    only points other assistants to .claude/
 docs/                        documentation (this file, CONTRIBUTING, OPERATIONS, CHANGELOG)
 cms/
   src/

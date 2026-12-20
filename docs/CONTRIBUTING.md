@@ -238,5 +238,7 @@ do not end up scattered across the repository:
 - `.claude/agents/<name>.md`: subagents
 - `.claude/settings.json`: shared settings; `.claude/settings.local.json` is personal and ignored
 
-There is no `AGENTS.md`: `agentRules: false` in `cms/next.config.ts` stops `next dev` from writing
-one into `cms/`. Start Claude Code in the repository root.
+`AGENTS.md` in the repository root is for other assistants (Codex, Cursor, Copilot …): it only
+points to `.claude/`, so the instructions stay in one place. `agentRules: false` in
+`cms/next.config.ts` stops `next dev` from writing a second `AGENTS.md` into `cms/`. Start Claude
+Code in the repository root.
