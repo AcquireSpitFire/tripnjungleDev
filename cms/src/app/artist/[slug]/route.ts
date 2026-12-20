@@ -58,7 +58,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     // The target comes from the admin: managers, and the artist account of this profile.
     // So an artist account can point its own page anywhere (https only, CR/LF impossible).
     // Accepted on purpose: every artist account is known personally and the pages are
-    // checked (README, "Security notes").
+    // checked (docs/OPERATIONS.md, "Security notes").
     return target
       ? new Response(null, {
           status: 302,

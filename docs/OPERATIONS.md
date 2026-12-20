@@ -3,7 +3,7 @@
 Payload 3 (admin + REST API) with SQLite; Next.js serves the frontend. The site starts empty:
 all exhibitions, posters, photos and videos come from the admin panel.
 
-This README is about running and using the site. For working on the code:
+This guide is about running and using the site. For working on the code:
 [ARCHITECTURE.md](ARCHITECTURE.md) (how it is built, where to change what),
 [CONTRIBUTING.md](CONTRIBUTING.md) (setup, security checklist, schema changes, tests) and
 [CHANGELOG.md](CHANGELOG.md) (releases and what to do when updating).

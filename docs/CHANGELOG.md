@@ -1,7 +1,7 @@
 # Changelog
 
 What changed in each release and what to do when updating a running site. Before every update:
-**download a backup of `tripnjungle.db` and `media/`** from the volume (see README → Hosting). Railway
+**download a backup of `tripnjungle.db` and `media/`** from the volume (see OPERATIONS.md → Hosting). Railway
 runs the database migrations automatically when the new version starts (`npm start`).
 
 ## Unreleased – code structure (Clean Code / SOLID)
@@ -167,7 +167,7 @@ Nothing to do: no new settings, no database migration.
 1. Backup first (see above). The migrations add the shop tables and fields, the checkout key and the
    product safety fields, and remove the account lock columns (`login_attempts`, `lock_until`).
 2. Set the new server variables (Railway → Variables): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
-   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `EMAIL_FROM_NAME` – see README →
+   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `EMAIL_FROM_NAME` – see OPERATIONS.md →
    Shop. **The shop stays closed without e-mail sending.**
 3. Every account except admins has to accept the contributor terms (again) on its account page.
 4. Site settings: check the legal notice (Austria: the business purpose should name the sale of prints),

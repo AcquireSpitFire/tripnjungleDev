@@ -1,7 +1,9 @@
 # Contributing
 
 How to work on Tripnjungle without breaking it. Start with [ARCHITECTURE.md](ARCHITECTURE.md) for
-the big picture; [README.md](README.md) explains running and operating the site.
+the big picture; [OPERATIONS.md](OPERATIONS.md) explains running and operating the site.
+
+Paths like `src/…`, `scripts/…` or `public/…` are inside `cms/`, the app; the documents are in `docs/`.
 
 ## Setup
 

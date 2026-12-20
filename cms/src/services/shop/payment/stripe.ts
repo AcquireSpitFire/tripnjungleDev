@@ -90,7 +90,7 @@ export const stripeProvider: PaymentProvider = {
     {
       label: 'Stripe secret key (STRIPE_SECRET_KEY)',
       ok: Boolean(process.env.STRIPE_SECRET_KEY),
-      hint: 'Server variable (Railway → Variables, locally cms/.env), then restart. See README → Shop.',
+      hint: 'Server variable (Railway → Variables, locally cms/.env), then restart. See docs/OPERATIONS.md → Shop.',
     },
     {
       label: 'Stripe webhook secret (STRIPE_WEBHOOK_SECRET)',

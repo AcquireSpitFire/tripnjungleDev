@@ -1,7 +1,9 @@
 # Architecture
 
 How Tripnjungle is built, for everyone who works on the code. Running and operating the site:
-[README.md](README.md). How to work on it safely: [CONTRIBUTING.md](CONTRIBUTING.md).
+[OPERATIONS.md](OPERATIONS.md). How to work on it safely: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Paths like `src/…`, `scripts/…` or `public/…` are inside `cms/`, the app; the documents are in `docs/`.
 
 ## In one paragraph
 
