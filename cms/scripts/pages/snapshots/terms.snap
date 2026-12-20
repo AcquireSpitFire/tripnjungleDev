@@ -61,7 +61,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	</header>
 
 	<main class="text_page legal_page">
-		<p class="legal_sub">AGB · Last updated 18 December 2026</p>
+		<p class="legal_sub">AGB · Last updated TODAY</p>
 		<h2>1. Scope</h2>
 <p>These terms apply to all orders of prints placed on http://localhost:3000 between Pages Operator (“we”, details in the legal notice: http://localhost:3000/imprint) and the buyer. Consumers are persons who conclude the contract for purposes outside their trade, business or profession.</p>
 <h2>2. Conclusion of the contract</h2>

@@ -18,6 +18,17 @@ import { seedFixture } from './pages/fixture'
 const SNAPSHOT_DIR = path.join(process.cwd(), 'scripts', 'pages', 'snapshots')
 const update = process.argv.includes('--update')
 
+// Today as the pages write it: "2026-12-20" and "20 December 2026", in Vienna and in UTC
+const TODAY_PATTERN = new RegExp(
+  [...new Set(['Europe/Vienna', 'UTC'])]
+    .flatMap((timeZone) => [
+      new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date()),
+      new Intl.DateTimeFormat('en-GB', { timeZone, dateStyle: 'long' }).format(new Date()),
+    ])
+    .join('|'),
+  'g',
+)
+
 // What changes between two runs without anybody changing the code
 function normalize(text: string): string {
   // Ids of array rows (gallery, prints …) are random: numbered in the order they appear
@@ -37,6 +48,8 @@ function normalize(text: string): string {
       .replace(/\/(css|js)\/v-[a-z0-9]+\//g, '/$1/v-VERSION/')
       // createdAt / updatedAt (sitemap lastmod, JSON answers)
       .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/g, 'TIMESTAMP')
+      // The day of the run: the test data is created today ("Last updated …", sitemap lastmod)
+      .replace(TODAY_PATTERN, 'TODAY')
   )
 }
 
