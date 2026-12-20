@@ -224,3 +224,18 @@ snapshots only see the HTML the server sends, not what the browser modules make 
 - Before committing: `npx tsc --noEmit`, `npm test` ("All checks passed." twice), `npm run build`,
   `npm run format:check`.
 - Never commit `.env`, databases (`*.db`) or `media/`.
+
+## Instructions for AI assistants
+
+All of them live in `.claude/` at the repository root, so they are found in one place and new ones
+do not end up scattered across the repository:
+
+- `.claude/CLAUDE.md`: what an assistant reads first (short; points to these documents)
+- `.claude/rules/<topic>.md`: rules on one topic; frontmatter `paths:` limits a rule to matching
+  files (e.g. `nextjs.md` for `cms/**`). Every `.md` in `rules/` is loaded, so put nothing else there.
+- `.claude/skills/<name>/SKILL.md`: skills, each in its own folder with its files
+- `.claude/agents/<name>.md`: subagents
+- `.claude/settings.json`: shared settings; `.claude/settings.local.json` is personal and ignored
+
+There is no `AGENTS.md`: `agentRules: false` in `cms/next.config.ts` stops `next dev` from writing
+one into `cms/`. Start Claude Code in the repository root.

@@ -267,6 +267,8 @@ uses the list stays as it is:
 ## Folder map
 
 ```
+.claude/                     instructions for AI assistants: CLAUDE.md, rules/, skills/, agents/
+docs/                        documentation (this file, CONTRIBUTING, OPERATIONS, CHANGELOG)
 cms/
   src/
     app/                     route handlers: pages (/, /exhibition/…, /cart …), /shop/*, sitemap, robots

@@ -9,6 +9,9 @@ const dirname = path.dirname(__filename)
 const nextConfig: NextConfig = {
   // No "X-Powered-By: Next.js" (tells attackers what to try)
   poweredByHeader: false,
+  // `next dev` would otherwise write Next.js rules for AI assistants into cms/AGENTS.md; all
+  // instructions for assistants live in .claude/ at the repository root (.claude/rules/nextjs.md)
+  agentRules: false,
   // No image optimizer (/_next/image): the site does not use next/image (the media sizes are
   // generated on upload), and an optimizer would keep its own copies of files whose delivery
   // depends on the login (locked media, originals).

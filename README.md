@@ -7,6 +7,7 @@ photos for sale.
 | --- | --- |
 | [`cms/`](cms/) | the app (Payload CMS + Next.js): code, tests, configuration |
 | [`docs/`](docs/) | documentation for people working on or with the site |
+| [`.claude/`](.claude/) | instructions for AI assistants (Claude Code): rules, skills, agents – start Claude Code here, in the repository root |
 
 Documentation:
 
