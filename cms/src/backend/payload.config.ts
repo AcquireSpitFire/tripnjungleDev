@@ -16,6 +16,7 @@ import { PriceRequests } from './collections/PriceRequests'
 import { RadioSettings } from './globals/RadioSettings'
 import { Site } from './globals/Site'
 import { SITE_NAME, serverUrl } from '../shared/site-identity'
+import { databaseUri } from '../shared/local-data'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -113,7 +114,7 @@ export default buildConfig({
   },
   db: sqliteAdapter({
     client: {
-      url: process.env.DATABASE_URI || 'file:./tripnjungle.db',
+      url: databaseUri(),
     },
     // Production: tables come from src/backend/migrations ("payload migrate" before the start),
     // development: the schema is adjusted automatically (push)

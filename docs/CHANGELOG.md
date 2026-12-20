@@ -25,6 +25,7 @@ change – `git log --first-parent` shows the phases, the merged branch the step
 | 07 Shop | payment behind `PaymentProvider` (Stripe is one adapter), one handler per payment event, e-mails built apart from sending |
 | 08 Browser | ES modules with one entry module per page (`public/js/pages/`), values from the server (`config.js`), styles per area (`public/css/`) |
 | 09 Own API | the pages load from `/api/public/` in their own page format instead of Payload's REST documents |
+| 11 Repository | documents in `docs/`, instructions for AI assistants in `.claude/`, local data in `cms/data/` |
 
 ### What is different on a running site
 
@@ -37,7 +38,22 @@ change – `git log --first-parent` shows the phases, the merged branch the step
 
 ### Updating
 
-Nothing to do: no new settings, no database migration.
+On the server nothing to do: no new settings, no database migration (`DATABASE_URI` and
+`MEDIA_DIR` point at the volume as before).
+
+Locally, the defaults moved to `cms/data/` (`data/tripnjungle.db`, `data/media/`, backups in
+`data/backups/`). An existing `.env` with `DATABASE_URI=file:./tripnjungle.db` and `MEDIA_DIR=media`
+keeps working. To tidy up, stop `npm run dev`, then in `cms/`:
+
+```
+mkdir -p data/backups
+mv tripnjungle.db data/
+mv media data/
+mv tripnjungle.before-repair-*.db data/backups/   # if there are any, also other backups
+```
+
+and set `DATABASE_URI=file:./data/tripnjungle.db` and `MEDIA_DIR=data/media` in `.env` (or delete
+both lines: these are now the defaults).
 
 ## Release 4.2 – the hub: sections, events, radio
 

@@ -18,6 +18,8 @@ npm run dev
 ```
 
 - Frontend: http://localhost:3000/
+- Local data (database, uploads, backups) is in `cms/data/` and never committed:
+  see [cms/data/README.md](../cms/data/README.md)
 - Admin: http://localhost:3000/admin (create the admin user on the first visit)
 
 ## Managing content
@@ -401,7 +403,7 @@ Have the privacy text on Spotify and SoundCloud checked as well.
 
 One-time setup, about an hour. Everything else happens in the admin afterwards.
 
-1. Commit everything and push it to GitHub (`.env`, `*.db` and `media/` stay out via .gitignore).
+1. Commit everything and push it to GitHub (`.env`, `*.db` and `cms/data/` stay out via .gitignore).
 2. Sign in at railway.com, **New Project → Deploy from GitHub repo**, pick this repo.
 3. In the service under **Settings**:
    - **Root Directory: `cms`** (otherwise Railway finds no package.json)
@@ -439,7 +441,8 @@ migrations change and what to set up afterwards. Always download a backup first.
 
 **Backup:** Railway does not keep permanent volume backups automatically. Daily snapshots can be enabled
 under Volume → Backups (paid). In addition, download `tripnjungle.db` and `media/` from the volume now
-and then (Railway CLI: `railway ssh` or volume download).
+and then (Railway CLI: `railway ssh` or volume download) and keep them locally in a dated folder under
+`cms/data/backups/` (e.g. `cms/data/backups/2026-12-20-railway/`), which git ignores.
 
 **Cost:** Hobby plan about 5 USD/month including credit; the site uses little of it.
 

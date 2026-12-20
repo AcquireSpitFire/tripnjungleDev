@@ -7,6 +7,6 @@
 - A finished topic branch is merged back with a merge commit (`git merge --no-ff`), so
   `git log --first-parent` reads like a list of topics.
 - No pull request unless asked for.
-- Never commit `.env`, databases (`*.db`) or `media/`.
+- Never commit `.env`, databases (`*.db`) or the local data in `cms/data/` (only its README).
 - Ask before adding a package or an external service. Never run `npm audit fix --force`.
 - Code, comments and documentation are in English.

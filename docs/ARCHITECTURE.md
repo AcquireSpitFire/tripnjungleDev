@@ -303,6 +303,7 @@ cms/
     payload-types.ts         generated types of all collections and globals
     proxy.ts                 rate limits (Next.js proxy = middleware)
   public/                    css/, js/, favicon, OG image
+  data/                      local data, ignored by git: tripnjungle.db, media/, backups/ (data/README.md)
   scripts/                   check-access.ts (+ access/), check-pages.ts (+ pages/), maintenance scripts
   tests/unit/                unit tests (node:test), including the layer rules
 ```

@@ -76,8 +76,8 @@ Security comes first. Before every change, go through this list:
 **Known trap (drizzle-kit, SQLite):** adding a **relationship** (a column with a foreign key) to an
 **existing** table, or changing a column default, makes the local dev push rebuild the table and
 fail later with "index … already exists". Prefer text/number/checkbox fields or a new table. If it
-happened, `npm run db:repair-dev` fixes the local database (it makes a backup first and checks row
-counts and foreign keys). Production is not affected: it only runs migrations (`npm start`).
+happened, `npm run db:repair-dev` fixes the local database (it makes a backup in `data/backups/`
+first and checks row counts and foreign keys). Production is not affected: it only runs migrations (`npm start`).
 
 When a migration drops a column, the next local `npm run dev` asks whether to accept it – answer
 **y** after reading what it drops.
@@ -223,7 +223,8 @@ snapshots only see the HTML the server sends, not what the browser modules make 
   `git log --first-parent` reads like a list of topics and each topic keeps its steps.
 - Before committing: `npx tsc --noEmit`, `npm test` ("All checks passed." twice), `npm run build`,
   `npm run format:check`.
-- Never commit `.env`, databases (`*.db`) or `media/`.
+- Never commit `.env`, databases (`*.db`) or the local data in `cms/data/` (git ignores all of it but
+  its README).
 
 ## Instructions for AI assistants
 
