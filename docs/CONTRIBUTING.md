@@ -235,6 +235,11 @@ do not end up scattered across the repository:
 - `.claude/rules/<topic>.md`: rules on one topic; frontmatter `paths:` limits a rule to matching
   files (e.g. `nextjs.md` for `cms/**`). Every `.md` in `rules/` is loaded, so put nothing else there.
 - `.claude/skills/<name>/SKILL.md`: skills, each in its own folder with its files
+  - `architecture`: where new code goes (layers, extension points, tests that prove it)
+  - `git-workflow`: topic branch, one commit per change, checks, merge commit, push
+  - `web-security`: review of a change against the security checklist
+  - `seo`: titles, robots, Open Graph, JSON-LD, sitemap of a page
+  - `web-design`: the look, where CSS goes, accessibility, checking at desktop and phone width
 - `.claude/agents/<name>.md`: subagents
 - `.claude/settings.json`: shared settings; `.claude/settings.local.json` is personal and ignored
 
