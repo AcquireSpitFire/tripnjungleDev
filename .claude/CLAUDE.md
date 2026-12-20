@@ -16,7 +16,9 @@ snapshots), `npm run build` and `npm run format:check`.
 ## Where instructions for AI assistants go
 
 Everything that tells an AI assistant how to work on this repository lives in `.claude/` at the
-repository root, nowhere else (not in the root, not in `cms/` or `docs/`):
+repository root, nowhere else (not in the root, not in `cms/` or `docs/`). The only exception is
+`AGENTS.md` in the root: it is read by other assistants (Codex, Cursor, Copilot …) and only points
+here, so keep it that short.
 
 | What | Where |
 | --- | --- |
