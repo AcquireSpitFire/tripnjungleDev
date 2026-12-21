@@ -6,12 +6,13 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { getPayload } from 'payload'
 
-import config from '../src/payload.config'
+import config from '../src/backend/payload.config'
+import { mediaDir as mediaDirSetting } from '../src/shared/local-data'
 import { requireConfirmation } from './confirm'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-// Same folder as Media.ts (staticDir): MEDIA_DIR, otherwise cms/media
-const mediaDir = path.resolve(dirname, '..', process.env.MEDIA_DIR || 'media')
+// Same folder as Media.ts (staticDir): MEDIA_DIR, otherwise cms/data/media
+const mediaDir = path.resolve(dirname, '..', mediaDirSetting())
 
 async function run() {
   requireConfirmation(

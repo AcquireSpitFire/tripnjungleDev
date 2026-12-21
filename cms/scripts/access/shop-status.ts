@@ -2,13 +2,13 @@
 import type { AnyDoc, Context } from './context'
 
 export async function checkShopStatus(t: Context): Promise<void> {
-  const { payload, as, check } = t
+  const { payload, check } = t
   const { admin, createLocalReq, manager, offersRoute } = t.f
 
   // ---------- Shop: status in the Site settings, prints in the preview ----------
   console.log('Shop – status and preview')
 
-  const { Site: SiteGlobal } = await import('../../src/globals/Site')
+  const { Site: SiteGlobal } = await import('../../src/backend/globals/Site')
   const statusEndpoint = (SiteGlobal.endpoints as AnyDoc[]).find(
     (endpoint) => endpoint.path === '/shop-status',
   )

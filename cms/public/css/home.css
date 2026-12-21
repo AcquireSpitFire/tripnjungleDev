@@ -1,0 +1,158 @@
+/* ---------- Home page (index.html) ---------- */
+
+/* The home page is the hub (<html class="hub">): the poster of what comes next, "Coming up" and
+   the tiles of the sections. It scrolls like every page. */
+
+/* Poster of the next exhibition or event (portrait). It fills the first screen. */
+
+.poster {
+  --poster-max-height: max(20rem, 100svh - 12rem);   /* space below title and welcome text */
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* reserve the space before the image has loaded (ratio about 1 : 1.41) */
+  min-height: min(var(--poster-max-height), (100vw - 2 * var(--page-pad)) * 1.41);
+  margin-bottom: 3rem;
+}
+
+.poster a,
+.poster .poster_locked {
+  display: block;
+}
+
+.poster img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--page-pad));
+  max-height: var(--poster-max-height);
+  aspect-ratio: auto;
+}
+
+/* All upcoming posters below the slideshow, sorted by date */
+
+.upcoming {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: 3rem;
+}
+
+.upcoming a,
+.upcoming .poster_locked {
+  display: block;
+}
+
+.upcoming img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.upcoming_caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* "Coming up" below the slideshow: heading, posters, link to all events */
+.coming_up {
+  margin-top: 4rem;
+}
+
+.coming_up .upcoming {
+  margin-top: 1.5rem;
+}
+
+/* An event without poster: its title on a poster-shaped surface */
+.upcoming_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1.41;
+  padding: 1rem;
+  background: var(--frame);
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.coming_up_all {
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Phones: "Coming up" as one row of posters to swipe through – large enough to read, about one
+   and a half visible so it is clear there is more – so many posters never push "Explore" far down */
+@media (max-width: 600px) {
+  .coming_up .upcoming {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--page-pad));
+    padding: 0 var(--page-pad) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-pad);
+    scrollbar-width: none;
+  }
+
+  .coming_up .upcoming::-webkit-scrollbar {
+    display: none;
+  }
+
+  .coming_up .upcoming > * {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+  }
+
+  .coming_up .upcoming_caption {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* "Explore": one tile per section (teaser image, name, teaser text) */
+.sections {
+  margin-top: 4rem;
+}
+
+.tile_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: 1.5rem;
+}
+
+.tile {
+  display: block;
+}
+
+.tile img,
+.tile_placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--frame);
+}
+
+.tile_title {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tile_text {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}

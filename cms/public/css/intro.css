@@ -1,0 +1,89 @@
+/* ---------- Intro video (overlay before the exhibition) ---------- */
+
+/* Overlay over the whole page: 16:9 video centered, below it the title and
+   the "Continue to exhibition" button (only when public) */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem var(--page-pad);
+  background: rgba(0, 0, 0, 0.96);
+}
+
+/* As wide as allows video + title + button to fit the screen height */
+.intro_inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, (100vh - 12rem) * 16 / 9);
+}
+
+.intro_player_box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--frame);
+}
+
+.intro_player_box iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.intro_title {
+  margin: 1rem 0 0.75rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-align: center;
+}
+
+.intro_actions {
+  min-height: 2.5rem;
+  text-align: center;
+}
+
+.intro_button {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--muted);
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.intro_button:hover,
+.intro_button:focus-visible {
+  border-color: var(--text);
+}
+
+.intro_locked {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Error message in place of the video */
+.intro_player_box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro_error {
+  max-width: 40ch;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+}

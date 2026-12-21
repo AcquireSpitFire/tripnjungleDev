@@ -175,7 +175,7 @@ export async function checkEvents(t: Context): Promise<void> {
     },
     ...as(eventManager),
   })
-  const { findUpcomingEvents } = await import('../../src/lib/events')
+  const { findUpcomingEvents } = await import('../../src/services/events')
   const upcoming = (await findUpcomingEvents(payload)).map((event) => event.slug)
 
   check(
@@ -188,7 +188,7 @@ export async function checkEvents(t: Context): Promise<void> {
   )
 
   const { GET: eventsPage } = await import('../../src/app/events/route')
-  const html = await (await eventsPage()).text()
+  const html = await (await eventsPage(new Request('http://localhost/events'), {})).text()
 
   check(
     'the events page carries the published events as structured data',
@@ -200,7 +200,7 @@ export async function checkEvents(t: Context): Promise<void> {
 
   check(
     'robots.txt lets search engines load the events',
-    (await robots().text()).includes('Allow: /api/events'),
+    (await robots().text()).includes('Allow: /api/public/'),
   )
 
   // Deleting a published event locks its poster again

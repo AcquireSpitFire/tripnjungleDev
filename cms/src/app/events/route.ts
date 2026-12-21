@@ -1,27 +1,19 @@
-// /events: serves src/templates/events.html with JSON-LD of everything that is coming up – the
-// published events (src/collections/Events.ts) and the upcoming exhibitions, sorted by date.
-// The list itself is rendered by public/js/events.js.
-// Section "events" (src/lib/sections.ts): 404 while it is switched off.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import { eventItemJsonLd, findUpcomingEvents } from '@/lib/events'
-import { htmlResponse, renderTemplate } from '@/lib/render-template'
-import { sectionNotFound, sectionPageValues } from '@/lib/sections'
-import { jsonLdScript, ogImageValues } from '@/lib/page'
-import { eventJsonLd, findPublicExhibitions, hasUpcomingDate } from '@/lib/seo'
-import { SITE_NAME, serverUrl } from '@/lib/site-identity'
+// /events: serves src/web/templates/events.html with JSON-LD of everything that is coming up – the
+// published events (src/backend/collections/Events.ts) and the upcoming exhibitions, sorted by date.
+// The list itself is rendered by public/js/pages/events.js.
+// Section "events" (src/domain/sections.ts): 404 while it is switched off.
+import { findUpcomingEvents } from '@/services/events'
+import { htmlResponse, renderTemplate } from '@/web/render-template'
+import { sectionRoute } from '@/web/section-pages'
+import { jsonLdScript, ogImageValues } from '@/web/page'
+import { findPublicExhibitions } from '@/services/public-exhibitions'
+import { hasUpcomingDate } from '@/domain/exhibitions'
+import { eventItemJsonLd, eventJsonLd } from '@/web/seo'
+import { SITE_NAME, serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
-  const payload = await getPayload({ config: configPromise })
-  const nav = await sectionPageValues(payload, 'events')
-
-  if (!nav) {
-    return sectionNotFound()
-  }
-
+export const GET = sectionRoute('events', async ({ payload, nav }) => {
   const base = serverUrl()
   const [exhibitions, events] = await Promise.all([
     findPublicExhibitions(payload),
@@ -29,7 +21,7 @@ export async function GET() {
   ])
   const items = [
     ...exhibitions
-      .filter(hasUpcomingDate)
+      .filter((exhibition) => hasUpcomingDate(exhibition))
       .map((exhibition) => ({ date: exhibition.date || '', data: eventJsonLd(exhibition, base) })),
     ...events.map((event) => ({ date: event.date, data: eventItemJsonLd(event, base) })),
   ].sort((a, b) => a.date.localeCompare(b.date))
@@ -58,4 +50,4 @@ export async function GET() {
       jsonLd,
     }),
   )
-}
+})

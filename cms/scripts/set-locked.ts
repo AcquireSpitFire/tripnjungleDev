@@ -3,7 +3,7 @@
 // Prints which media are locked afterwards.
 import { getPayload } from 'payload'
 
-import config from '../src/payload.config'
+import config from '../src/backend/payload.config'
 import { positionalArgs, requireConfirmation } from './confirm'
 
 async function run() {

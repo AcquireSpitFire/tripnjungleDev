@@ -1,0 +1,83 @@
+/* ---------- Phone (narrow screens) ---------- */
+
+@media (max-width: 600px) {
+  /* Smaller arrows */
+  .nav {
+    font-size: 1.5rem;
+    padding: 0.25rem;
+  }
+
+  /* Click areas end exactly at the screen edge (= page margin of body),
+     so the page never gets wider than the screen */
+  .prev::before {
+    left: calc(-1 * var(--page-pad));
+  }
+
+  .next::before {
+    right: calc(-1 * var(--page-pad));
+  }
+
+  /* Gallery images full width */
+  main {
+    --gallery-item-width: 100%;
+  }
+
+  /* Exhibition slideshow: no arrows (swipe), full width */
+  .exhibition_slideshow {
+    grid-template-columns: 1fr;
+  }
+
+  .exhibition_slideshow .nav {
+    display: none;
+  }
+
+  .exhibition_slideshow .slide_content > * {
+    width: 100%;
+  }
+
+  /* Gallery: all images stacked for scrolling down (instead of a strip) */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+
+  /* Images in their own aspect ratio instead of the 3:2 box. The figure is as
+     wide as the image: full width, but at most so wide that the image is not
+     taller than 85 % of the screen (only affects portrait images).
+     That keeps the caption aligned right below the image. */
+  .gallery > figure[style*="--ratio"] {
+    width: min(100%, 85svh * var(--ratio));
+    justify-self: center;
+  }
+
+  .gallery > figure[style*="--ratio"] img {
+    aspect-ratio: var(--ratio);
+  }
+
+  /* Lists: one column */
+  .card_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .event_posters a,
+  .event_posters .poster_locked {
+    max-width: none;
+  }
+
+  /* Intro: video full width */
+  .intro {
+    padding: 3rem 0;
+  }
+
+}
+
+
+/* (Sections 8 and 9 held the one-screen home layout of release 3, removed in 4.2.) */

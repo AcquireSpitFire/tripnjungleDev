@@ -38,7 +38,8 @@ export async function checkShopCheckout(t: Context): Promise<void> {
 
   const requestPrintId: string = shopRow.prints[1].id
   const nonePrintId: string = shopRow.prints[2].id
-  const { findOffers, offerKey, parseCartItems } = await import('../../src/lib/shop/catalog')
+  const { findOffers } = await import('../../src/services/shop/catalog')
+  const { offerKey, parseCartItems } = await import('../../src/domain/shop/offers')
   const offers = await findOffers(payload, ['shop-one'])
   const photoId = String(shopImage.id)
   const offerA3 = offers.get(offerKey('shop-one', photoId, printId))
@@ -92,9 +93,9 @@ export async function checkShopCheckout(t: Context): Promise<void> {
     overrideAccess: true,
   })
 
-  const { getShopSettings } = await import('../../src/lib/shop/settings')
-  const { quoteCart } = await import('../../src/lib/shop/checkout')
-  const { countTaken } = await import('../../src/lib/shop/stock')
+  const { getShopSettings } = await import('../../src/services/shop/settings')
+  const { quoteCart } = await import('../../src/services/shop/checkout')
+  const { countTaken } = await import('../../src/services/shop/stock')
   const shopSettings = await getShopSettings(payload)
   const cart = (print: string, quantity: number) => [
     { exhibition: 'shop-one', photo: photoId, print, quantity },
@@ -377,9 +378,9 @@ export async function checkShopCheckout(t: Context): Promise<void> {
   )
   check('the shop limits do not block the login', (await attempt('203.0.113.21')) !== 429)
 
-  // Running checkouts per connection, release when coming back from Stripe (src/lib/shop/hold.ts)
-  const { holdCopies } = await import('../../src/lib/shop/checkout')
-  const { holdKeyFor, releaseValue } = await import('../../src/lib/shop/hold')
+  // Running checkouts per connection, release when coming back from Stripe (src/services/shop/hold.ts)
+  const { holdCopies } = await import('../../src/services/shop/checkout')
+  const { holdKeyFor, releaseValue } = await import('../../src/services/shop/hold')
   const holdImage: AnyDoc = await payload.create({
     collection: 'media',
     data: { alt: 'H', rightsConfirmed: true },

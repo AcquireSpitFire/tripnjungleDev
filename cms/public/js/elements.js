@@ -1,12 +1,10 @@
 // Building blocks for page elements: images in a suitable size, posters, the artist credit,
 // paragraphs.
-//
-// Needs:    data.js (SIZE_ORDER, isLocked, getExhibitionLink, getYouTubeId)
-// Provides: getImageUrl, setImageSources, preloadExhibitionImages, createPosterElement,
-//           createArtistCredit, createParagraph
+
+import { SIZE_ORDER, getExhibitionLink, getYouTubeId, isLocked } from "./data.js";
 
 // URL of a size, falling back to the next larger one or the original
-function getImageUrl(media, size) {
+export function getImageUrl(media, size) {
   if (!media) {
     return "";
   }
@@ -29,7 +27,7 @@ function getImageUrl(media, size) {
 //   sizes: HTML "sizes" attribute for responsive selection, e.g. "(max-width: 600px) 100vw, 50vw"
 //   lazy:  true → loading="lazy"
 //   priority: true → fetchpriority="high" (first visible image)
-function setImageSources(image, media, options = {}) {
+export function setImageSources(image, media, options = {}) {
   const size = options.size || "medium";
   const chosen = media.sizes?.[size];
 
@@ -67,7 +65,7 @@ function setImageSources(image, media, options = {}) {
 
 // Pull the images of an exhibition into the browser cache ahead of time
 // (the first gallery items), e.g. while the intro video is playing
-function preloadExhibitionImages(exhibition, count = 6) {
+export function preloadExhibitionImages(exhibition, count = 6) {
   const items = [...(exhibition.gallery || [])]
     .filter((item) => item && item.type === "image")
     .slice(0, count);
@@ -85,7 +83,7 @@ function preloadExhibitionImages(exhibition, count = 6) {
 //   with intro video    → <a data-intro data-id> (intro.js opens the overlay)
 //   without video       → <a> straight to the exhibition
 // options: { altText, size, sizes, lazy, priority } as in setImageSources
-function createPosterElement(exhibition, poster, options = {}) {
+export function createPosterElement(exhibition, poster, options = {}) {
   const image = document.createElement("img");
 
   setImageSources(image, poster, { size: "medium", ...options });
@@ -112,7 +110,7 @@ function createPosterElement(exhibition, poster, options = {}) {
 }
 
 // "by A, B & C" with links to the artist pages, as a DocumentFragment
-function createArtistCredit(artists) {
+export function createArtistCredit(artists) {
   const fragment = document.createDocumentFragment();
 
   fragment.append("by ");
@@ -133,7 +131,7 @@ function createArtistCredit(artists) {
 }
 
 // <p class="…">text</p> (text, never HTML)
-function createParagraph(className, text) {
+export function createParagraph(className, text) {
   const element = document.createElement("p");
 
   element.className = className;

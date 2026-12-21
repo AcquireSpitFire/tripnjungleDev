@@ -40,6 +40,10 @@ next-env.d.ts
 
 .env
 
+# Local data: database, media, backups (data/README.md)
+/data/*
+!/data/README.md
+# Media folder of older checkouts (now data/media)
 /media
 
 # Playwright
@@ -49,6 +53,9 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 
-# SQLite database (local; production uses the volume on Railway)
+# SQLite databases anywhere (local ones belong in data/; production uses the volume on Railway)
 *.db
 *.db-journal
+
+# Page snapshots that differ (scripts/check-pages.ts)
+/scripts/pages/actual-*.snap

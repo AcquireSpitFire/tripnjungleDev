@@ -37,7 +37,8 @@ export async function checkExhibitionsPage(t: Context): Promise<void> {
   )
   check(
     'both views load the scripts for cards and archive',
-    cards.includes('/js/exhibitions.js') && cards.includes('/js/events.js'),
+    /\/js\/v-[a-z0-9]+\/pages\/exhibitions\.js"/.test(cards) &&
+      /\/js\/v-[a-z0-9]+\/pages\/events\.js"/.test(cards),
   )
   check('the menu has no separate Archive entry anymore', !cards.includes('<a href="/archive"'))
 

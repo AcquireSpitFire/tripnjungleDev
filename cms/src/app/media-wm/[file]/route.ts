@@ -1,19 +1,14 @@
-// GET /media-wm/<id>-<key>-<size>.webp: watermarked copy of a photo for sale (src/lib/watermark.ts).
+// GET /media-wm/<id>-<key>-<size>.webp: watermarked copy of a photo for sale (src/services/watermark.ts).
 // Only for public media (locked: false) that are for sale and only with the current key; made on
 // the first request. The name changes with every new watermark, so the browser may keep it long.
 // Like the media files: only browser caching (whether it may be delivered depends on "locked").
 import fs from 'fs'
 
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import {
-  ensureWatermarked,
-  parseWatermarkFileName,
-  watermarkSettings,
-  watermarkSourceId,
-} from '@/lib/watermark'
+import { parseWatermarkFileName, watermarkSettings, watermarkSourceId } from '@/domain/watermark'
+import { ensureWatermarked } from '@/services/watermark'
+import { getPayloadClient } from '@/backend/payload-client'
 import type { Media } from '@/payload-types'
+import { getSiteSettings } from '@/services/site-settings'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,7 +23,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     return notFound()
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const medium = await payload
     .findByID({ collection: 'media', id: parsed.id, depth: 0, overrideAccess: true })
     .catch(() => null)
@@ -37,8 +32,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
     return notFound()
   }
 
-  // Which watermark: the same rule as the key in src/lib/media-lock.ts (watermarkSourceId)
-  const site = await payload.findGlobal({ slug: 'site', depth: 0, overrideAccess: true })
+  // Which watermark: the same rule as the key in src/backend/media-lock/sale.ts (watermarkSourceId)
+  const site = await getSiteSettings(payload)
   const { docs: exhibitions } = await payload.find({
     collection: 'exhibitions',
     where: { 'gallery.file': { equals: medium.id } },

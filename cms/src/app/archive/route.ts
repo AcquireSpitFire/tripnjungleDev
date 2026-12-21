@@ -1,6 +1,6 @@
 // "/archive" – moved: the archive is a view of the exhibitions page since release 4.2.
 // Permanent redirect, so old links, bookmarks and search results land on the new address.
-import { serverUrl } from '@/lib/site-identity'
+import { serverUrl } from '@/shared/site-identity'
 
 export const dynamic = 'force-dynamic'
 

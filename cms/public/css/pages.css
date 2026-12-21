@@ -1,0 +1,152 @@
+/* ---------- Preview, photo and artist pages ---------- */
+
+/* Preview from the admin (?preview): clearly not the public view */
+.preview_note {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #ffd54a;
+  color: #ffd54a;
+  font-size: 0.85rem;
+}
+
+/* "by <artist>" below the theme in the header */
+.artist_credit {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.artist_credit a,
+.caption_artist a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Exhibition page: the artists with their short text, below the gallery */
+.about_artists {
+  width: min(100%, 720px);
+  margin: 0 auto 3rem;
+}
+
+.about_artist + .about_artist {
+  margin-top: 2rem;
+}
+
+.about_artist_name {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.about_artist p {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.about_artist_link {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Artist mini page (/artist/<slug>) */
+.artist_page {
+  line-height: 1.6;
+}
+
+.artist_portrait {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  aspect-ratio: auto;          /* own format instead of the 3:2 media box */
+  margin: 0 0 1.5rem;
+}
+
+.artist_page h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.artist_links,
+.artist_exhibitions {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artist_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.artist_page a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.artist_exhibitions li + li {
+  margin-top: 0.4rem;
+}
+
+.artist_exhibition_theme {
+  color: var(--muted);
+}
+
+/* Photo page (/exhibition/<id>/photo/<photo>): one photo as large as possible */
+.photo_page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo_figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.photo_figure img,
+.photo_figure video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100svh - 14rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.photo_figure video {
+  cursor: auto;
+}
+
+.photo_note {
+  margin: 2rem 0;
+  color: var(--muted);
+}
+
+.photo_nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.photo_nav_link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

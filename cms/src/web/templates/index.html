@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" class="hub">
+<head>
+{{> head}}
+</head>
+<body>
+	<header>
+		<div class="header_inner">
+			<h1 class="site_name"><a href="/">Tripnjungle</a></h1>
+		</div>
+{{> nav}}
+	</header>
+
+	<main>
+		<p>Welcome to Tripnjungle.</p>
+		<!-- The top, from the server (src/web/hub.ts → topOfPageHtml): the poster of the next
+		     exhibition or event with a date and the song of the month below it – or, without such a
+		     date, the song of the month first. The player is a placeholder (radio.js). -->
+		{{{frontPoster}}}
+		<!-- "Coming up": the other upcoming exhibitions and events by date (src/web/hub.ts).
+		     Empty if nothing else is planned. -->
+		{{{comingUp}}}
+		<!-- One tile per shown section (Site settings → Sections, src/web/hub.ts) -->
+		{{{sectionTiles}}}
+	</main>
+
+{{> footer-shop}}
+
+{{> scripts}}
+	<script type="module" src="/js/pages/intro.js"></script>
+	<script type="module" src="/js/pages/radio.js"></script>
+</body>
+</html>

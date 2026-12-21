@@ -1,15 +1,13 @@
 // POST /shop/quote { items: [{ exhibition, photo, print, quantity }], country }
-// Current details, copies left, shipping and totals for the cart page (public/js/cart.js).
+// Current details, copies left, shipping and totals for the cart page (public/js/pages/cart.js).
 // Reserves nothing; the checkout calculates everything again.
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
-
-import { errorJson, json } from '@/lib/http'
-import { parseCartItems } from '@/lib/shop/catalog'
-import { quoteCart } from '@/lib/shop/checkout'
-import { isCountryCode } from '@/lib/shop/countries'
-import { shopPost } from '@/lib/shop/route'
-import { getShopSettings } from '@/lib/shop/settings'
+import { getPayloadClient } from '@/backend/payload-client'
+import { errorJson, json } from '@/shared/http'
+import { parseCartItems } from '@/domain/shop/offers'
+import { quoteCart } from '@/services/shop/checkout'
+import { isCountryCode } from '@/domain/shop/countries'
+import { shopPost } from '@/web/shop-post'
+import { getShopSettings } from '@/services/shop/settings'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,7 +18,7 @@ export const POST = shopPost(async (body) => {
     return errorJson('Invalid cart', 400)
   }
 
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayloadClient()
   const settings = await getShopSettings(payload)
 
   return json(

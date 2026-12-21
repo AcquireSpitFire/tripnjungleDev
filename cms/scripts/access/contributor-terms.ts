@@ -9,7 +9,7 @@ export async function checkContributorTerms(t: Context): Promise<void> {
   console.log('Contributor terms')
 
   const { createLocalReq } = await import('payload')
-  const { Users: UsersCollection } = await import('../../src/collections/Users')
+  const { Users: UsersCollection } = await import('../../src/backend/collections/Users')
   const termsEndpoint = (path: string) =>
     (UsersCollection.endpoints as AnyDoc[]).find((endpoint) => endpoint.path === path)
   const getTerms = async (user: AnyDoc) =>
