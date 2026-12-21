@@ -47,6 +47,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 	<header>
 		<div class="header_inner">
 			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<p class="back_link"><a href="/exhibitions">‹ Back to overview</a></p>
 			<div class="header_details">
 				<div>
 					<h1 id="title">Locked show</h1>

@@ -127,6 +127,12 @@ main {
   color: inherit;
 }
 
+/* Link back to the list a page belongs to (exhibition, song of the month) */
+.back_link {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+}
+
 /* Subtitle in the header: exhibition theme or page name (h1 on sub pages) */
 #theme,
 .page_title {

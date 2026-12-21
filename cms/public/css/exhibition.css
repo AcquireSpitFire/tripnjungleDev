@@ -198,15 +198,22 @@ main {
   }
 }
 
-/* Exhibition header: below the brand, title, theme and artists fold away once the page is
-   scrolled down (header_compact, set by exhibition.js); brand, cart and menu stay */
+/* Exhibition header: below the brand and the link to the exhibitions, title, theme and artists
+   fold away once the page is scrolled down (header_compact, set by exhibition.js); brand, link,
+   cart and menu stay */
 header:has(.header_details) {
   transition: padding 0.3s ease;
 }
 
-header:has(.header_details) .site_name {
-  margin-bottom: 1.5rem;
+header:has(.header_details) .back_link {
+  margin-bottom: 1.25rem;
   transition: margin 0.3s ease;
+}
+
+/* Two links below each other: a taller area to tap */
+header:has(.header_details) .back_link a {
+  display: inline-block;
+  padding: 0.35rem 0.5rem 0.35rem 0;
 }
 
 .header_details {
@@ -225,7 +232,7 @@ header.header_compact {
   padding-bottom: 1rem;
 }
 
-header.header_compact .site_name {
+header.header_compact .back_link {
   margin-bottom: 0;
 }
 
@@ -237,7 +244,7 @@ header.header_compact .header_details {
 
 @media (prefers-reduced-motion: reduce) {
   header:has(.header_details),
-  header:has(.header_details) .site_name,
+  header:has(.header_details) .back_link,
   .header_details {
     transition: none;
   }

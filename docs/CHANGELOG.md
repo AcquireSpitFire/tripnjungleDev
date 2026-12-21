@@ -68,8 +68,10 @@ both lines: these are now the defaults).
 
 ### Header
 
-- The header starts with **Tripnjungle**, linked to the start page, on every page: the exhibition
-  page shows it instead of “‹ Back to overview”, and on the start page the name is a link too.
+- The header starts with **Tripnjungle**, linked to the start page, on every page, also on the
+  start page itself.
+- In an exhibition, **“‹ Back to overview”** is right below it and leads to the list of exhibitions
+  (`/exhibitions`) instead of the start page. Both links stay visible while scrolling.
 
 ### Updating to 4.3
 
