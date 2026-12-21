@@ -1,0 +1,204 @@
+// Cart → price → payment page (src/services/shop/payment/provider.ts, Stripe Checkout).
+//
+// quoteCart:      what the cart page shows: every item with its current details, copies left,
+//                 shipping for the chosen country, totals and VAT. Nothing is reserved.
+// createCheckout: the same calculation inside the stock lock, then an order "pending" that holds
+//                 the copies, then the payment page of the payment service. The webhook
+//                 (webhook.ts) completes the order once the service reports the payment. At most
+//                 MAX_OPEN_CHECKOUTS running checkouts with limited copies per connection (hold.ts).
+import type { Payload } from 'payload'
+
+import type { Order } from '../../payload-types'
+import { cartItemKey, type CartItemInput, type Offer } from '../../domain/shop/offers'
+import type { ShopSettings } from '../../domain/shop/pricing'
+import { formatOrderNumber, priceQuote, type Quote } from '../../domain/shop/quote'
+import { SITE_NAME } from '../../shared/site-identity'
+import { findOffers } from './catalog'
+import { MAX_OPEN_CHECKOUTS, releaseValue } from './hold'
+import { paymentProvider } from './payment/provider'
+import { countTaken, withStockLock } from './stock'
+
+// Stripe allows 30 minutes at least. The copies are held a little longer than the payment page
+// is open, so a payment in the last second never meets a copy that was sold again.
+const CHECKOUT_MINUTES = 30
+const HOLD_MINUTES = 35
+
+export type CheckoutResult = { url: string } | { error: string; quote: Quote }
+
+async function buildQuote(
+  payload: Payload,
+  settings: ShopSettings,
+  items: CartItemInput[],
+  country: string | null,
+): Promise<{ quote: Quote; offers: Map<string, Offer> }> {
+  const offers = await findOffers(
+    payload,
+    items.map((item) => item.exhibition),
+  )
+  const printIds = items
+    .map((item) => offers.get(cartItemKey(item))?.printId)
+    .filter((id): id is string => Boolean(id))
+  const taken = await countTaken(payload, printIds)
+
+  return { offers, quote: priceQuote({ settings, items, offers, taken, country }) }
+}
+
+export async function quoteCart(
+  payload: Payload,
+  settings: ShopSettings,
+  items: CartItemInput[],
+  country: string | null,
+): Promise<Quote> {
+  return (await buildQuote(payload, settings, items, country)).quote
+}
+
+async function openCheckoutsOf(payload: Payload, holdKey: string): Promise<number> {
+  const { totalDocs } = await payload.count({
+    collection: 'orders',
+    where: {
+      and: [
+        { holdKey: { equals: holdKey } },
+        { status: { equals: 'pending' } },
+        { expiresAt: { greater_than: new Date().toISOString() } },
+      ],
+    },
+    overrideAccess: true,
+  })
+
+  return totalDocs
+}
+
+// Count, check and hold the copies: one checkout at a time. "holdKey" is the anonymous key of the
+// buyer's connection (hold.ts); exported for the checks in scripts/check-access.ts.
+export async function holdCopies(
+  payload: Payload,
+  settings: ShopSettings,
+  items: CartItemInput[],
+  country: string,
+  holdKey: string,
+): Promise<{ order: Order; quote: Quote } | { error: string; quote: Quote }> {
+  return withStockLock(async () => {
+    const { quote, offers } = await buildQuote(payload, settings, items, country)
+
+    if (!quote.ok || quote.total === null || quote.shipping === null || quote.missing.length) {
+      return { error: quote.message || 'Some items are no longer available.', quote }
+    }
+
+    // Only limited editions can be blocked; open editions never run out
+    const holdsLimitedCopies = quote.lines.some((line) => line.left !== null)
+
+    if (holdsLimitedCopies && (await openCheckoutsOf(payload, holdKey)) >= MAX_OPEN_CHECKOUTS) {
+      return {
+        error:
+          'There are already two unfinished payments from your connection. Complete one of them, go back from the payment page to cancel it, or try again in half an hour.',
+        quote,
+      }
+    }
+
+    const order = await payload.create({
+      collection: 'orders',
+      overrideAccess: true,
+      data: {
+        status: 'pending',
+        holdKey: holdsLimitedCopies ? holdKey : null,
+        expiresAt: new Date(Date.now() + HOLD_MINUTES * 60_000).toISOString(),
+        items: quote.lines.map((line) => ({
+          photoName: line.photoName,
+          artistName: line.artistName,
+          exhibitionTitle: line.exhibitionTitle,
+          printLabel: line.label,
+          size: line.size,
+          material: line.material,
+          details: line.details,
+          quantity: line.quantity,
+          unitPrice: line.price ?? 0,
+          lineTotal: line.lineTotal,
+          exhibition: offers.get(line.key)?.exhibitionId,
+          exhibitionSlug: line.exhibitionSlug,
+          mediaId: line.mediaId,
+          printId: line.printId,
+        })),
+        subtotal: quote.subtotal,
+        shippingCost: quote.shipping,
+        total: quote.total,
+        vatNote: quote.vatNote,
+        vatAmount: quote.vatAmount,
+        shippingZone: `${quote.zone} (${quote.countryName})`,
+        deliveryTime: quote.deliveryTime,
+      },
+    })
+
+    const numbered = await payload.update({
+      collection: 'orders',
+      id: order.id,
+      overrideAccess: true,
+      data: { orderNumber: formatOrderNumber(order.id, order.createdAt) },
+    })
+
+    return { order: numbered, quote }
+  })
+}
+
+export async function createCheckout(
+  payload: Payload,
+  settings: ShopSettings,
+  items: CartItemInput[],
+  country: string,
+  base: string,
+  holdKey: string,
+): Promise<CheckoutResult> {
+  const held = await holdCopies(payload, settings, items, country, holdKey)
+
+  if ('error' in held) {
+    return held
+  }
+
+  const { order, quote } = held
+  const orderNumber = order.orderNumber || formatOrderNumber(order.id, order.createdAt)
+  const seller = settings.site.operatorName?.trim() || SITE_NAME
+
+  const provider = paymentProvider()
+
+  // The payment page is opened outside the lock: the copies are already held by the order
+  try {
+    const page = await provider.openCheckout({
+      orderId: order.id,
+      orderNumber,
+      quote,
+      country,
+      seller,
+      base,
+      // Back to the cart; the release value lets it give the held copies back at once
+      cancelUrl: `${base}/cart?released=${releaseValue(payload.secret, order.id)}`,
+      expiresAt: Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60 + 30,
+    })
+
+    await payload.update({
+      collection: 'orders',
+      id: order.id,
+      overrideAccess: true,
+      data: { stripeSessionId: page.sessionId },
+    })
+
+    return { url: page.url }
+  } catch (error) {
+    // Free the copies again
+    payload.logger.error({
+      err: error,
+      msg: `${provider.name} checkout for order ${orderNumber} failed`,
+    })
+    await payload
+      .update({
+        collection: 'orders',
+        id: order.id,
+        overrideAccess: true,
+        data: {
+          status: 'cancelled',
+          internalNote: `The ${provider.name} payment page could not be opened.`,
+        },
+      })
+      .catch(() => undefined)
+
+    return { error: 'The payment page could not be opened. Please try again in a moment.', quote }
+  }
+}

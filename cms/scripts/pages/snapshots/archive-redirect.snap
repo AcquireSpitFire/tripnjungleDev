@@ -1,0 +1,5 @@
+status: 301
+cache-control: public, max-age=86400
+location: http://localhost:3000/exhibitions?view=archive
+
+

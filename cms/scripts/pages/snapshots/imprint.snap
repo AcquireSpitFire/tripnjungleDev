@@ -1,0 +1,109 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=300, stale-while-revalidate=86400
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Legal notice – Tripnjungle</title>
+	<meta name="description" content="Legal notice (Impressum) of Tripnjungle: operator, address and contact.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="http://localhost:3000/imprint">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Legal notice – Tripnjungle">
+	<meta property="og:description" content="Legal notice (Impressum) of Tripnjungle: operator, address and contact.">
+	<meta property="og:url" content="http://localhost:3000/imprint">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Legal notice – Tripnjungle">
+	<meta name="twitter:description" content="Legal notice (Impressum) of Tripnjungle: operator, address and contact.">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
+	
+	
+</head>
+<body>
+	<header>
+		<div class="header_inner">
+			<p class="site_name"><a href="/">Tripnjungle</a></p>
+			<h1 class="page_title">Legal notice</h1>
+		</div>
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="text_page legal_page">
+		<p class="legal_sub">Impressum · Information pursuant to § 5 DDG</p>
+
+		<h2>Operator of this website</h2>
+		<address>
+			Pages Operator<br>
+			Street 1<br>
+			1010 Vienna<br>
+			Austria
+		</address>
+
+		<h2>Contact</h2>
+		<p>E-mail: <a href="mailto:operator@pages.local">operator@pages.local</a><br>
+		Phone: <mark>[Phone – fill in under Admin → Site settings]</mark></p>
+
+		<h2>Activity</h2><p>Photo and video exhibitions</p>
+		
+		<h2>Responsible for content pursuant to § 18 Abs. 2 MStV</h2><p>Pages Operator<br>Address as above.</p>
+
+		<h2>Copyright</h2>
+		<p>All photos, videos and texts on this website are protected by copyright. Unless stated otherwise, the rights belong to the operator named above. Any use beyond private viewing requires written permission.</p>
+
+		<h2>Contact point and reporting illegal content</h2>
+		<p>Single point of contact for authorities, the European Commission and users (Art. 11 and 12 Digital Services Act): <a href="mailto:operator@pages.local">operator@pages.local</a>. Languages: German and English.</p>
+		<p>To report content on this website that you consider illegal (Art. 16 Digital Services Act), write to this address with: the address (URL) of the content, why you consider it illegal, your name and e-mail address (not needed for reports about child sexual abuse material), and a statement that you make the report in good faith and that it is accurate and complete. Every photo page has a “Report this content” link that prepares such an e-mail. We confirm receipt, check the report without delay and tell you what we decided.</p>
+
+		<h2>Liability for links</h2>
+		<p>This website embeds videos from YouTube and may link to external websites. The operator has no influence on their content; the respective providers are responsible for it.</p>
+
+		
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+</body>
+</html>
+

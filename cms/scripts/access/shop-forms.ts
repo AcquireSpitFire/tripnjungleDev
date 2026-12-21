@@ -2,7 +2,7 @@
 import type { AnyDoc, Context, SentMail } from './context'
 
 export async function checkShopForms(t: Context): Promise<void> {
-  const { payload, as, check } = t
+  const { payload, check } = t
   const { nonePrintId, originalSendEmail, paidOrder, photoId, printId, requestPrintId, sentMails } =
     t.f
 
@@ -14,7 +14,7 @@ export async function checkShopForms(t: Context): Promise<void> {
     sentMails.push(message)
   }) as typeof payload.sendEmail
 
-  const { legalTextToHtml, defaultWithdrawalText } = await import('../../src/lib/shop/legal')
+  const { legalTextToHtml, defaultWithdrawalText } = await import('../../src/services/shop/legal')
   const siteNow = await payload.findGlobal({ slug: 'site', overrideAccess: true })
 
   check(

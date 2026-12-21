@@ -3,9 +3,11 @@
 // e.g. with "railway run").
 import path from 'path'
 
+import { databaseUri } from '../src/shared/local-data'
+
 export function requireConfirmation(action: string, mediaDir?: string): void {
   // Only the location, never credentials (a remote URI may carry a token as query parameter)
-  const database = (process.env.DATABASE_URI || 'file:./tripnjungle.db').split('?')[0]
+  const database = databaseUri().split('?')[0]
 
   console.log(`${action}`)
   console.log(`  database:     ${database}`)

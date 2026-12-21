@@ -1,0 +1,444 @@
+status: 200
+content-type: application/json
+
+{
+  "docs": [
+    {
+      "id": 4,
+      "slug": "link-show",
+      "title": "Link show",
+      "theme": null,
+      "artists": [],
+      "description": null,
+      "release": "comingSoon",
+      "date": null,
+      "time": null,
+      "location": null,
+      "visibility": "link",
+      "locked": true,
+      "video": null,
+      "posters": [],
+      "updatedAt": "TIMESTAMP",
+      "createdAt": "TIMESTAMP",
+      "gallery": []
+    },
+    {
+      "id": 1,
+      "slug": "open-show",
+      "title": "Open show",
+      "theme": "Red & more",
+      "artists": [
+        {
+          "id": 1,
+          "name": "Ana",
+          "slug": "ana",
+          "portrait": 1,
+          "pageType": "profile",
+          "externalUrl": null,
+          "shortText": "Ana takes photos at night.",
+          "website": null,
+          "instagram": null,
+          "contactVia": "tripnjungle",
+          "contactConsent": false,
+          "updatedAt": "TIMESTAMP",
+          "createdAt": "TIMESTAMP"
+        },
+        {
+          "id": 2,
+          "name": "Ben",
+          "slug": "ben",
+          "portrait": null,
+          "pageType": "external",
+          "externalUrl": "https://example.com",
+          "shortText": null,
+          "website": null,
+          "instagram": null,
+          "contactVia": "tripnjungle",
+          "contactConsent": false,
+          "updatedAt": "TIMESTAMP",
+          "createdAt": "TIMESTAMP"
+        }
+      ],
+      "description": "A public exhibition with three photos.",
+      "release": "scheduled",
+      "date": "TIMESTAMP",
+      "time": "19:00",
+      "location": "Gallery Vienna",
+      "visibility": "public",
+      "locked": false,
+      "video": "https://youtu.be/dQw4w9WgXcQ",
+      "posters": [
+        {
+          "id": 2,
+          "alt": "Poster: Open show",
+          "name": null,
+          "locked": false,
+          "forSale": false,
+          "watermarkKey": "",
+          "updatedAt": "TIMESTAMP",
+          "createdAt": "TIMESTAMP",
+          "url": "http://localhost:3000/api/media/file/test-2.png",
+          "thumbnailURL": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+          "filename": "test-2.png",
+          "mimeType": "image/png",
+          "filesize": 137,
+          "width": 40,
+          "height": 30,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 80,
+              "filename": "test-2-40x30.webp"
+            },
+            "medium": {
+              "url": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 84,
+              "filename": "test-2-40x30.webp"
+            },
+            "large": {
+              "url": "http://localhost:3000/api/media/file/test-2-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 82,
+              "filename": "test-2-40x30.webp"
+            }
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "id": "ROW-1",
+          "cover": null,
+          "file": {
+            "id": 5,
+            "alt": "A red wall",
+            "name": null,
+            "locked": false,
+            "forSale": true,
+            "watermarkKey": "7283878fe73e",
+            "updatedAt": "TIMESTAMP",
+            "createdAt": "TIMESTAMP",
+            "url": "http://localhost:3000/media-wm/5-7283878fe73e-large.webp",
+            "thumbnailURL": "http://localhost:3000/media-wm/5-7283878fe73e-thumb.webp",
+            "filename": "test-5.png",
+            "mimeType": "image/png",
+            "filesize": 137,
+            "width": 40,
+            "height": 30,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "http://localhost:3000/media-wm/5-7283878fe73e-thumb.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 80,
+                "filename": "test-5-40x30.webp"
+              },
+              "medium": {
+                "url": "http://localhost:3000/media-wm/5-7283878fe73e-medium.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 84,
+                "filename": "test-5-40x30.webp"
+              },
+              "large": {
+                "url": "http://localhost:3000/media-wm/5-7283878fe73e-large.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 82,
+                "filename": "test-5-40x30.webp"
+              }
+            }
+          },
+          "name": "Red wall",
+          "alt": null,
+          "artist": null,
+          "prints": [
+            {
+              "id": "ROW-2",
+              "label": "A3 print",
+              "width": 30,
+              "height": 40,
+              "material": "Rag paper",
+              "details": null,
+              "pricing": "fixed",
+              "price": 120,
+              "copies": 3
+            },
+            {
+              "id": "ROW-3",
+              "label": "Large",
+              "width": null,
+              "height": null,
+              "material": null,
+              "details": null,
+              "pricing": "request",
+              "price": null,
+              "copies": null
+            }
+          ]
+        },
+        {
+          "id": "ROW-4",
+          "cover": true,
+          "file": {
+            "id": 6,
+            "alt": "A red sky",
+            "name": null,
+            "locked": false,
+            "forSale": false,
+            "watermarkKey": "",
+            "updatedAt": "TIMESTAMP",
+            "createdAt": "TIMESTAMP",
+            "url": "http://localhost:3000/api/media/file/test-6.png",
+            "thumbnailURL": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+            "filename": "test-6.png",
+            "mimeType": "image/png",
+            "filesize": 137,
+            "width": 40,
+            "height": 30,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 80,
+                "filename": "test-6-40x30.webp"
+              },
+              "medium": {
+                "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 84,
+                "filename": "test-6-40x30.webp"
+              },
+              "large": {
+                "url": "http://localhost:3000/api/media/file/test-6-40x30.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 82,
+                "filename": "test-6-40x30.webp"
+              }
+            }
+          },
+          "name": "Red sky",
+          "alt": null,
+          "artist": null,
+          "prints": []
+        },
+        {
+          "id": "ROW-5",
+          "cover": null,
+          "file": {
+            "id": 7,
+            "alt": "A red door",
+            "name": null,
+            "locked": false,
+            "forSale": false,
+            "watermarkKey": "",
+            "updatedAt": "TIMESTAMP",
+            "createdAt": "TIMESTAMP",
+            "url": "http://localhost:3000/api/media/file/test-7.png",
+            "thumbnailURL": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+            "filename": "test-7.png",
+            "mimeType": "image/png",
+            "filesize": 137,
+            "width": 40,
+            "height": 30,
+            "focalX": 50,
+            "focalY": 50,
+            "sizes": {
+              "thumb": {
+                "url": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 80,
+                "filename": "test-7-40x30.webp"
+              },
+              "medium": {
+                "url": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 84,
+                "filename": "test-7-40x30.webp"
+              },
+              "large": {
+                "url": "http://localhost:3000/api/media/file/test-7-40x30.webp",
+                "width": 40,
+                "height": 30,
+                "mimeType": "image/webp",
+                "filesize": 82,
+                "filename": "test-7-40x30.webp"
+              }
+            }
+          },
+          "name": "Red door",
+          "alt": null,
+          "artist": null,
+          "prints": []
+        }
+      ],
+      "updatedAt": "TIMESTAMP",
+      "createdAt": "TIMESTAMP"
+    },
+    {
+      "id": 2,
+      "slug": "future-show",
+      "title": "Future show",
+      "theme": null,
+      "artists": [],
+      "description": null,
+      "release": "scheduled",
+      "date": "TIMESTAMP",
+      "time": "20:00",
+      "location": "Somewhere",
+      "visibility": "public",
+      "locked": false,
+      "video": null,
+      "posters": [
+        {
+          "id": 3,
+          "alt": "Poster: Future show",
+          "name": null,
+          "locked": false,
+          "forSale": false,
+          "watermarkKey": "",
+          "updatedAt": "TIMESTAMP",
+          "createdAt": "TIMESTAMP",
+          "url": "http://localhost:3000/api/media/file/test-3.png",
+          "thumbnailURL": "http://localhost:3000/api/media/file/test-3-40x30.webp",
+          "filename": "test-3.png",
+          "mimeType": "image/png",
+          "filesize": 137,
+          "width": 40,
+          "height": 30,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "http://localhost:3000/api/media/file/test-3-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 80,
+              "filename": "test-3-40x30.webp"
+            },
+            "medium": {
+              "url": "http://localhost:3000/api/media/file/test-3-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 84,
+              "filename": "test-3-40x30.webp"
+            },
+            "large": {
+              "url": "http://localhost:3000/api/media/file/test-3-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 82,
+              "filename": "test-3-40x30.webp"
+            }
+          }
+        }
+      ],
+      "gallery": [],
+      "updatedAt": "TIMESTAMP",
+      "createdAt": "TIMESTAMP"
+    },
+    {
+      "id": 3,
+      "slug": "locked-show",
+      "title": "Locked show",
+      "theme": null,
+      "artists": [],
+      "description": null,
+      "release": "scheduled",
+      "date": "TIMESTAMP",
+      "time": null,
+      "location": null,
+      "visibility": "locked",
+      "locked": true,
+      "video": null,
+      "posters": [
+        {
+          "id": 4,
+          "alt": "Poster: Locked show",
+          "name": null,
+          "locked": false,
+          "forSale": false,
+          "watermarkKey": "",
+          "updatedAt": "TIMESTAMP",
+          "createdAt": "TIMESTAMP",
+          "url": "http://localhost:3000/api/media/file/test-4.png",
+          "thumbnailURL": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+          "filename": "test-4.png",
+          "mimeType": "image/png",
+          "filesize": 137,
+          "width": 40,
+          "height": 30,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 80,
+              "filename": "test-4-40x30.webp"
+            },
+            "medium": {
+              "url": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 84,
+              "filename": "test-4-40x30.webp"
+            },
+            "large": {
+              "url": "http://localhost:3000/api/media/file/test-4-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 82,
+              "filename": "test-4-40x30.webp"
+            }
+          }
+        }
+      ],
+      "updatedAt": "TIMESTAMP",
+      "createdAt": "TIMESTAMP",
+      "gallery": []
+    }
+  ],
+  "hasNextPage": false,
+  "hasPrevPage": false,
+  "limit": 100,
+  "nextPage": null,
+  "page": 1,
+  "pagingCounter": 1,
+  "prevPage": null,
+  "totalDocs": 4,
+  "totalPages": 1
+}

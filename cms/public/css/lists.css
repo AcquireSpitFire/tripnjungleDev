@@ -1,0 +1,146 @@
+/* ---------- Lists (exhibitions.html, events.html) ---------- */
+
+/* Exhibitions | Archive: two views of /exhibitions, plain links */
+.view_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 2rem;
+}
+
+.view_tabs a {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.view_tabs a[aria-current="page"] {
+  border-bottom-color: currentColor;
+  color: var(--text);
+}
+
+/* Exhibitions: grid of cards with cover, title, theme */
+
+.card_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem var(--gap);
+}
+
+.card {
+  display: block;
+}
+
+.card img,
+.card video,
+.card_placeholder {
+  aspect-ratio: var(--media-ratio);
+  background: var(--frame);
+}
+
+.card_title {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.card_theme {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Events / Archive: per exhibition the posters on the left, details on the right */
+
+.event_list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.event_posters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.event_posters a,
+.event_posters .poster_locked {
+  display: block;
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+
+/* Posters in portrait, nothing cropped */
+.event_posters img {
+  width: 100%;
+  height: auto;
+  max-height: 36rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.event_title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.event_theme {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* Kind of an event (Party, Video premiere …) above its title */
+.event_kind {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.event_meta {
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.event_description {
+  max-width: 60ch;
+}
+
+.event_link,
+.event_locked {
+  display: inline-block;
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.event_locked {
+  color: #555;
+}
+
+/* About: plain text */
+.text_page p {
+  max-width: 60ch;
+}

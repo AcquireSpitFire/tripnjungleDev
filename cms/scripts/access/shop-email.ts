@@ -86,7 +86,7 @@ export async function checkShopEmail(t: Context): Promise<void> {
     sentMails.length,
   )
 
-  const { sendOrderConfirmation } = await import('../../src/lib/shop/emails')
+  const { sendOrderConfirmation } = await import('../../src/services/shop/emails')
 
   await sendOrderConfirmation(payload, {
     id: 1,

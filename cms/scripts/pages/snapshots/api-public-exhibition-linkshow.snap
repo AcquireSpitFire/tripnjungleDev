@@ -1,0 +1,77 @@
+status: 200
+content-type: application/json; charset=utf-8
+cache-control: no-cache
+
+{
+  "exhibition": {
+    "id": "link-show",
+    "title": "Link show",
+    "theme": "",
+    "description": "",
+    "date": null,
+    "time": "",
+    "location": "",
+    "locked": true,
+    "visibility": "link",
+    "release": "comingSoon",
+    "video": "",
+    "posters": [],
+    "cover": {
+      "id": "9",
+      "type": "image",
+      "src": "http://localhost:3000/api/media/file/test-9.png",
+      "alt": "Link photo",
+      "name": "Shared",
+      "width": 40,
+      "height": 30,
+      "sizes": {
+        "thumb": {
+          "url": "http://localhost:3000/api/media/file/test-9-40x30.webp",
+          "width": 40,
+          "height": 30
+        },
+        "medium": {
+          "url": "http://localhost:3000/api/media/file/test-9-40x30.webp",
+          "width": 40,
+          "height": 30
+        },
+        "large": {
+          "url": "http://localhost:3000/api/media/file/test-9-40x30.webp",
+          "width": 40,
+          "height": 30
+        }
+      },
+      "artist": null
+    },
+    "gallery": [
+      {
+        "id": "9",
+        "type": "image",
+        "src": "http://localhost:3000/api/media/file/test-9.png",
+        "alt": "Link photo",
+        "name": "Shared",
+        "width": 40,
+        "height": 30,
+        "sizes": {
+          "thumb": {
+            "url": "http://localhost:3000/api/media/file/test-9-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "medium": {
+            "url": "http://localhost:3000/api/media/file/test-9-40x30.webp",
+            "width": 40,
+            "height": 30
+          },
+          "large": {
+            "url": "http://localhost:3000/api/media/file/test-9-40x30.webp",
+            "width": 40,
+            "height": 30
+          }
+        },
+        "artist": null
+      }
+    ],
+    "artists": []
+  }
+}

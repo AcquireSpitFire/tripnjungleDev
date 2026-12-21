@@ -1,0 +1,98 @@
+status: 200
+content-type: application/json
+
+{
+  "docs": [
+    {
+      "id": 2,
+      "title": "Old premiere",
+      "slug": "old-premiere",
+      "kind": "premiere",
+      "status": "published",
+      "date": "TIMESTAMP",
+      "time": null,
+      "endDate": null,
+      "location": null,
+      "posters": [],
+      "description": null,
+      "link": null,
+      "linkLabel": null,
+      "exhibition": null,
+      "updatedAt": "TIMESTAMP",
+      "createdAt": "TIMESTAMP"
+    },
+    {
+      "id": 1,
+      "title": "Big party",
+      "slug": "big-party",
+      "kind": "party",
+      "status": "published",
+      "date": "TIMESTAMP",
+      "time": "22:00",
+      "endDate": null,
+      "location": "Club",
+      "posters": [
+        {
+          "id": 10,
+          "alt": "Poster: Party",
+          "name": null,
+          "locked": false,
+          "forSale": false,
+          "watermarkKey": "",
+          "updatedAt": "TIMESTAMP",
+          "createdAt": "TIMESTAMP",
+          "url": "http://localhost:3000/api/media/file/test-10.png",
+          "thumbnailURL": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+          "filename": "test-10.png",
+          "mimeType": "image/png",
+          "filesize": 137,
+          "width": 40,
+          "height": 30,
+          "focalX": 50,
+          "focalY": 50,
+          "sizes": {
+            "thumb": {
+              "url": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 80,
+              "filename": "test-10-40x30.webp"
+            },
+            "medium": {
+              "url": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 84,
+              "filename": "test-10-40x30.webp"
+            },
+            "large": {
+              "url": "http://localhost:3000/api/media/file/test-10-40x30.webp",
+              "width": 40,
+              "height": 30,
+              "mimeType": "image/webp",
+              "filesize": 82,
+              "filename": "test-10-40x30.webp"
+            }
+          }
+        }
+      ],
+      "description": "Dance all night.",
+      "link": "https://example.com/tickets",
+      "linkLabel": "Tickets",
+      "exhibition": null,
+      "updatedAt": "TIMESTAMP",
+      "createdAt": "TIMESTAMP"
+    }
+  ],
+  "hasNextPage": false,
+  "hasPrevPage": false,
+  "limit": 100,
+  "nextPage": null,
+  "page": 1,
+  "pagingCounter": 1,
+  "prevPage": null,
+  "totalDocs": 2,
+  "totalPages": 1
+}

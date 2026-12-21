@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 130" width="860" height="130">
-  <!-- Default watermark "TRIPNJUNGLE" (src/lib/watermark.ts). The letters are drawn as strokes,
+  <!-- Default watermark "TRIPNJUNGLE" (src/services/watermark.ts). The letters are drawn as strokes,
        so no font is needed on the server. A dark outline under the white strokes keeps it
        readable on light and dark photos; the opacity is applied when it is laid over a photo. -->
   <defs>

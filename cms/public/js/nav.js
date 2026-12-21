@@ -1,9 +1,6 @@
 // Navigation: hamburger button (three bars) top right in the header, the menu opens below it.
-// The menu itself is in the HTML of every page (src/templates/partials/nav.html), so search
+// The menu itself is in the HTML of every page (src/web/templates/partials/nav.html), so search
 // engines and screen readers see the links; this script adds the button and opens/closes it.
-//
-// Needs:    –
-// Provides: –
 
 function setupMenu() {
   const header = document.querySelector("header");
@@ -134,4 +131,7 @@ async function addAccountItems(list) {
   list.append(adminEntry, logoutEntry);
 }
 
-addAccountItems(setupMenu());
+// Start (site.js, every page)
+export function setupNavigation() {
+  addAccountItems(setupMenu());
+}

@@ -1,8 +1,9 @@
 // "/about": text and contact from Admin → Site settings → About
-import { summarize } from '@/lib/render-template'
-import { renderStaticPage } from '@/lib/static-page'
-import { SITE_NAME } from '@/lib/site-identity'
-import { htmlMailLink, htmlParagraphs } from '@/lib/site-settings'
+import { summarize } from '@/web/render-template'
+import { renderStaticPage } from '@/web/static-page'
+import { SITE_NAME } from '@/shared/site-identity'
+import { html } from '@/shared/html'
+import { htmlMailLink, htmlParagraphs } from '@/web/text-html'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,7 +20,7 @@ export async function GET() {
     values: (settings) => ({
       aboutText:
         htmlParagraphs(settings.aboutText) ||
-        '<p><mark>[About text – fill in under Admin → Site settings → About]</mark></p>',
+        html`<p><mark>[About text – fill in under Admin → Site settings → About]</mark></p>`,
       contactEmail: htmlMailLink(settings.contactEmail, 'Contact e-mail'),
     }),
   })

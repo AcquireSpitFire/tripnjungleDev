@@ -1,0 +1,86 @@
+status: 200
+content-type: text/html; charset=utf-8
+cache-control: public, s-maxage=300, stale-while-revalidate=86400
+content-security-policy: default-src 'self'; script-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; style-src 'self'; img-src 'self' http://localhost:3000 data:; media-src 'self' http://localhost:3000; connect-src 'self' http://localhost:3000; frame-src https://open.spotify.com https://w.soundcloud.com https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+<!DOCTYPE html>
+<html lang="en" class="hub">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tripnjungle – Photo &amp; video exhibitions</title>
+	<meta name="description" content="Photos from trips &amp; nights out.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="http://localhost:3000/">
+	<meta property="og:site_name" content="Tripnjungle">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Tripnjungle – Photo &amp; video exhibitions">
+	<meta property="og:description" content="Photos from trips &amp; nights out.">
+	<meta property="og:url" content="http://localhost:3000/">
+	<meta property="og:image" content="http://localhost:3000/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Tripnjungle">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Tripnjungle – Photo &amp; video exhibitions">
+	<meta name="twitter:description" content="Photos from trips &amp; nights out.">
+	<meta name="twitter:image" content="http://localhost:3000/og-default.jpg">
+	<meta name="theme-color" content="#000000">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="stylesheet" href="/css/v-VERSION/base.css">
+	<link rel="stylesheet" href="/css/v-VERSION/home.css">
+	<link rel="stylesheet" href="/css/v-VERSION/slideshow.css">
+	<link rel="stylesheet" href="/css/v-VERSION/exhibition.css">
+	<link rel="stylesheet" href="/css/v-VERSION/intro.css">
+	<link rel="stylesheet" href="/css/v-VERSION/lists.css">
+	<link rel="stylesheet" href="/css/v-VERSION/phone.css">
+	<link rel="stylesheet" href="/css/v-VERSION/consent.css">
+	<link rel="stylesheet" href="/css/v-VERSION/legal.css">
+	<link rel="stylesheet" href="/css/v-VERSION/pages.css">
+	<link rel="stylesheet" href="/css/v-VERSION/shop.css">
+	<link rel="stylesheet" href="/css/v-VERSION/radio.css">
+	
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"http://localhost:3000/#website","name":"Tripnjungle","url":"http://localhost:3000/","description":"Photos from trips & nights out.","inLanguage":"en"},{"@type":"Organization","@id":"http://localhost:3000/#organization","name":"Tripnjungle","url":"http://localhost:3000/","logo":"http://localhost:3000/favicon.svg"}]}</script>
+</head>
+<body>
+	<header>
+		<div class="header_inner">
+			<h1>Tripnjungle</h1>
+		</div>
+		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/exhibitions">Exhibitions</a></li>
+				<li><a href="/events">Events</a></li>
+				<li><a href="/radio">Radio</a></li>
+				<li><a href="/about">About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<p>Welcome to Tripnjungle.</p>
+		<div id="front_poster" class="poster"><a href="https://example.com/tickets" rel="noopener"><img src="http://localhost:3000/api/media/file/test-10-40x30.webp" width="40" height="30" alt="Poster: Party" decoding="async" fetchpriority="high"></a></div><section class="radio_feature" aria-labelledby="radio_feature_title"><p class="song_label">Song of the month · January 2020</p><div class="radio_feature_body"><a class="radio_feature_image" href="/radio" tabindex="-1"><img src="http://localhost:3000/api/media/file/test-11-40x30.webp" width="40" height="30" alt="Cover of the song" decoding="async" loading="lazy"></a><div class="radio_feature_text"><h2 class="song_title" id="radio_feature_title">Current song</h2><p class="song_artist">Artist</p><div class="music_player" data-provider="spotify" data-embed="https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC" data-height="152" data-title="Current song – Artist"><a class="music_open" href="https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC" rel="noopener">Open on Spotify ›</a></div><p class="radio_feature_more"><a href="/radio">To the radio ›</a></p></div></div></section>
+		<section class="coming_up" aria-labelledby="coming_up_title"><h2 class="section_title" id="coming_up_title">Coming up</h2><div class="upcoming"><a href="/exhibition/future-show"><img src="http://localhost:3000/api/media/file/test-3-40x30.webp" width="40" height="30" alt="Poster: Future show" decoding="async" loading="lazy"><p class="upcoming_caption">Future show · 1 March 2099</p></a><div class="poster_locked"><img src="http://localhost:3000/api/media/file/test-4-40x30.webp" width="40" height="30" alt="Poster: Locked show" decoding="async" loading="lazy"><p class="upcoming_caption">Locked show · 1 April 2099</p></div><div class="poster_locked"><span class="upcoming_placeholder">Link show</span><p class="upcoming_caption">Link show · Coming soon</p></div></div><p class="coming_up_all"><a href="/events">All events ›</a></p></section>
+		<section class="sections" aria-labelledby="sections_title"><h2 class="section_title" id="sections_title">Explore</h2><div class="tile_grid"><a class="tile" href="/exhibitions"><span class="tile_placeholder" aria-hidden="true"></span><h3 class="tile_title">Exhibitions</h3></a><a class="tile" href="/events"><img src="http://localhost:3000/api/media/file/test-12-40x30.webp" width="40" height="30" alt="" decoding="async" loading="lazy"><h3 class="tile_title">Events</h3><p class="tile_text">Parties and more</p></a><a class="tile" href="/radio"><span class="tile_placeholder" aria-hidden="true"></span><h3 class="tile_title">Radio</h3><p class="tile_text">Songs of the month</p></a></div></section>
+	</main>
+
+	<footer class="site_footer">
+		<nav aria-label="Footer">
+			<a href="/">Home</a>
+			<a href="/about">About</a>
+			<a href="/terms">Terms</a>
+			<a href="/withdrawal">Withdraw from contract here</a>
+			<a href="/imprint">Legal notice</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+	</footer>
+
+	<script type="application/json" id="site_config">{"siteName":"Tripnjungle","maxQuantity":10,"playerPrefixes":["https://open.spotify.com/embed/","https://w.soundcloud.com/player/","https://www.youtube-nocookie.com/embed/"]}</script>
+	<script type="module" src="/js/v-VERSION/site.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/intro.js"></script>
+	<script type="module" src="/js/v-VERSION/pages/radio.js"></script>
+</body>
+</html>
+

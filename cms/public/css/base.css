@@ -1,0 +1,283 @@
+/* =====================================================================
+   Tripnjungle – minimal design, black background
+
+   The styles are split per area. Every page loads all files in this
+   order (src/web/templates/partials/head.html); a later file may
+   override an earlier one, so the order matters:
+     base.css        variables, basics, page layout (header, menu, footer), media
+     home.css        start page (the hub: next poster, "Coming up", tiles)
+     slideshow.css   slideshow (start page and exhibition)
+     exhibition.css  exhibition page: slideshow size, gallery strip, fullscreen view, header
+     intro.css       intro video (overlay before the exhibition)
+     lists.css       lists (/exhibitions, /events, archive) and the about text
+     phone.css       phones: what differs on narrow screens (for the files above)
+     consent.css     notice before a player of another service is loaded
+     legal.css       legal pages (legal notice, privacy, terms)
+     pages.css       admin preview, photo page, artist page
+     shop.css        shop: prints, cart, forms
+     radio.css       radio (and the song of the month on the start page)
+   ===================================================================== */
+
+
+/* ---------- Variables ---------- */
+
+:root {
+  --bg: #000;
+  --text: #e6e6e6;
+  --muted: #777;
+  --frame: #0d0d0d;          /* frame behind the media, barely visible */
+  --media-ratio: 3 / 2;      /* one aspect ratio for all images/videos */
+  --gap: 1rem;
+  --page-pad: clamp(1rem, 4vw, 3rem);   /* horizontal page margin */
+}
+
+
+/* ---------- Basics ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  overflow-x: hidden;        /* no horizontal scrolling (fallback for older browsers) */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;   /* no automatic font enlargement on phones */
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;        /* also on body, some mobile browsers ignore it on html */
+  overflow-x: clip;
+  margin: 0;
+  padding: 0 var(--page-pad) 2rem;   /* the top margin lives in the header (sticky) */
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;   /* long titles wrap instead of widening the page */
+}
+
+p {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--text);
+}
+
+
+/* ---------- Page layout ---------- */
+
+/* The header stays at the top while scrolling. It spans the full width
+   (negative margins offset the page margin) and has a solid background so
+   nothing shows through. That is why the top page margin (2rem) lives in
+   the header instead of on body; the same goes for the space below (2rem). */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 calc(-1 * var(--page-pad));
+  padding: 2rem var(--page-pad);
+  background: var(--bg);
+}
+
+.header_inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-right: 3rem;       /* room for the menu button on the right */
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Brand name on sub pages (looks like the h1 of the home page) */
+.site_name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.site_name a {
+  color: inherit;
+}
+
+/* Subtitle in the header: exhibition theme or page name (h1 on sub pages) */
+#theme,
+.page_title {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* Footer: links for visitors without the menu and for search engines */
+.site_footer {
+  max-width: 1200px;
+  margin: 4rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+/* Centered and always on one line: font size and gaps shrink with the width
+   on narrow screens, but never grow beyond 0.8rem / 1.5rem */
+.site_footer nav {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: min(1.5rem, 4vw);
+  font-size: min(0.8rem, 3.4vw);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Menu button: three bars top right, an × when open */
+
+.menu_toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  width: 2.5rem;
+  height: 1.76rem;           /* height of the title line */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu_toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--muted);
+  transition: transform 0.2s, opacity 0.2s, background 0.2s;
+}
+
+.menu_toggle:hover span,
+.menu_toggle:focus-visible span {
+  background: var(--text);
+}
+
+.menu_toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu_toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu_toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menu: opens below the header, entries right-aligned */
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0.5rem var(--page-pad) 1.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.menu ul {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.menu a {
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.menu a[aria-current="page"] {
+  color: var(--text);
+}
+
+/* Only for logged-in accounts: "Admin" and "Log out", separated by a thin line */
+.menu_account {
+  align-self: stretch;
+  text-align: right;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+.menu_logout {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.menu_logout:hover,
+.menu_logout:focus-visible {
+  color: var(--text);
+}
+
+.menu_logout:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+
+/* ---------- Media ---------- */
+
+/* All media: same size, nothing is cropped */
+img,
+video {
+  display: block;
+  width: 100%;
+  height: auto;              /* width/height attributes only for the aspect ratio, not as a fixed height */
+  aspect-ratio: var(--media-ratio);
+  object-fit: contain;
+  background: transparent;   /* no frame behind the medium, only the page background */
+}

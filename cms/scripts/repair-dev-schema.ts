@@ -4,7 +4,7 @@
 // Why: when "npm run dev" adds a column with a reference (e.g. exhibitions.watermark_id) to an
 // existing SQLite table, drizzle-kit adds it without the foreign key. Every later start then wants
 // to rebuild that table and writes the index statements twice – the second one fails and the
-// server does not start. Production is not affected: it uses the migrations in src/migrations.
+// server does not start. Production is not affected: it uses the migrations in src/backend/migrations.
 //
 // A second drizzle-kit bug: when a table is rebuilt and also gets a new column, the copy statement
 // ("INSERT INTO __new_x (…) SELECT … FROM x") reads the new column from the old table, where it does
@@ -22,6 +22,7 @@ import fs from 'fs'
 import path from 'path'
 
 import { requireConfirmation } from './confirm'
+import { BACKUP_FOLDER, databaseUri } from '../src/shared/local-data'
 
 // Skip the automatic push while starting Payload (it is what fails)
 process.env.PAYLOAD_MIGRATING = 'true'
@@ -39,7 +40,7 @@ type Adapter = {
 }
 
 function databaseFile(): string | null {
-  const uri = process.env.DATABASE_URI || 'file:./tripnjungle.db'
+  const uri = databaseUri()
 
   return uri.startsWith('file:') ? path.resolve(uri.slice('file:'.length).split('?')[0]) : null
 }
@@ -63,7 +64,7 @@ async function run() {
   }
 
   const { getPayload } = await import('payload')
-  const { default: config } = await import('../src/payload.config')
+  const { default: config } = await import('../src/backend/payload.config')
   const payload = await getPayload({ config })
   const adapter = payload.db as unknown as Adapter
   const { pushSchema } = adapter.requireDrizzleKit()
@@ -115,9 +116,13 @@ async function run() {
 
   requireConfirmation('\nRepair the schema of the local database')
 
-  const backup =
-    file.replace(/\.db$/, '') +
-    `.before-repair-${new Date().toISOString().replace(/[:.]/g, '-')}.db`
+  // data/backups/tripnjungle.before-repair-<time>.db (next to the database)
+  const backupDir = path.join(path.dirname(file), BACKUP_FOLDER)
+  const backup = path.join(
+    backupDir,
+    path.basename(file, '.db') +
+      `.before-repair-${new Date().toISOString().replace(/[:.]/g, '-')}.db`,
+  )
   const tables = async () =>
     (
       await adapter.execute({
@@ -144,6 +149,7 @@ async function run() {
   const columnsOf = async (table: string) =>
     new Set((await sql(`PRAGMA table_info(\`${table}\`)`)).rows.map((row) => String(row.name)))
 
+  fs.mkdirSync(backupDir, { recursive: true })
   fs.copyFileSync(file, backup)
   console.log(`Backup: ${backup}`)
 
