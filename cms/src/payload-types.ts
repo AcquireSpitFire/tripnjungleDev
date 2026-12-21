@@ -186,7 +186,7 @@ export interface Exhibition {
    */
   bulkMedia?: (number | Media)[] | null;
   /**
-   * Reorder by drag & drop. Shown in the slideshow and the gallery. Tick “Cover” at the item that represents the exhibition (Exhibitions list, preview when shared); none ticked = the first item.
+   * Reorder by drag & drop. Shown in the slideshow and the gallery in this order. Tick “Cover” at the item that stands for the exhibition on the other pages (Exhibitions list, preview when shared); none ticked = the first item. In the exhibition itself the cover is a normal item at its place.
    */
   gallery?:
     | {

@@ -112,7 +112,7 @@ main {
   margin: 0 auto;
 }
 
-/* Brand name on sub pages (looks like the h1 of the home page) */
+/* Brand name at the top of every page, linked to the start page (there it is the h1) */
 .site_name {
   margin: 0;
   font-size: 1.1rem;
