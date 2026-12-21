@@ -46,7 +46,7 @@ content-security-policy: default-src 'self'; script-src 'self' https://www.youtu
 <body>
 	<header>
 		<div class="header_inner">
-			<h1>Tripnjungle</h1>
+			<h1 class="site_name"><a href="/">Tripnjungle</a></h1>
 		</div>
 		<nav id="menu" class="menu" aria-label="Main navigation" hidden>
 			<ul>

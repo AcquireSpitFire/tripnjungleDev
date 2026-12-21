@@ -55,6 +55,28 @@ mv tripnjungle.before-repair-*.db data/backups/   # if there are any, also other
 and set `DATABASE_URI=file:./data/tripnjungle.db` and `MEDIA_DIR=data/media` in `.env` (or delete
 both lines: these are now the defaults).
 
+## Release 4.3 – in progress
+
+### Exhibitions
+
+- The **cover** only stands for the exhibition on the other pages (Exhibitions list, preview when
+  shared). In the exhibition itself it has no special role anymore: on phones the large cover image
+  at the top is gone – it was shown a second time in the gallery right below. The page now starts
+  with the text, followed by all images and videos in the order of the admin; the cover is one of
+  them, at its place. Desktop is unchanged (slideshow, text, gallery).
+- The notice in front of the intro video uses the poster as background, no longer the cover.
+
+### Header
+
+- The header starts with **Tripnjungle**, linked to the start page, on every page, also on the
+  start page itself.
+- In an exhibition, **“‹ Back to overview”** is right below it and leads to the list of exhibitions
+  (`/exhibitions`) instead of the start page. Both links stay visible while scrolling.
+
+### Updating to 4.3
+
+- No database changes so far.
+
 ## Release 4.2 – the hub: sections, events, radio
 
 ### Start page and sections

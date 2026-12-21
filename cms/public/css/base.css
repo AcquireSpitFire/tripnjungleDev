@@ -112,7 +112,7 @@ main {
   margin: 0 auto;
 }
 
-/* Brand name on sub pages (looks like the h1 of the home page) */
+/* Brand name at the top of every page, linked to the start page (there it is the h1) */
 .site_name {
   margin: 0;
   font-size: 1.1rem;
@@ -125,6 +125,12 @@ main {
 
 .site_name a {
   color: inherit;
+}
+
+/* Link back to the list a page belongs to (exhibition, song of the month) */
+.back_link {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
 }
 
 /* Subtitle in the header: exhibition theme or page name (h1 on sub pages) */
